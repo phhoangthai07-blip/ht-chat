@@ -3706,4 +3706,68 @@ $('copperComposer')?.addEventListener('submit',async e=>{e.preventDefault();let 
 })();
 </script>
 
+
+<style id="htchat-v471-taskbar-single-row-fix">
+/* 4.7.1 — keep all six navigation destinations inside one glass capsule */
+#bottomNav.bottom-nav{
+  box-sizing:border-box!important;
+  display:grid!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  grid-auto-flow:column!important;
+  align-items:stretch!important;
+  justify-items:stretch!important;
+  gap:3px!important;
+  height:64px!important;
+  min-height:64px!important;
+  max-height:64px!important;
+  padding:6px!important;
+  overflow:hidden!important;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;
+  width:min(680px,calc(100vw - 24px))!important;
+  border-radius:24px!important;
+}
+#bottomNav.bottom-nav > button{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:4px 1px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  font-size:clamp(8px,1.65vw,10px)!important;
+  line-height:1.05!important;
+}
+#bottomNav.bottom-nav > button .nav-icon,
+#bottomNav.bottom-nav > button svg{
+  width:17px!important;height:17px!important;min-width:17px!important;
+  flex:0 0 17px!important;
+}
+#bottomNav .nav-slider{grid-row:1!important;pointer-events:none!important}
+#bottomNav .nav-dot{pointer-events:none!important}
+@media(max-width:700px){
+  #bottomNav.bottom-nav{
+    left:50%!important;right:auto!important;
+    width:calc(100vw - 20px)!important;
+    max-width:680px!important;
+    height:62px!important;min-height:62px!important;max-height:62px!important;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important;
+    padding:5px!important;gap:2px!important;border-radius:22px!important;
+  }
+  #bottomNav.bottom-nav > button{font-size:clamp(7px,1.7vw,9px)!important;gap:2px!important}
+  #bottomNav.bottom-nav > button .nav-icon,
+  #bottomNav.bottom-nav > button svg{width:16px!important;height:16px!important;min-width:16px!important;flex-basis:16px!important}
+}
+/* Prevent a second row or a stray bottom strip from being created by nav children. */
+#bottomNav.bottom-nav > button{grid-row:1!important;grid-column:auto!important}
+html,body{overscroll-behavior-y:none}
+</style>
+
 </body></html>
