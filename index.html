@@ -232,8 +232,8 @@
     --font-weight-black: 900;
     --tracking-tight: -.025em;
     --tracking-wider: .05em;
+    --leading-tight: 1.25;
     --leading-relaxed: 1.625;
-    --radius-sm: .25rem;
     --radius-md: .375rem;
     --radius-lg: .5rem;
     --radius-xl: .75rem;
@@ -245,7 +245,6 @@
     --animate-pulse: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;
     --blur-xs: 4px;
     --blur-sm: 8px;
-    --blur-md: 12px;
     --blur-3xl: 64px;
     --default-transition-duration: .15s;
     --default-transition-timing-function: cubic-bezier(.4, 0, .2, 1);
@@ -501,7 +500,7 @@
   }
 
   :root {
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --taskbar-accent: #5b57f5;
     --taskbar-accent-rgb: 91, 87, 245;
@@ -511,6 +510,7 @@
     height: 100%;
     font-family: var(--font-sans);
     overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
     margin: 0;
   }
 }
@@ -518,6 +518,10 @@
 @layer components;
 
 @layer utilities {
+  .pointer-events-auto {
+    pointer-events: auto;
+  }
+
   .pointer-events-none {
     pointer-events: none;
   }
@@ -640,10 +644,6 @@
 
   .bottom-16 {
     bottom: calc(var(--spacing) * 16);
-  }
-
-  .bottom-22 {
-    bottom: calc(var(--spacing) * 22);
   }
 
   .-left-24 {
@@ -856,6 +856,10 @@
     height: calc(var(--spacing) * 4);
   }
 
+  .h-4\.5 {
+    height: calc(var(--spacing) * 4.5);
+  }
+
   .h-5 {
     height: calc(var(--spacing) * 5);
   }
@@ -984,6 +988,10 @@
     width: calc(var(--spacing) * 4);
   }
 
+  .w-4\.5 {
+    width: calc(var(--spacing) * 4.5);
+  }
+
   .w-5 {
     width: calc(var(--spacing) * 5);
   }
@@ -1048,8 +1056,8 @@
     width: calc(var(--spacing) * 96);
   }
 
-  .w-\[92\%\] {
-    width: 92%;
+  .w-\[calc\(100\%-20px\)\] {
+    width: calc(100% - 20px);
   }
 
   .w-\[calc\(100\%-24px\)\] {
@@ -1396,8 +1404,20 @@
     border-radius: var(--radius-3xl);
   }
 
+  .rounded-\[20px\] {
+    border-radius: 20px;
+  }
+
   .rounded-\[22px\] {
     border-radius: 22px;
+  }
+
+  .rounded-\[24px\] {
+    border-radius: 24px;
+  }
+
+  .rounded-\[28px\] {
+    border-radius: 28px;
   }
 
   .rounded-full {
@@ -1416,12 +1436,12 @@
     border-radius: var(--radius-xl);
   }
 
-  .rounded-br-sm {
-    border-bottom-right-radius: var(--radius-sm);
+  .rounded-br-md {
+    border-bottom-right-radius: var(--radius-md);
   }
 
-  .rounded-bl-sm {
-    border-bottom-left-radius: var(--radius-sm);
+  .rounded-bl-md {
+    border-bottom-left-radius: var(--radius-md);
   }
 
   .border {
@@ -1529,16 +1549,6 @@
     }
   }
 
-  .border-indigo-500\/40 {
-    border-color: #625fff66;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .border-indigo-500\/40 {
-      border-color: color-mix(in oklab, var(--color-indigo-500) 40%, transparent);
-    }
-  }
-
   .border-indigo-600 {
     border-color: var(--color-indigo-600);
   }
@@ -1577,16 +1587,6 @@
     }
   }
 
-  .border-slate-200\/80 {
-    border-color: #e2e8f0cc;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .border-slate-200\/80 {
-      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
-    }
-  }
-
   .border-slate-300 {
     border-color: var(--color-slate-300);
   }
@@ -1597,16 +1597,6 @@
 
   .border-slate-500 {
     border-color: var(--color-slate-500);
-  }
-
-  .border-slate-700\/70 {
-    border-color: #314158b3;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .border-slate-700\/70 {
-      border-color: color-mix(in oklab, var(--color-slate-700) 70%, transparent);
-    }
   }
 
   .border-slate-800 {
@@ -1634,6 +1624,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .border-white\/25 {
       border-color: color-mix(in oklab, var(--color-white) 25%, transparent);
+    }
+  }
+
+  .border-white\/50 {
+    border-color: #ffffff80;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/50 {
+      border-color: color-mix(in oklab, var(--color-white) 50%, transparent);
     }
   }
 
@@ -1763,6 +1763,16 @@
     }
   }
 
+  .bg-indigo-500\/12 {
+    background-color: #625fff1f;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-indigo-500\/12 {
+      background-color: color-mix(in oklab, var(--color-indigo-500) 12%, transparent);
+    }
+  }
+
   .bg-indigo-500\/15 {
     background-color: #625fff26;
   }
@@ -1811,16 +1821,6 @@
     background-color: var(--color-slate-100);
   }
 
-  .bg-slate-100\/90 {
-    background-color: #f1f5f9e6;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-slate-100\/90 {
-      background-color: color-mix(in oklab, var(--color-slate-100) 90%, transparent);
-    }
-  }
-
   .bg-slate-200 {
     background-color: var(--color-slate-200);
   }
@@ -1859,12 +1859,18 @@
     }
   }
 
-  .bg-slate-800 {
-    background-color: var(--color-slate-800);
-  }
-
   .bg-slate-900 {
     background-color: var(--color-slate-900);
+  }
+
+  .bg-slate-900\/10 {
+    background-color: #0f172b1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-slate-900\/10 {
+      background-color: color-mix(in oklab, var(--color-slate-900) 10%, transparent);
+    }
   }
 
   .bg-slate-900\/25 {
@@ -1884,16 +1890,6 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-slate-900\/70 {
       background-color: color-mix(in oklab, var(--color-slate-900) 70%, transparent);
-    }
-  }
-
-  .bg-slate-900\/95 {
-    background-color: #0f172bf2;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-slate-900\/95 {
-      background-color: color-mix(in oklab, var(--color-slate-900) 95%, transparent);
     }
   }
 
@@ -1966,36 +1962,6 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-white\/15 {
       background-color: color-mix(in oklab, var(--color-white) 15%, transparent);
-    }
-  }
-
-  .bg-white\/80 {
-    background-color: #fffc;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/80 {
-      background-color: color-mix(in oklab, var(--color-white) 80%, transparent);
-    }
-  }
-
-  .bg-white\/85 {
-    background-color: #ffffffd9;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/85 {
-      background-color: color-mix(in oklab, var(--color-white) 85%, transparent);
-    }
-  }
-
-  .bg-white\/90 {
-    background-color: #ffffffe6;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-white\/90 {
-      background-color: color-mix(in oklab, var(--color-white) 90%, transparent);
     }
   }
 
@@ -2241,6 +2207,11 @@
 
   .to-indigo-200 {
     --tw-gradient-to: var(--color-indigo-200);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+
+  .to-indigo-500 {
+    --tw-gradient-to: var(--color-indigo-500);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
 
@@ -2677,6 +2648,11 @@
     line-height: var(--leading-relaxed);
   }
 
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+
   .font-black {
     --tw-font-weight: var(--font-weight-black);
     font-weight: var(--font-weight-black);
@@ -2775,10 +2751,6 @@
 
   .text-indigo-100 {
     color: var(--color-indigo-100);
-  }
-
-  .text-indigo-300 {
-    color: var(--color-indigo-300);
   }
 
   .text-indigo-400 {
@@ -2937,6 +2909,16 @@
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
+  .shadow-indigo-500\/20 {
+    --tw-shadow-color: #625fff33;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .shadow-indigo-500\/20 {
+      --tw-shadow-color: color-mix(in oklab, color-mix(in oklab, var(--color-indigo-500) 20%, transparent) var(--tw-shadow-alpha), transparent);
+    }
+  }
+
   .shadow-slate-200\/60 {
     --tw-shadow-color: #e2e8f099;
   }
@@ -2953,6 +2935,16 @@
 
   .ring-white {
     --tw-ring-color: var(--color-white);
+  }
+
+  .ring-white\/80 {
+    --tw-ring-color: #fffc;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .ring-white\/80 {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 80%, transparent);
+    }
   }
 
   .ring-offset-2 {
@@ -2983,12 +2975,6 @@
 
   .filter {
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
-  }
-
-  .backdrop-blur-md {
-    --tw-backdrop-blur: blur(var(--blur-md));
-    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
-    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
 
   .backdrop-blur-sm {
@@ -3093,6 +3079,10 @@
     .hover\:-translate-y-0\.5:hover {
       --tw-translate-y: calc(var(--spacing) * -.5);
       translate: var(--tw-translate-x) var(--tw-translate-y);
+    }
+
+    .hover\:scale-\[1\.01\]:hover {
+      scale: 1.01;
     }
 
     .hover\:scale-\[1\.02\]:hover {
@@ -3201,8 +3191,14 @@
       background-color: var(--color-slate-300);
     }
 
-    .hover\:bg-slate-700:hover {
-      background-color: var(--color-slate-700);
+    .hover\:bg-slate-900\/15:hover {
+      background-color: #0f172b26;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-slate-900\/15:hover {
+        background-color: color-mix(in oklab, var(--color-slate-900) 15%, transparent);
+      }
     }
 
     .hover\:bg-slate-900\/90:hover {
@@ -3213,10 +3209,6 @@
       .hover\:bg-slate-900\/90:hover {
         background-color: color-mix(in oklab, var(--color-slate-900) 90%, transparent);
       }
-    }
-
-    .hover\:bg-white:hover {
-      background-color: var(--color-white);
     }
 
     .hover\:text-rose-500:hover {
@@ -3282,6 +3274,10 @@
     --tw-scale-y: 95%;
     --tw-scale-z: 95%;
     scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+
+  .active\:scale-\[0\.98\]:active {
+    scale: .98;
   }
 
   .disabled\:bg-slate-200:disabled {
@@ -3447,37 +3443,17 @@
     border-color: var(--color-slate-700);
   }
 
-  .dark\:border-slate-700\/70:where(.dark, .dark *) {
-    border-color: #314158b3;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:border-slate-700\/70:where(.dark, .dark *) {
-      border-color: color-mix(in oklab, var(--color-slate-700) 70%, transparent);
-    }
-  }
-
-  .dark\:border-slate-700\/80:where(.dark, .dark *) {
-    border-color: #314158cc;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:border-slate-700\/80:where(.dark, .dark *) {
-      border-color: color-mix(in oklab, var(--color-slate-700) 80%, transparent);
-    }
-  }
-
   .dark\:border-slate-800:where(.dark, .dark *) {
     border-color: var(--color-slate-800);
   }
 
-  .dark\:border-slate-800\/80:where(.dark, .dark *) {
-    border-color: #1d293dcc;
+  .dark\:border-white\/10:where(.dark, .dark *) {
+    border-color: #ffffff1a;
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    .dark\:border-slate-800\/80:where(.dark, .dark *) {
-      border-color: color-mix(in oklab, var(--color-slate-800) 80%, transparent);
+    .dark\:border-white\/10:where(.dark, .dark *) {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
     }
   }
 
@@ -3548,6 +3524,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .dark\:bg-emerald-950\/60:where(.dark, .dark *) {
       background-color: color-mix(in oklab, var(--color-emerald-950) 60%, transparent);
+    }
+  }
+
+  .dark\:bg-indigo-400\/15:where(.dark, .dark *) {
+    background-color: #7d87ff26;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-indigo-400\/15:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-indigo-400) 15%, transparent);
     }
   }
 
@@ -3663,16 +3649,6 @@
     }
   }
 
-  .dark\:bg-slate-800\/90:where(.dark, .dark *) {
-    background-color: #1d293de6;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:bg-slate-800\/90:where(.dark, .dark *) {
-      background-color: color-mix(in oklab, var(--color-slate-800) 90%, transparent);
-    }
-  }
-
   .dark\:bg-slate-900:where(.dark, .dark *) {
     background-color: var(--color-slate-900);
   }
@@ -3687,46 +3663,6 @@
     }
   }
 
-  .dark\:bg-slate-900\/75:where(.dark, .dark *) {
-    background-color: #0f172bbf;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:bg-slate-900\/75:where(.dark, .dark *) {
-      background-color: color-mix(in oklab, var(--color-slate-900) 75%, transparent);
-    }
-  }
-
-  .dark\:bg-slate-900\/80:where(.dark, .dark *) {
-    background-color: #0f172bcc;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:bg-slate-900\/80:where(.dark, .dark *) {
-      background-color: color-mix(in oklab, var(--color-slate-900) 80%, transparent);
-    }
-  }
-
-  .dark\:bg-slate-900\/85:where(.dark, .dark *) {
-    background-color: #0f172bd9;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:bg-slate-900\/85:where(.dark, .dark *) {
-      background-color: color-mix(in oklab, var(--color-slate-900) 85%, transparent);
-    }
-  }
-
-  .dark\:bg-slate-900\/90:where(.dark, .dark *) {
-    background-color: #0f172be6;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:bg-slate-900\/90:where(.dark, .dark *) {
-      background-color: color-mix(in oklab, var(--color-slate-900) 90%, transparent);
-    }
-  }
-
   .dark\:bg-slate-950:where(.dark, .dark *) {
     background-color: var(--color-slate-950);
   }
@@ -3738,6 +3674,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .dark\:bg-violet-950\/60:where(.dark, .dark *) {
       background-color: color-mix(in oklab, var(--color-violet-950) 60%, transparent);
+    }
+  }
+
+  .dark\:bg-white\/10:where(.dark, .dark *) {
+    background-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-white\/10:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-white) 10%, transparent);
     }
   }
 
@@ -4182,112 +4128,125 @@
 }
 
 .liquid-ambient-bg {
-  background-color: #eef2ff;
-  background-image: radial-gradient(circle at 12% 14%, #6366f138, #0000 42%), radial-gradient(circle at 86% 20%, #38bdf833, #0000 40%), radial-gradient(circle at 50% 88%, #a855f729, #0000 46%);
+  background-color: #e8eeff;
+  background-image: radial-gradient(circle at 10% 12%, #6366f147, #0000 44%), radial-gradient(circle at 88% 18%, #38bdf840, #0000 42%), radial-gradient(circle at 52% 86%, #a855f733, #0000 48%), radial-gradient(circle at 22% 72%, #2dd4bf24, #0000 36%);
 }
 
 .dark .liquid-ambient-bg {
-  background-color: #030712;
-  background-image: radial-gradient(circle at 14% 16%, #6366f13d, #0000 42%), radial-gradient(circle at 85% 22%, #0ea5e92e, #0000 40%), radial-gradient(circle at 50% 90%, #8b5cf62e, #0000 48%);
+  background-color: #020617;
+  background-image: radial-gradient(circle at 12% 14%, #6366f147, #0000 44%), radial-gradient(circle at 86% 20%, #0ea5e938, #0000 42%), radial-gradient(circle at 50% 90%, #8b5cf638, #0000 48%), radial-gradient(circle at 20% 70%, #14b8a61f, #0000 36%);
 }
 
 .liquid-glass-dock {
-  -webkit-backdrop-filter: blur(28px) saturate(195%);
-  background: linear-gradient(#ffffffb8 0%, #ffffff85 100%);
-  border: 1px solid #ffffffbf;
-  box-shadow: 0 18px 44px #0f172a29, inset 0 1.5px #ffffffeb, inset 0 -1px #0f172a0f;
+  -webkit-backdrop-filter: blur(36px) saturate(215%) brightness(1.06);
+  box-shadow: 0 22px 48px -6px #0f172a2e, 0 4px 14px rgba(var(--taskbar-accent-rgb), .08), inset 0 1.5px 1px #fffffff5, inset 0 -1.5px 2px #0f172a0f;
+  background: linear-gradient(#ffffff9e 0%, #ffffff5c 52%, #ffffff7a 100%);
+  border: 1px solid #ffffffd1;
 }
 
 .dark .liquid-glass-dock {
-  background: linear-gradient(#1e293bb8 0%, #0f172a9e 100%);
-  border: 1px solid #ffffff29;
-  box-shadow: 0 20px 50px #00000080, inset 0 1px #ffffff38, inset 0 -1px #00000059;
+  box-shadow: 0 24px 56px -6px #0000009e, 0 4px 16px rgba(var(--taskbar-accent-rgb), .14), inset 0 1px 1px #ffffff47, inset 0 -1.5px 2px #0000006b;
+  background: linear-gradient(#1e293b9e 0%, #0f172a75 55%, #0f172a94 100%);
+  border: 1px solid #fff3;
 }
 
 .liquid-glass-surface {
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
-  background: #ffffffad;
-  box-shadow: inset 0 1px #ffffffc7;
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+  background: linear-gradient(#ffffffb3 0%, #ffffff8a 100%);
+  box-shadow: 0 6px 24px -8px #0f172a14, inset 0 1px #ffffffe0;
 }
 
 .dark .liquid-glass-surface {
-  background: #0f172aad;
-  box-shadow: inset 0 1px #ffffff1f;
+  background: linear-gradient(#0f172ab8 0%, #0f172a8f 100%);
+  box-shadow: 0 8px 28px -8px #00000073, inset 0 1px #ffffff29;
+}
+
+.liquid-glass-card {
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  background: linear-gradient(165deg, #ffffffc2 0%, #ffffff8f 100%);
+  border: 1px solid #fffc;
+  box-shadow: 0 12px 32px -8px #0f172a1a, inset 0 1.5px #ffffffeb, inset 0 -1px #0f172a0a;
+}
+
+.dark .liquid-glass-card {
+  background: linear-gradient(165deg, #1e293bad 0%, #0f172a94 100%);
+  border: 1px solid #ffffff24;
+  box-shadow: 0 14px 36px -8px #00000085, inset 0 1px #ffffff2e, inset 0 -1px #0000004d;
 }
 
 .taskbar-droplet {
   pointer-events: none;
   z-index: 5;
   will-change: transform;
-  border-radius: 17px;
-  transition: transform .48s cubic-bezier(.32, 1.38, .58, 1), box-shadow .25s;
+  border-radius: 22px;
+  transition: transform .5s cubic-bezier(.28, 1.38, .52, 1), box-shadow .25s;
   position: absolute;
-  top: 6px;
-  bottom: 6px;
+  top: 5px;
+  bottom: 5px;
   left: 6px;
 }
 
 .taskbar-droplet-inner {
   border-radius: inherit;
-  background: linear-gradient(160deg, #ffffff94 0%, rgba(var(--taskbar-accent-rgb), .14) 52%, #ffffff47 100%);
-  -webkit-backdrop-filter: blur(6px) brightness(1.12) saturate(160%);
+  background: linear-gradient(165deg, #ffffff85 0%, rgba(var(--taskbar-accent-rgb), .1) 48%, #ffffff3d 100%);
+  -webkit-backdrop-filter: blur(8px) brightness(1.14) saturate(180%);
   width: 100%;
   height: 100%;
-  box-shadow: 0 8px 20px -2px rgba(var(--taskbar-accent-rgb), .3), 0 2px 6px #0f172a14, inset 0 2px 5px #fffffff2, inset 0 -3px 7px rgba(var(--taskbar-accent-rgb), .22);
-  border: 1.5px solid #ffffffe0;
-  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 10px 24px -3px rgba(var(--taskbar-accent-rgb), .34), 0 2px 8px #0f172a1a, inset 0 2.5px 6px #fffffffa, inset 0 -3px 8px rgba(var(--taskbar-accent-rgb), .24);
+  border: 1.5px solid #ffffffeb;
+  transition: transform .24s cubic-bezier(.22, 1, .36, 1);
   position: relative;
   overflow: hidden;
 }
 
 .dark .taskbar-droplet-inner {
-  background: linear-gradient(160deg, #ffffff42 0%, rgba(var(--taskbar-accent-rgb), .24) 54%, #ffffff1f 100%);
-  box-shadow: 0 10px 24px -2px rgba(var(--taskbar-accent-rgb), .42), inset 0 2px 5px #ffffff73, inset 0 -3px 8px rgba(var(--taskbar-accent-rgb), .32);
-  border: 1.5px solid #ffffff70;
+  background: linear-gradient(165deg, #ffffff3d 0%, rgba(var(--taskbar-accent-rgb), .22) 52%, #ffffff1a 100%);
+  box-shadow: 0 12px 26px -2px rgba(var(--taskbar-accent-rgb), .45), inset 0 2px 6px #ffffff85, inset 0 -3px 8px rgba(var(--taskbar-accent-rgb), .34);
+  border: 1.5px solid #ffffff80;
 }
 
 .taskbar-droplet-inner:before {
   content: "";
   pointer-events: none;
-  background: linear-gradient(#ffffffb8 0%, #ffffff0f 100%);
+  background: linear-gradient(#ffffffc7 0%, #ffffff0a 100%);
   border-radius: 999px;
-  height: 44%;
+  height: 46%;
   position: absolute;
   top: 2px;
-  left: 10%;
-  right: 10%;
+  left: 9%;
+  right: 9%;
 }
 
 .taskbar-droplet-inner:after {
   content: "";
-  background: #fffffff2;
+  background: #fffffff5;
   border-radius: 999px;
-  width: 10px;
+  width: 11px;
   height: 4px;
   position: absolute;
   top: 5px;
-  left: 15%;
-  box-shadow: 12px 1px 0 -1px #ffffffb3;
+  left: 14%;
+  box-shadow: 13px 1px 0 -1px #ffffffbf;
 }
 
 .taskbar-droplet.is-gliding .taskbar-droplet-inner {
-  transform: scaleX(1.18) scaleY(.88);
+  transform: scaleX(1.22) scaleY(.86);
 }
 
 @keyframes waterRipple {
   0% {
-    opacity: .65;
+    opacity: .7;
     transform: translate(-50%, -50%) scale(.15);
   }
 
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.9);
+    transform: translate(-50%, -50%) scale(2);
   }
 }
 
 .droplet-ripple {
-  background: radial-gradient(circle, #ffffffa6 0%, rgba(var(--taskbar-accent-rgb), .22) 60%, transparent 72%);
+  background: radial-gradient(circle, #ffffffb8 0%, rgba(var(--taskbar-accent-rgb), .25) 60%, transparent 72%);
   pointer-events: none;
   border-radius: 9999px;
   width: 44px;
@@ -4296,6 +4255,68 @@
   position: absolute;
   top: 50%;
   left: 50%;
+}
+
+@keyframes messengerSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-120%);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes messengerSlideUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-130%);
+  }
+}
+
+.ios27-notif-bubble {
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  will-change: transform, opacity;
+  background: #fffc;
+  border: 1px solid #ffffff57;
+  border-radius: 20px;
+  animation: .28s cubic-bezier(.22, 1, .36, 1) forwards messengerSlideDown;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 28px -8px #0f172a24, inset 0 1px #ffffff73;
+}
+
+.ios27-notif-bubble.is-closing {
+  animation: .26s cubic-bezier(.4, 0, 1, 1) forwards messengerSlideUp;
+}
+
+.dark .ios27-notif-bubble {
+  background: #141c2ed1;
+  border: 1px solid #ffffff14;
+  box-shadow: 0 12px 30px -8px #0000007a, inset 0 1px #ffffff1a;
+}
+
+@keyframes msgBubblePop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.msg-bubble-pop {
+  animation: .26s cubic-bezier(.22, 1.24, .36, 1) msgBubblePop;
 }
 
 ::-webkit-scrollbar {
@@ -39449,6 +39470,15 @@ var QUICK_PROMPTS = [
 	"Giải thích nhanh cách hoạt động của hệ thống Elo",
 	"Gợi ý ý tưởng trò chuyện làm quen tự nhiên"
 ];
+function getCopperEndpoints() {
+	const isStaticHost = typeof window !== "undefined" && (window.location.protocol === "file:" || /\.(github\.io|pages\.dev|netlify\.app|vercel\.app)$/i.test(window.location.hostname));
+	const sharedBase = ("https://ais-pre-tfra7w7peoiscnsr5w3aum-940854276175.asia-northeast1.run.app".startsWith("http"), "https://ais-pre-tfra7w7peoiscnsr5w3aum-940854276175.asia-northeast1.run.app".replace(/\/$/, ""));
+	const endpoints = [];
+	if (!isStaticHost) endpoints.push("/api/copper");
+	if (sharedBase && (typeof window === "undefined" || window.location.origin !== sharedBase)) endpoints.push(`${sharedBase}/api/copper`);
+	if (isStaticHost && endpoints.length === 0) endpoints.push("/api/copper");
+	return endpoints;
+}
 var CopperPage = ({ onToast }) => {
 	const [messages, setMessages] = (0, import_react.useState)(() => {
 		try {
@@ -39486,18 +39516,39 @@ var CopperPage = ({ onToast }) => {
 		setInput("");
 		setSending(true);
 		try {
-			const res = await fetch("/api/copper", {
-				method: "POST",
-				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ messages: nextHistory.slice(-20).map((m) => ({
-					role: m.role,
-					content: m.content
-				})) })
-			});
-			if (!(res.headers.get("content-type") || "").includes("application/json")) throw new Error("Máy chủ Copper chưa khả dụng trên trang tĩnh này. Vui lòng mở ứng dụng trên máy chủ Node/AI Studio để dùng Copper.");
-			const data = await res.json();
-			if (!res.ok) throw new Error(data.error || `Lỗi máy chủ (${res.status})`);
-			const answer = String(data.content || "").trim();
+			const endpoints = getCopperEndpoints();
+			const payload = JSON.stringify({ messages: nextHistory.slice(-20).map((m) => ({
+				role: m.role,
+				content: m.content
+			})) });
+			let answer = "";
+			let lastErr = "";
+			let gotValidReply = false;
+			for (const endpoint of endpoints) try {
+				const res = await fetch(endpoint, {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: payload
+				});
+				if (!(res.headers.get("content-type") || "").includes("application/json")) {
+					lastErr = `Máy chủ tại ${endpoint} chưa trả về JSON (HTTP ${res.status})`;
+					continue;
+				}
+				const data = await res.json();
+				if (!res.ok) {
+					lastErr = data.error || `Lỗi máy chủ (${res.status})`;
+					continue;
+				}
+				answer = String(data.content || "").trim();
+				gotValidReply = true;
+				break;
+			} catch (err) {
+				lastErr = err instanceof Error ? err.message : "Lỗi kết nối";
+			}
+			if (!gotValidReply) {
+				if (typeof window !== "undefined" && (window.location.protocol === "file:" || /\.(github\.io|pages\.dev|netlify\.app|vercel\.app)$/i.test(window.location.hostname))) throw new Error("Bản GitHub Pages đang chạy dạng web tĩnh nên cần máy chủ HT Chat đã bật Share/Publish trên AI Studio để xử lý Copper AI. Hãy bấm Share/Publish trên AI Studio để bản GitHub Pages tự động kết nối.");
+				throw new Error(lastErr || "Không thể kết nối máy chủ Copper.");
+			}
 			setMessages((prev) => [...prev, {
 				id: `a_${Date.now()}`,
 				role: "assistant",
@@ -39529,11 +39580,11 @@ var CopperPage = ({ onToast }) => {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col h-full",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-			className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-slate-200/70 dark:border-slate-800/80 liquid-glass-surface",
+			className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-white/50 dark:border-white/10 liquid-glass-surface",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center gap-3 min-w-0",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm",
+					className: "w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white flex items-center justify-center shrink-0 shadow-md",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-5 h-5" })
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "min-w-0",
@@ -39548,7 +39599,7 @@ var CopperPage = ({ onToast }) => {
 			}), messages.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				onClick: handleClear,
-				className: "h-10 px-3 rounded-xl bg-slate-100/90 dark:bg-slate-800/90 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors",
+				className: "h-10 px-3 rounded-2xl liquid-glass-card text-slate-600 dark:text-slate-300 hover:scale-[1.02] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition-transform",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 					className: "hidden sm:inline",
 					children: "Xóa đoạn chat"
@@ -39563,7 +39614,7 @@ var CopperPage = ({ onToast }) => {
 					className: "h-full flex flex-col items-center justify-center text-center py-8 px-4",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4 shadow-sm",
+							className: "w-16 h-16 rounded-3xl liquid-glass-card text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "w-8 h-8" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -39575,31 +39626,31 @@ var CopperPage = ({ onToast }) => {
 							children: "Sẵn sàng trò chuyện ngay — hỏi mình bất cứ điều gì về học tập, viết bài, lập trình hay chiến thuật chơi game."
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "mt-5 grid sm:grid-cols-2 gap-2 w-full max-w-lg",
+							className: "mt-5 grid sm:grid-cols-2 gap-2.5 w-full max-w-lg",
 							children: QUICK_PROMPTS.map((q) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
 								onClick: () => void sendPrompt(q),
-								className: "text-left px-3.5 py-2.5 rounded-xl bg-white/80 dark:bg-slate-900/75 hover:bg-white dark:hover:bg-slate-800 border border-slate-200/80 dark:border-slate-700/70 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors cursor-pointer",
+								className: "text-left px-3.5 py-3 rounded-2xl liquid-glass-card hover:scale-[1.01] active:scale-[0.98] text-xs font-medium text-slate-700 dark:text-slate-200 transition-transform cursor-pointer",
 								children: q
 							}, q))
 						})
 					]
 				}) : messages.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: `flex ${m.role === "user" ? "justify-end" : "justify-start"}`,
+					className: `flex msg-bubble-pop ${m.role === "user" ? "justify-end" : "justify-start"}`,
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: `max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words ${m.role === "user" ? "bg-indigo-600 text-white rounded-br-sm shadow-sm" : "bg-white/90 dark:bg-slate-800/90 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700/80 rounded-bl-sm shadow-xs"}`,
+						className: `max-w-[85%] px-4 py-3 rounded-[22px] text-sm leading-relaxed whitespace-pre-wrap break-words ${m.role === "user" ? "bg-gradient-to-br from-indigo-600 to-indigo-500 text-white rounded-br-md shadow-md" : "liquid-glass-card text-slate-800 dark:text-slate-100 rounded-bl-md"}`,
 						children: m.content
 					})
 				}, m.id)), sending && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex justify-start",
+					className: "flex justify-start msg-bubble-pop",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "px-4 py-3 rounded-2xl rounded-bl-sm bg-white/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-xs text-slate-500 dark:text-slate-400",
+						className: "px-4 py-3 rounded-[22px] rounded-bl-md liquid-glass-card text-xs text-slate-500 dark:text-slate-400",
 						children: "Copper đang suy nghĩ..."
 					})
 				})]
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
 				onSubmit: handleSend,
-				className: "mt-3 flex items-end gap-2 p-2 rounded-2xl liquid-glass-surface border border-slate-200/80 dark:border-slate-800 shadow-sm",
+				className: "mt-3 flex items-end gap-2 p-2 rounded-[24px] liquid-glass-card",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
 					value: input,
 					onChange: (e) => setInput(e.target.value),
@@ -39615,7 +39666,7 @@ var CopperPage = ({ onToast }) => {
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "submit",
 					disabled: sending || !input.trim(),
-					className: "w-11 h-11 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors",
+					className: "w-11 h-11 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white flex items-center justify-center shrink-0 cursor-pointer transition-colors shadow-sm",
 					"aria-label": "Gửi",
 					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-4 h-4" })
 				})]
@@ -39711,7 +39762,7 @@ var FriendsPage = ({ currentUserId, onlineUserIds, arenaOnlinePlayers, onOpenCha
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col h-full",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-			className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md",
+			className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-white/50 dark:border-white/10 liquid-glass-surface",
 			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 				className: "text-base font-bold text-slate-900 dark:text-white",
 				children: "Bạn bè"
@@ -44577,7 +44628,7 @@ var GamesPage = ({ currentUserId, profile, onlinePlayers, incomingInvites, sentI
 		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 			className: "flex flex-col h-full",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-				className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md",
+				className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-white/50 dark:border-white/10 liquid-glass-surface",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-3 min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -44756,7 +44807,7 @@ var GamesPage = ({ currentUserId, profile, onlinePlayers, incomingInvites, sentI
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col h-full",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-			className: "shrink-0 px-4 md:px-6 pt-3 pb-0 border-b border-slate-200 dark:border-slate-800 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md",
+			className: "shrink-0 px-4 md:px-6 pt-3 pb-0 border-b border-white/50 dark:border-white/10 liquid-glass-surface",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "flex items-center justify-between gap-3 pb-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
@@ -45555,7 +45606,7 @@ var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, o
 		className: "flex flex-col h-full relative",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-				className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md",
+				className: "h-16 shrink-0 flex items-center justify-between px-4 md:px-6 border-b border-white/50 dark:border-white/10 liquid-glass-surface",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "text-base font-bold text-slate-900 dark:text-white",
 					children: "Trang chủ"
@@ -45650,7 +45701,7 @@ var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, o
 					className: "max-w-2xl mx-auto space-y-5",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm",
+							className: "rounded-3xl liquid-glass-card p-4",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex items-center gap-3",
 								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
@@ -45695,7 +45746,7 @@ var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, o
 							const author = post.profile;
 							const isOwn = post.author_id === currentUserId;
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", {
-								className: "rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm",
+								className: "rounded-3xl liquid-glass-card p-5",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center gap-3",
@@ -45925,7 +45976,11 @@ var QUICK_REACTIONS = [
 	"👍",
 	"🔥"
 ];
-var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatUserId, onClearInitialChat, onChatFocusChange, onUnreadChange, onInviteToGame, onToast }) => {
+function formatMsgPreview(content, isMine) {
+	const body = content.startsWith("[image]") ? "📷 Ảnh" : content.startsWith("[voice]") ? "🎤 Tin nhắn thoại" : content;
+	return `${isMine ? "Bạn: " : ""}${body}`;
+}
+var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatUserId, onClearInitialChat, onChatFocusChange, onActivePartnerChange, onUnreadChange, onInviteToGame, onToast }) => {
 	const [friends, setFriends] = (0, import_react.useState)([]);
 	const [groups, setGroups] = (0, import_react.useState)([]);
 	const [selectedUser, setSelectedUser] = (0, import_react.useState)(null);
@@ -45955,13 +46010,16 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 		onChatFocusChange(isConversationOpen);
 		return () => onChatFocusChange(false);
 	}, [isConversationOpen, onChatFocusChange]);
+	(0, import_react.useEffect)(() => {
+		onActivePartnerChange?.(selectedUser?.id ?? null);
+		return () => onActivePartnerChange?.(null);
+	}, [selectedUser?.id, onActivePartnerChange]);
 	const loadConversations = async () => {
 		const { data: reqs } = await supabase.from("friend_requests").select("requester_id,addressee_id").eq("status", "accepted").or(`requester_id.eq.${currentUserId},addressee_id.eq.${currentUserId}`);
 		const friendIds = (reqs || []).map((r) => r.requester_id === currentUserId ? r.addressee_id : r.requester_id);
 		if (friendIds.length > 0) {
 			const { data: profs } = await supabase.from("profiles").select("*").in("id", friendIds).order("username");
 			const list = profs || [];
-			setFriends(list);
 			const previews = {};
 			let totalUnread = 0;
 			await Promise.all(list.map(async (u) => {
@@ -45976,15 +46034,18 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 				const m = latest?.[0];
 				const unread = count || 0;
 				totalUnread += unread;
+				const lastAt = m ? new Date(m.created_at).getTime() : 0;
 				previews[u.id] = {
-					text: m ? `${m.sender_id === currentUserId ? "Bạn: " : ""}${m.content.startsWith("[image]") ? "📷 Ảnh" : m.content.startsWith("[voice]") ? "🎤 Tin nhắn thoại" : m.content}` : "Bắt đầu cuộc trò chuyện",
+					text: m ? formatMsgPreview(m.content, m.sender_id === currentUserId) : "Bắt đầu cuộc trò chuyện",
 					time: m ? new Date(m.created_at).toLocaleTimeString("vi-VN", {
 						hour: "2-digit",
 						minute: "2-digit"
 					}) : "",
-					unread
+					unread,
+					lastAt
 				};
 			}));
+			setFriends(list);
 			setLatestPreview(previews);
 			onUnreadChange(totalUnread);
 		} else {
@@ -46023,6 +46084,17 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 		setMessages(data || []);
 		if (selectedUser) {
 			localStorage.setItem(`htchat_seen_${currentUserId}_${selectedUser.id}`, String(Date.now()));
+			setLatestPreview((prev) => {
+				const existing = prev[selectedUser.id];
+				if (!existing || existing.unread === 0) return prev;
+				return {
+					...prev,
+					[selectedUser.id]: {
+						...existing,
+						unread: 0
+					}
+				};
+			});
 			await supabase.from("messages").update({ read_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("sender_id", selectedUser.id).eq("receiver_id", currentUserId).is("read_at", null);
 			const pair = [currentUserId, selectedUser.id].sort();
 			const { data: pref } = await supabase.from("chat_preferences").select("theme,quick_reaction").eq("user_a", pair[0]).eq("user_b", pair[1]).maybeSingle();
@@ -46044,6 +46116,28 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 		}, (payload) => {
 			const m = payload.new;
 			if (!m) return;
+			if (payload.eventType === "INSERT" && !m.group_id) {
+				const partnerId = m.sender_id === currentUserId ? m.receiver_id : m.sender_id;
+				if (partnerId && (m.sender_id === currentUserId || m.receiver_id === currentUserId)) {
+					const msgMs = m.created_at ? new Date(m.created_at).getTime() : Date.now();
+					const isOpenWithPartner = selectedUser?.id === partnerId;
+					setLatestPreview((prev) => {
+						const cur = prev[partnerId];
+						return {
+							...prev,
+							[partnerId]: {
+								text: formatMsgPreview(m.content, m.sender_id === currentUserId),
+								time: new Date(msgMs).toLocaleTimeString("vi-VN", {
+									hour: "2-digit",
+									minute: "2-digit"
+								}),
+								unread: isOpenWithPartner || m.sender_id === currentUserId ? 0 : (cur?.unread || 0) + 1,
+								lastAt: msgMs
+							}
+						};
+					});
+				}
+			}
 			if (selectedGroup ? m.group_id === selectedGroup.id : selectedUser && (m.sender_id === currentUserId && m.receiver_id === selectedUser.id || m.sender_id === selectedUser.id && m.receiver_id === currentUserId)) loadMessages();
 			else if (payload.eventType === "INSERT" && m.sender_id !== currentUserId) loadConversations();
 		}).subscribe();
@@ -46068,7 +46162,25 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 			onToast("Không gửi được tin nhắn: " + error.message);
 			return;
 		}
-		if (data) setMessages((prev) => [...prev, data]);
+		if (data) {
+			const sentMsg = data;
+			setMessages((prev) => [...prev, sentMsg]);
+			if (selectedUser) {
+				const msgMs = sentMsg.created_at ? new Date(sentMsg.created_at).getTime() : Date.now();
+				setLatestPreview((prev) => ({
+					...prev,
+					[selectedUser.id]: {
+						text: formatMsgPreview(sentMsg.content, true),
+						time: new Date(msgMs).toLocaleTimeString("vi-VN", {
+							hour: "2-digit",
+							minute: "2-digit"
+						}),
+						unread: 0,
+						lastAt: msgMs
+					}
+				}));
+			}
+		}
 		loadConversations();
 	};
 	const handleSendText = async () => {
@@ -46196,12 +46308,23 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 		onToast("Đã xóa đoạn chat");
 	};
 	const activeThemeObj = CHAT_THEMES.find((t) => t.id === chatTheme) || CHAT_THEMES[0];
-	const filteredFriends = friends.filter((f) => f.username.toLowerCase().includes(searchTerm.trim().toLowerCase()));
+	const filteredFriends = friends.filter((f) => f.username.toLowerCase().includes(searchTerm.trim().toLowerCase())).sort((a, b) => {
+		const la = latestPreview[a.id]?.lastAt || 0;
+		const lb = latestPreview[b.id]?.lastAt || 0;
+		if (lb !== la) return lb - la;
+		const ua = latestPreview[a.id]?.unread || 0;
+		const ub = latestPreview[b.id]?.unread || 0;
+		if (ub !== ua) return ub - ua;
+		const oa = onlineUserIds.has(a.id) ? 1 : 0;
+		const ob = onlineUserIds.has(b.id) ? 1 : 0;
+		if (ob !== oa) return ob - oa;
+		return a.username.localeCompare(b.username);
+	});
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex h-full overflow-hidden",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
-				className: `${isConversationOpen ? "hidden md:flex" : "flex"} w-full md:w-80 lg:w-88 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900`,
+				className: `${isConversationOpen ? "hidden md:flex" : "flex"} w-full md:w-80 lg:w-88 shrink-0 flex-col border-r border-white/50 dark:border-white/10 liquid-glass-surface`,
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "p-4 border-b border-slate-100 dark:border-slate-800 space-y-3",
 					children: [
@@ -46390,10 +46513,10 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("section", {
 				className: `${isConversationOpen ? "flex" : "hidden md:flex"} flex-1 flex-col min-w-0 h-full`,
 				children: !isConversationOpen ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex-1 flex flex-col items-center justify-center p-8 text-center bg-slate-50 dark:bg-slate-950",
+					className: "flex-1 flex flex-col items-center justify-center p-8 text-center",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4",
+							className: "w-16 h-16 rounded-3xl liquid-glass-card text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Users, { className: "w-8 h-8" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
@@ -46407,7 +46530,7 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 					]
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("header", {
-						className: "h-16 shrink-0 flex items-center justify-between px-4 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md",
+						className: "h-16 shrink-0 flex items-center justify-between px-4 border-b border-white/50 dark:border-white/10 liquid-glass-surface",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-center gap-3 min-w-0",
 							children: [
@@ -46500,14 +46623,14 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 							const isImg = m.content.startsWith("[image]");
 							const isVoice = m.content.startsWith("[voice]");
 							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: `flex items-end gap-2 ${isMine ? "justify-end" : "justify-start"}`,
+								className: `flex items-end gap-2 msg-bubble-pop ${isMine ? "justify-end" : "justify-start"}`,
 								children: [!isMine && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
 									userId: m.sender_id,
 									name: m.profiles?.username || selectedUser?.username,
 									url: m.profiles?.avatar_url || selectedUser?.avatar_url,
 									size: "xs"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: `max-w-[75%] rounded-2xl px-3.5 py-2 text-sm shadow-sm ${isMine ? "bg-indigo-600 text-white rounded-br-sm" : "bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 rounded-bl-sm"}`,
+									className: `max-w-[75%] rounded-[20px] px-3.5 py-2 text-sm shadow-sm ${isMine ? "bg-gradient-to-br from-indigo-600 to-indigo-500 text-white rounded-br-md shadow-indigo-500/20" : "liquid-glass-card text-slate-900 dark:text-slate-100 rounded-bl-md"}`,
 									children: [isImg ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 										src: m.content.slice(7),
 										alt: "Ảnh",
@@ -46530,7 +46653,7 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, initialChatU
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ref: msgEndRef })]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 relative",
+						className: "p-3 border-t border-white/50 dark:border-white/10 liquid-glass-surface relative",
 						children: [
 							showEmoji && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 								className: "absolute bottom-16 left-3 z-30 p-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xl grid grid-cols-8 gap-1",
@@ -46800,7 +46923,7 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 		className: "flex flex-col h-full",
 		children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
-				className: "h-16 shrink-0 flex items-center px-4 md:px-6 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md",
+				className: "h-16 shrink-0 flex items-center px-4 md:px-6 border-b border-white/50 dark:border-white/10 liquid-glass-surface",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
 					className: "text-base font-bold text-slate-900 dark:text-white",
 					children: "Trang cá nhân"
@@ -46814,7 +46937,7 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "max-w-2xl mx-auto space-y-5",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm",
+						className: "rounded-3xl liquid-glass-card overflow-hidden",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "h-36 bg-gradient-to-r from-indigo-500/20 via-violet-500/20 to-sky-500/20 relative bg-cover bg-center",
 							style: profile?.cover_url ? { backgroundImage: `url("${profile.cover_url}")` } : void 0,
@@ -46927,7 +47050,7 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 							]
 						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-1 shadow-sm",
+						className: "rounded-3xl liquid-glass-card p-5 space-y-1",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
 								className: "text-sm font-bold text-slate-900 dark:text-white mb-3",
@@ -47098,6 +47221,13 @@ var DEFAULT_RANKINGS = {
 	players: [],
 	recentMatches: []
 };
+function getBackendOrigins() {
+	const origins = [];
+	if (!(typeof window !== "undefined" && (window.location.protocol === "file:" || /\.(github\.io|pages\.dev|netlify\.app|vercel\.app)$/i.test(window.location.hostname)))) origins.push("");
+	const shared = ("https://ais-pre-tfra7w7peoiscnsr5w3aum-940854276175.asia-northeast1.run.app".startsWith("http"), "https://ais-pre-tfra7w7peoiscnsr5w3aum-940854276175.asia-northeast1.run.app".replace(/\/$/, ""));
+	if (shared && (typeof window === "undefined" || window.location.origin !== shared)) origins.push(shared);
+	return origins;
+}
 function App() {
 	const [session, setSession] = (0, import_react.useState)(null);
 	const [authReady, setAuthReady] = (0, import_react.useState)(false);
@@ -47118,19 +47248,45 @@ function App() {
 	const [pendingReqCount, setPendingReqCount] = (0, import_react.useState)(0);
 	const [initialChatUserId, setInitialChatUserId] = (0, import_react.useState)(null);
 	const [previewUser, setPreviewUser] = (0, import_react.useState)(null);
-	const [toasts, setToasts] = (0, import_react.useState)([]);
+	const [bubbles, setBubbles] = (0, import_react.useState)([]);
+	const activeTabRef = (0, import_react.useRef)("home");
+	const activePartnerIdRef = (0, import_react.useRef)(null);
+	const senderCacheRef = (0, import_react.useRef)(/* @__PURE__ */ new Map());
 	const userNavigatedRef = (0, import_react.useRef)(false);
 	const initializedUserIdRef = (0, import_react.useRef)(null);
-	const addToast = (0, import_react.useCallback)((message) => {
-		const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-		setToasts((prev) => [...prev.slice(-3), {
-			id,
-			message
-		}]);
+	const dismissBubble = (0, import_react.useCallback)((id) => {
+		setBubbles((prev) => prev.map((b) => b.id === id ? {
+			...b,
+			closing: true
+		} : b));
 		window.setTimeout(() => {
-			setToasts((prev) => prev.filter((t) => t.id !== id));
-		}, 3400);
+			setBubbles((prev) => prev.filter((b) => b.id !== id));
+		}, 260);
 	}, []);
+	const pushBubble = (0, import_react.useCallback)((item, holdMs = 2e3) => {
+		const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+		setBubbles((prev) => [{
+			...item,
+			id,
+			closing: false
+		}, ...prev.slice(0, 1)]);
+		window.setTimeout(() => {
+			setBubbles((prev) => prev.map((b) => b.id === id ? {
+				...b,
+				closing: true
+			} : b));
+		}, holdMs);
+		window.setTimeout(() => {
+			setBubbles((prev) => prev.filter((b) => b.id !== id));
+		}, holdMs + 280);
+	}, []);
+	const addToast = (0, import_react.useCallback)((message) => {
+		pushBubble({
+			kind: "info",
+			title: "HT Chat",
+			message
+		}, 2e3);
+	}, [pushBubble]);
 	const [rippleTab, setRippleTab] = (0, import_react.useState)(null);
 	const [isGliding, setIsGliding] = (0, import_react.useState)(false);
 	const glideTimeoutRef = (0, import_react.useRef)(null);
@@ -47146,6 +47302,7 @@ function App() {
 		setIsGliding(true);
 		if (glideTimeoutRef.current) clearTimeout(glideTimeoutRef.current);
 		glideTimeoutRef.current = window.setTimeout(() => setIsGliding(false), 320);
+		activeTabRef.current = tab;
 		setActiveTab(tab);
 		if (tab !== "messages") setChatFocused(false);
 	}, []);
@@ -47205,7 +47362,10 @@ function App() {
 			const uid = nextSession.user.id;
 			if (initializedUserIdRef.current !== uid) {
 				initializedUserIdRef.current = uid;
-				if (!userNavigatedRef.current && event === "SIGNED_IN") setActiveTab("home");
+				if (!userNavigatedRef.current && event === "SIGNED_IN") {
+					activeTabRef.current = "home";
+					setActiveTab("home");
+				}
 				loadCurrentProfile(uid);
 			}
 		});
@@ -47216,9 +47376,18 @@ function App() {
 	}, [loadCurrentProfile]);
 	(0, import_react.useEffect)(() => {
 		if (!session?.user) return;
-		fetch("/api/rankings").then((r) => r.ok ? r.json() : null).then((snap) => {
-			if (snap && Array.isArray(snap.players)) setRankings(snap);
-		}).catch(() => {});
+		(async () => {
+			for (const base of getBackendOrigins()) try {
+				const r = await fetch(`${base}/api/rankings`);
+				if (r.ok && (r.headers.get("content-type") || "").includes("application/json")) {
+					const snap = await r.json();
+					if (snap && Array.isArray(snap.players)) {
+						setRankings(snap);
+						return;
+					}
+				}
+			} catch {}
+		})();
 	}, [session?.user?.id]);
 	(0, import_react.useEffect)(() => {
 		if (!session?.user || !profile) return;
@@ -47243,8 +47412,6 @@ function App() {
 					const inv = payload;
 					soundFX.playInvite();
 					setIncomingInvites((prev) => [inv, ...prev.filter((p) => p.inviteId !== inv.inviteId)]);
-					const gName = GAME_CATALOG.find((g) => g.id === inv.gameId)?.name || inv.gameId;
-					addToast(`${inv.from.username} mời bạn đấu ${gName}`);
 					break;
 				}
 				case "invite:sent": {
@@ -47274,6 +47441,7 @@ function App() {
 					setOpponentProgress(null);
 					setActiveMatch(m);
 					userNavigatedRef.current = true;
+					activeTabRef.current = "games";
 					setActiveTab("games");
 					setChatFocused(false);
 					soundFX.playInvite();
@@ -47325,6 +47493,41 @@ function App() {
 				online_at: (/* @__PURE__ */ new Date()).toISOString()
 			});
 		});
+		const msgNotifyChannel = supabase.channel(`global-msg-notify-${uid}`).on("postgres_changes", {
+			event: "INSERT",
+			schema: "public",
+			table: "messages",
+			filter: `receiver_id=eq.${uid}`
+		}, async (payload) => {
+			const m = payload.new;
+			if (!m?.sender_id || m.sender_id === uid) return;
+			if (!(activeTabRef.current === "messages" && activePartnerIdRef.current === m.sender_id)) {
+				setUnreadMsgCount((c) => c + 1);
+				soundFX.playInvite();
+				haptics.trigger("medium");
+				let sender = senderCacheRef.current.get(m.sender_id);
+				if (!sender) {
+					const { data } = await supabase.from("profiles").select("id,username,avatar_url,is_verified").eq("id", m.sender_id).maybeSingle();
+					if (data) {
+						sender = data;
+						senderCacheRef.current.set(m.sender_id, sender);
+					}
+				}
+				const senderName = sender?.username || "Tin nhắn mới";
+				const raw = String(m.content || "");
+				const preview = raw.startsWith("[image]") ? "📷 Đã gửi một ảnh" : raw.startsWith("[voice]") ? "🎤 Đã gửi tin nhắn thoại" : raw;
+				pushBubble({
+					kind: "message",
+					title: senderName,
+					message: preview,
+					senderId: m.sender_id,
+					avatarUrl: sender?.avatar_url || void 0
+				}, 2e3);
+				if (localStorage.getItem("htchat_notif") === "1" && "Notification" in window && Notification.permission === "granted" && document.hidden) try {
+					new Notification(senderName, { body: preview });
+				} catch {}
+			}
+		}).subscribe();
 		const refreshBadges = async () => {
 			const [{ count: unread }, { count: reqs }] = await Promise.all([supabase.from("messages").select("id", {
 				count: "exact",
@@ -47341,8 +47544,9 @@ function App() {
 		return () => {
 			clearInterval(interval);
 			supabase.removeChannel(channel);
+			supabase.removeChannel(msgNotifyChannel);
 		};
-	}, [session?.user?.id]);
+	}, [pushBubble, session?.user?.id]);
 	const handleOpenProfile = (0, import_react.useCallback)(async (userId) => {
 		const { data } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
 		if (data) setPreviewUser(data);
@@ -47352,8 +47556,8 @@ function App() {
 		const uname = profile?.username || session.user.email?.split("@")[0] || "Người dùng";
 		const avatar = profile?.avatar_url || void 0;
 		const verified = Boolean(profile?.is_verified);
-		try {
-			const res = await fetch("/api/rankings/solo", {
+		for (const base of getBackendOrigins()) try {
+			const res = await fetch(`${base}/api/rankings/solo`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify({
@@ -47366,7 +47570,7 @@ function App() {
 					score
 				})
 			});
-			if (res.ok) {
+			if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
 				const snap = await res.json();
 				setRankings(snap);
 				return;
@@ -47474,44 +47678,96 @@ function App() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "h-dvh w-full overflow-hidden flex flex-col liquid-ambient-bg text-slate-900 dark:text-slate-100 relative",
 		children: [
-			topIncomingInvite && !activeMatch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl bg-slate-900 text-white border border-indigo-500/40 shadow-2xl p-3 flex items-center justify-between gap-3 animate-in fade-in",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-2.5 min-w-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center shrink-0",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Swords, { className: "w-4 h-4" })
+			topIncomingInvite && !activeMatch || bubbles.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-20px)] max-w-md flex flex-col gap-2 pointer-events-none",
+				children: [topIncomingInvite && !activeMatch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "ios27-notif-bubble pointer-events-auto p-3 flex items-center justify-between gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5 min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-sky-500 text-white flex items-center justify-center shrink-0 shadow-sm",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Swords, { className: "w-4.5 h-4.5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xs font-extrabold text-slate-900 dark:text-white truncate",
+								children: [topIncomingInvite.from.username, " mời đấu"]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 truncate",
+								children: GAME_CATALOG.find((g) => g.id === topIncomingInvite.gameId)?.name || topIncomingInvite.gameId
+							})]
+						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "min-w-0",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							className: "text-xs font-extrabold truncate",
-							children: [topIncomingInvite.from.username, " mời đấu"]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-[11px] text-indigo-300 truncate",
-							children: GAME_CATALOG.find((g) => g.id === topIncomingInvite.gameId)?.name || topIncomingInvite.gameId
+						className: "flex items-center gap-1.5 shrink-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								haptics.trigger("light");
+								arenaSocket.respondInvite(topIncomingInvite.inviteId, false);
+								setIncomingInvites((prev) => prev.filter((i) => i.inviteId !== topIncomingInvite.inviteId));
+							},
+							className: "px-2.5 py-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 hover:bg-slate-900/15 text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer",
+							children: "Từ chối"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								haptics.trigger("success");
+								arenaSocket.respondInvite(topIncomingInvite.inviteId, true);
+								setIncomingInvites((prev) => prev.filter((i) => i.inviteId !== topIncomingInvite.inviteId));
+							},
+							className: "px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white text-[11px] font-extrabold shadow-sm cursor-pointer",
+							children: "Vào đấu"
 						})]
 					})]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-1.5 shrink-0",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => {
-							arenaSocket.respondInvite(topIncomingInvite.inviteId, false);
-							setIncomingInvites((prev) => prev.filter((i) => i.inviteId !== topIncomingInvite.inviteId));
-						},
-						className: "px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold cursor-pointer",
-						children: "Từ chối"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						onClick: () => {
-							arenaSocket.respondInvite(topIncomingInvite.inviteId, true);
-							setIncomingInvites((prev) => prev.filter((i) => i.inviteId !== topIncomingInvite.inviteId));
-						},
-						className: "px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer",
-						children: "Vào đấu"
+				}), bubbles.map((b) => b.kind === "message" && b.senderId ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => {
+						haptics.trigger("selection");
+						dismissBubble(b.id);
+						setInitialChatUserId(b.senderId);
+						navigateTab("messages");
+					},
+					className: `ios27-notif-bubble ${b.closing ? "is-closing" : ""} pointer-events-auto w-full px-3 py-2.5 flex items-center gap-3 text-left cursor-pointer active:scale-[0.98] transition-transform`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+						userId: b.senderId,
+						name: b.title,
+						url: b.avatarUrl,
+						online: onlineUserIds.has(b.senderId),
+						size: "sm"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0 flex-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs font-extrabold text-slate-900 dark:text-white truncate",
+								children: b.title
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[10px] font-medium text-slate-400 shrink-0",
+								children: "bây giờ"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-600 dark:text-slate-300 truncate",
+							children: b.message
+						})]
 					})]
-				})]
-			}),
+				}, b.id) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					onClick: () => dismissBubble(b.id),
+					className: `ios27-notif-bubble ${b.closing ? "is-closing" : ""} pointer-events-auto w-full px-3.5 py-2.5 flex items-center gap-2.5 cursor-pointer active:scale-[0.98] transition-transform`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "w-7 h-7 rounded-full bg-indigo-500/12 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "w-3.5 h-3.5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0 flex-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] font-bold text-slate-900 dark:text-white leading-tight",
+							children: b.title
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-600 dark:text-slate-300 truncate",
+							children: b.message
+						})]
+					})]
+				}, b.id))]
+			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 				className: "flex-1 min-h-0 overflow-hidden",
 				children: [
@@ -47529,6 +47785,9 @@ function App() {
 						initialChatUserId,
 						onClearInitialChat: () => setInitialChatUserId(null),
 						onChatFocusChange: setChatFocused,
+						onActivePartnerChange: (partnerId) => {
+							activePartnerIdRef.current = partnerId;
+						},
 						onUnreadChange: setUnreadMsgCount,
 						onInviteToGame: handleInviteFromSocial,
 						onToast: addToast
@@ -47613,7 +47872,7 @@ function App() {
 				onPointerCancel: () => {
 					scrubbingRef.current = false;
 				},
-				className: "liquid-glass-dock fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-2xl h-16 rounded-[22px] px-1.5 grid grid-cols-6 items-center touch-none select-none",
+				className: "liquid-glass-dock fixed bottom-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-24px)] max-w-2xl h-16 rounded-[28px] px-1.5 grid grid-cols-6 items-center touch-none select-none",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 					"aria-hidden": "true",
 					className: `taskbar-droplet ${isGliding ? "is-gliding" : ""}`,
@@ -47650,9 +47909,9 @@ function App() {
 				})]
 			}),
 			previewUser && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-xs flex items-center justify-center p-4",
+				className: "fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4",
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl",
+					className: "w-full max-w-sm rounded-3xl liquid-glass-card overflow-hidden shadow-2xl",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "h-28 bg-gradient-to-r from-indigo-500/20 to-sky-500/20 relative bg-cover bg-center",
 						style: previewUser.cover_url ? { backgroundImage: `url("${previewUser.cover_url}")` } : void 0,
@@ -47671,7 +47930,7 @@ function App() {
 								url: previewUser.avatar_url,
 								online: onlineUserIds.has(previewUser.id),
 								size: "lg",
-								className: "mx-auto ring-4 ring-white dark:ring-slate-900"
+								className: "mx-auto ring-4 ring-white/80 dark:ring-slate-900"
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "mt-2.5 flex items-center justify-center gap-1.5",
@@ -47694,7 +47953,7 @@ function App() {
 										setInitialChatUserId(target);
 										navigateTab("messages");
 									},
-									className: "flex-1 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold cursor-pointer",
+									className: "flex-1 py-2.5 rounded-2xl bg-indigo-600 text-white text-xs font-bold cursor-pointer",
 									children: "Nhắn tin"
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
@@ -47703,20 +47962,13 @@ function App() {
 										setPreviewUser(null);
 										handleInviteFromSocial(target);
 									},
-									className: "flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold cursor-pointer",
+									className: "flex-1 py-2.5 rounded-2xl bg-slate-900/10 dark:bg-white/10 text-xs font-bold cursor-pointer",
 									children: "Thách đấu"
 								})]
 							})
 						]
 					})]
 				})
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "fixed bottom-22 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 pointer-events-none",
-				children: toasts.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "px-4 py-2 rounded-xl bg-slate-900/95 text-white text-xs font-semibold shadow-lg border border-slate-700/70 whitespace-nowrap",
-					children: t.message
-				}, t.id))
 			})
 		]
 	});
