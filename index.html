@@ -10,25 +10,28 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
+      --bg: #eef2ff;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(241, 245, 249, 0.78);
       --text: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
+      --border: rgba(255, 255, 255, 0.72);
       --accent: #4f46e5;
+      --accent-rgb: 79, 70, 229;
       --danger: #e11d48;
       --success: #10b981;
       --warn: #f59e0b;
       --radius: 16px;
     }
     html.dark {
-      --bg: #020617;
-      --surface: #0f172a;
-      --surface-2: #1e293b;
+      --bg: #030712;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-solid: #0f172a;
+      --surface-2: rgba(30, 41, 59, 0.75);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #1e293b;
+      --border: rgba(255, 255, 255, 0.14);
     }
     * { box-sizing: border-box; }
     html, body {
@@ -36,7 +39,11 @@
       padding: 0;
       height: 100%;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(56, 189, 248, 0.20), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.16), transparent 46%);
       color: var(--text);
       -webkit-tap-highlight-color: transparent;
     }
@@ -112,7 +119,10 @@
       justify-content: space-between;
       padding: 0 16px;
       background: var(--surface);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
       gap: 10px;
     }
     .scroll-body {
@@ -122,14 +132,16 @@
     }
     .container { max-width: 820px; margin: 0 auto; }
 
-    /* Cards & Avatars */
+    /* Cards & Avatars (Liquid Glass) */
     .card {
       background: var(--surface);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255,255,255,0.65);
     }
     .av-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
     .av {
@@ -142,7 +154,7 @@
     .dot-on {
       position: absolute; right: 0; bottom: 0;
       width: 11px; height: 11px; border-radius: 50%;
-      background: var(--success); border: 2px solid var(--surface);
+      background: var(--success); border: 2px solid var(--surface-solid);
     }
     .verified {
       display: inline-flex; align-items: center; justify-content: center;
@@ -151,7 +163,7 @@
       margin-left: 4px; vertical-align: middle;
     }
 
-    /* FIXED EVENLY DISTRIBUTED 6-COLUMN TASKBAR */
+    /* LIQUID GLASS 6-COLUMN TASKBAR WITH SLIDING WATER DROPLET */
     .bottom-taskbar {
       position: fixed;
       bottom: 12px;
@@ -161,18 +173,67 @@
       max-width: 680px;
       height: 64px;
       z-index: 50;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0.52) 100%);
+      backdrop-filter: blur(28px) saturate(195%);
+      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      border: 1px solid rgba(255,255,255,0.78);
+      border-radius: 22px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16), inset 0 1.5px 0 rgba(255,255,255,0.9);
       padding: 6px;
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 4px;
       align-items: center;
+      touch-action: none;
+      user-select: none;
+    }
+    html.dark .bottom-taskbar {
+      background: linear-gradient(180deg, rgba(30,41,59,0.74) 0%, rgba(15,23,42,0.62) 100%);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255,255,255,0.22);
+    }
+    .taskbar-droplet {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc((100% - 12px) / 6);
+      border-radius: 16px;
+      pointer-events: none;
+      transition: transform 0.48s cubic-bezier(0.32, 1.38, 0.58, 1);
+      will-change: transform;
+    }
+    .taskbar-droplet-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      position: relative;
+      background: linear-gradient(145deg, rgba(255,255,255,0.28) 0%, var(--accent) 45%, rgba(0,0,0,0.18) 100%), var(--accent);
+      box-shadow: 0 10px 24px -4px rgba(var(--accent-rgb), 0.55), inset 0 2px 3px rgba(255,255,255,0.65), inset 0 -3px 6px rgba(0,0,0,0.22);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .taskbar-droplet-inner::before {
+      content: "";
+      position: absolute;
+      top: 3px; left: 14%; right: 14%; height: 40%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.04) 100%);
+    }
+    .taskbar-droplet.is-gliding .taskbar-droplet-inner {
+      transform: scaleX(1.16) scaleY(0.88);
+    }
+    @keyframes waterRipple {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 0.65; }
+      100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+    }
+    .droplet-ripple {
+      position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(var(--accent-rgb), 0.24) 60%, transparent 72%);
+      pointer-events: none;
+      animation: waterRipple 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     .nav-btn {
       position: relative;
+      z-index: 2;
       height: 50px;
       width: 100%;
       min-width: 0;
@@ -183,10 +244,12 @@
       justify-content: center;
       gap: 2px;
       color: var(--muted);
-      transition: background 0.18s ease, color 0.18s ease;
+      transition: color 0.18s ease, transform 0.15s ease;
       padding: 0 4px;
+      overflow: hidden;
     }
-    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn:active { transform: scale(0.9); }
+    .nav-btn .ico { font-size: 18px; line-height: 1; position: relative; z-index: 2; }
     .nav-btn .lbl {
       font-size: 10px;
       font-weight: 700;
@@ -195,15 +258,16 @@
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 100%;
+      position: relative; z-index: 2;
     }
     .nav-btn.active {
-      background: var(--accent);
       color: #fff;
     }
     .nav-badge {
       position: absolute;
       top: 3px;
       right: 8px;
+      z-index: 3;
       min-width: 16px;
       height: 16px;
       border-radius: 999px;
@@ -466,6 +530,10 @@
               <input type="color" id="taskbarColorPicker" value="#4f46e5" onchange="setTaskbarColor(this.value)" />
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
+              <span style="font-size:13px;">Phản hồi xúc giác (Rung chạm)</span>
+              <button class="btn-secondary" id="hapticToggleBtn" onclick="toggleHaptics()">Đang bật</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);">
               <span style="font-size:13px;">Xác thực tích xanh (XMDT)</span>
               <button class="btn-secondary" onclick="verifyXmdt()">Nhập mã XMDT</button>
             </div>
@@ -477,27 +545,28 @@
       </div>
     </section>
 
-    <!-- EVEN 6-COLUMN BOTTOM TASKBAR -->
+    <!-- LIQUID GLASS 6-COLUMN BOTTOM TASKBAR WITH SLIDING WATER DROPLET -->
     <nav id="bottomTaskbar" class="bottom-taskbar">
-      <button class="nav-btn active" data-tab="homePage" onclick="switchPage('homePage')">
+      <div id="taskbarDroplet" class="taskbar-droplet"><div class="taskbar-droplet-inner"></div></div>
+      <button class="nav-btn active" data-tab="homePage" data-idx="0" onclick="switchPage('homePage')">
         <span class="ico">🏠</span><span class="lbl">Trang chủ</span>
       </button>
-      <button class="nav-btn" data-tab="messagesPage" onclick="switchPage('messagesPage')">
+      <button class="nav-btn" data-tab="messagesPage" data-idx="1" onclick="switchPage('messagesPage')">
         <span class="ico">💬</span><span class="lbl">Tin nhắn</span>
         <span id="navMsgBadge" class="nav-badge hidden">0</span>
       </button>
-      <button class="nav-btn" data-tab="gamesPage" onclick="switchPage('gamesPage')">
+      <button class="nav-btn" data-tab="gamesPage" data-idx="2" onclick="switchPage('gamesPage')">
         <span class="ico">🎮</span><span class="lbl">Trò chơi</span>
         <span id="navGameBadge" class="nav-badge hidden">0</span>
       </button>
-      <button class="nav-btn" data-tab="copperPage" onclick="switchPage('copperPage')">
+      <button class="nav-btn" data-tab="copperPage" data-idx="3" onclick="switchPage('copperPage')">
         <span class="ico">🤖</span><span class="lbl">Copper</span>
       </button>
-      <button class="nav-btn" data-tab="friendsPage" onclick="switchPage('friendsPage')">
+      <button class="nav-btn" data-tab="friendsPage" data-idx="4" onclick="switchPage('friendsPage')">
         <span class="ico">👥</span><span class="lbl">Bạn bè</span>
         <span id="navFriendBadge" class="nav-badge hidden">0</span>
       </button>
-      <button class="nav-btn" data-tab="profilePage" onclick="switchPage('profilePage')">
+      <button class="nav-btn" data-tab="profilePage" data-idx="5" onclick="switchPage('profilePage')">
         <span class="ico">👤</span><span class="lbl">Cá nhân</span>
       </button>
     </nav>
@@ -566,18 +635,48 @@
       return String(s || '').replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     }
 
+    // Haptic Feedback Engine
+    let hapticsEnabled = localStorage.getItem('htchat_haptics') !== '0';
+    function triggerHaptic(kind = 'light') {
+      if (!hapticsEnabled || !navigator.vibrate) return;
+      try {
+        if (kind === 'selection') navigator.vibrate(7);
+        else if (kind === 'success') navigator.vibrate([12, 32, 18]);
+        else if (kind === 'error') navigator.vibrate([26, 28, 26]);
+        else navigator.vibrate(11);
+      } catch {}
+    }
+    function toggleHaptics() {
+      hapticsEnabled = !hapticsEnabled;
+      localStorage.setItem('htchat_haptics', hapticsEnabled ? '1' : '0');
+      const btn = document.getElementById('hapticToggleBtn');
+      if (btn) btn.textContent = hapticsEnabled ? 'Đang bật' : 'Đã tắt';
+      if (hapticsEnabled) triggerHaptic('success');
+      toast(hapticsEnabled ? 'Đã bật phản hồi xúc giác' : 'Đã tắt phản hồi xúc giác');
+    }
+
     // Theme & Accent init
     if (localStorage.getItem('htchat_dark') === '1') document.documentElement.classList.add('dark');
     const savedColor = localStorage.getItem('htchat_taskbar_color') || '#4f46e5';
-    document.documentElement.style.setProperty('--accent', savedColor);
+    setTaskbarColor(savedColor);
     document.getElementById('taskbarColorPicker').value = savedColor;
+    const hBtn = document.getElementById('hapticToggleBtn');
+    if (hBtn) hBtn.textContent = hapticsEnabled ? 'Đang bật' : 'Đã tắt';
 
     function toggleDarkMode() {
+      triggerHaptic('selection');
       const dark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('htchat_dark', dark ? '1' : '0');
     }
     function setTaskbarColor(hex) {
+      const clean = hex.replace('#', '');
+      const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+      const num = parseInt(full, 16);
+      const r = isNaN(num) ? 79 : (num >> 16) & 255;
+      const g = isNaN(num) ? 70 : (num >> 8) & 255;
+      const b = isNaN(num) ? 229 : num & 255;
       document.documentElement.style.setProperty('--accent', hex);
+      document.documentElement.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
       localStorage.setItem('htchat_taskbar_color', hex);
     }
 
@@ -609,14 +708,37 @@
       location.reload();
     }
 
-    // FIXED NAVIGATION: Never snapped back by auth state reload!
+    // FIXED NAVIGATION + SLIDING WATER DROPLET + HAPTICS
+    let glideTimer = null;
     function switchPage(pageId) {
       userHasNavigated = true;
+      triggerHaptic('light');
       document.querySelectorAll('.page-view').forEach((p) => p.classList.add('hidden'));
       document.getElementById(pageId).classList.remove('hidden');
+
+      let activeIdx = 0;
       document.querySelectorAll('.nav-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tab === pageId);
+        const match = b.dataset.tab === pageId;
+        b.classList.toggle('active', match);
+        if (match) {
+          activeIdx = Number(b.dataset.idx || 0);
+          const oldR = b.querySelector('.droplet-ripple');
+          if (oldR) oldR.remove();
+          const rip = document.createElement('span');
+          rip.className = 'droplet-ripple';
+          b.appendChild(rip);
+          setTimeout(() => rip.remove(), 550);
+        }
       });
+
+      const drop = document.getElementById('taskbarDroplet');
+      if (drop) {
+        drop.style.transform = `translate3d(${activeIdx * 100}%, 0, 0)`;
+        drop.classList.add('is-gliding');
+        clearTimeout(glideTimer);
+        glideTimer = setTimeout(() => drop.classList.remove('is-gliding'), 320);
+      }
+
       if (pageId === 'messagesPage' && activeChat) {
         document.getElementById('bottomTaskbar').classList.add('hidden');
       } else {
@@ -626,6 +748,27 @@
       if (pageId === 'friendsPage') loadFriendsPage();
       if (pageId === 'messagesPage') renderChatList();
     }
+
+    // Touch-scrubbing across the 6 taskbar droplets
+    (function initTaskbarScrub() {
+      const bar = document.getElementById('bottomTaskbar');
+      if (!bar) return;
+      let dragging = false;
+      const tabs = ['homePage', 'messagesPage', 'gamesPage', 'copperPage', 'friendsPage', 'profilePage'];
+      const scrub = (x) => {
+        const rect = bar.getBoundingClientRect();
+        const rel = Math.max(0, Math.min(0.9999, (x - rect.left) / rect.width));
+        const target = tabs[Math.floor(rel * 6)];
+        const activeBtn = bar.querySelector('.nav-btn.active');
+        if (target && activeBtn?.dataset.tab !== target) {
+          switchPage(target);
+        }
+      };
+      bar.addEventListener('pointerdown', (e) => { dragging = true; scrub(e.clientX); });
+      bar.addEventListener('pointermove', (e) => { if (dragging) scrub(e.clientX); });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointercancel', () => { dragging = false; });
+    })();
 
     sb.auth.onAuthStateChange(async (event, session) => {
       if (!session || !session.user) {
