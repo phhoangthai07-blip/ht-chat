@@ -31,6 +31,7 @@
       --tw-skew-x: initial;
       --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
+      --tw-space-x-reverse: 0;
       --tw-divide-y-reverse: 0;
       --tw-border-style: solid;
       --tw-gradient-position: initial;
@@ -567,24 +568,12 @@
     inset: 0;
   }
 
-  .inset-1 {
-    inset: var(--spacing);
-  }
-
   .inset-x-0 {
     inset-inline: 0;
   }
 
   .-top-32 {
     top: calc(var(--spacing) * -32);
-  }
-
-  .top-0 {
-    top: 0;
-  }
-
-  .top-0\.5 {
-    top: calc(var(--spacing) * .5);
   }
 
   .top-1 {
@@ -617,6 +606,10 @@
 
   .top-20 {
     top: calc(var(--spacing) * 20);
+  }
+
+  .top-\[2px\] {
+    top: 2px;
   }
 
   .-right-0 {
@@ -663,6 +656,10 @@
     right: calc(var(--spacing) * 4);
   }
 
+  .right-\[3px\] {
+    right: 3px;
+  }
+
   .-bottom-0 {
     bottom: 0;
   }
@@ -679,8 +676,8 @@
     bottom: 0;
   }
 
-  .bottom-0\.5 {
-    bottom: calc(var(--spacing) * .5);
+  .bottom-1 {
+    bottom: var(--spacing);
   }
 
   .bottom-3 {
@@ -691,8 +688,16 @@
     bottom: calc(var(--spacing) * 16);
   }
 
+  .bottom-\[2px\] {
+    bottom: 2px;
+  }
+
   .-left-24 {
     left: calc(var(--spacing) * -24);
+  }
+
+  .left-0 {
+    left: 0;
   }
 
   .left-1 {
@@ -709,6 +714,10 @@
 
   .left-3\.5 {
     left: calc(var(--spacing) * 3.5);
+  }
+
+  .left-\[3px\] {
+    left: 3px;
   }
 
   .z-10 {
@@ -771,6 +780,10 @@
 
   .mx-auto {
     margin-inline: auto;
+  }
+
+  .my-1 {
+    margin-block: var(--spacing);
   }
 
   .-mt-1 {
@@ -875,6 +888,10 @@
 
   .ml-0\.5 {
     margin-left: calc(var(--spacing) * .5);
+  }
+
+  .ml-1 {
+    margin-left: var(--spacing);
   }
 
   .ml-2 {
@@ -1048,6 +1065,18 @@
     height: calc(var(--spacing) * 96);
   }
 
+  .h-\[30\%\] {
+    height: 30%;
+  }
+
+  .h-\[86\%\] {
+    height: 86%;
+  }
+
+  .h-\[88\%\] {
+    height: 88%;
+  }
+
   .h-auto {
     height: auto;
   }
@@ -1076,10 +1105,6 @@
     max-height: calc(var(--spacing) * 56);
   }
 
-  .max-h-64 {
-    max-height: calc(var(--spacing) * 64);
-  }
-
   .max-h-72 {
     max-height: calc(var(--spacing) * 72);
   }
@@ -1092,6 +1117,10 @@
     max-height: 70vh;
   }
 
+  .max-h-\[290px\] {
+    max-height: 290px;
+  }
+
   .max-h-\[480px\] {
     max-height: 480px;
   }
@@ -1100,8 +1129,16 @@
     min-height: 0;
   }
 
-  .min-h-\[24px\] {
-    min-height: 24px;
+  .min-h-\[16px\] {
+    min-height: 16px;
+  }
+
+  .min-h-\[160px\] {
+    min-height: 160px;
+  }
+
+  .min-h-\[420px\] {
+    min-height: 420px;
   }
 
   .min-h-dvh {
@@ -1220,6 +1257,18 @@
     width: calc(var(--spacing) * 96);
   }
 
+  .w-\[30\%\] {
+    width: 30%;
+  }
+
+  .w-\[86\%\] {
+    width: 86%;
+  }
+
+  .w-\[88\%\] {
+    width: 88%;
+  }
+
   .w-\[calc\(100\%-20px\)\] {
     width: calc(100% - 20px);
   }
@@ -1268,12 +1317,12 @@
     max-width: 260px;
   }
 
-  .max-w-\[300px\] {
-    max-width: 300px;
+  .max-w-\[290px\] {
+    max-width: 290px;
   }
 
-  .max-w-\[480px\] {
-    max-width: 480px;
+  .max-w-\[300px\] {
+    max-width: 300px;
   }
 
   .max-w-\[520px\] {
@@ -1314,6 +1363,10 @@
 
   .min-w-\[16px\] {
     min-width: 16px;
+  }
+
+  .min-w-\[72px\] {
+    min-width: 72px;
   }
 
   .flex-1 {
@@ -1368,6 +1421,10 @@
     scale: 1.04;
   }
 
+  .scale-\[1\.06\] {
+    scale: 1.06;
+  }
+
   .rotate-y-180 {
     --tw-rotate-y: rotateY(180deg);
     transform: var(--tw-rotate-x, ) var(--tw-rotate-y, ) var(--tw-rotate-z, ) var(--tw-skew-x, ) var(--tw-skew-y, );
@@ -1383,6 +1440,10 @@
 
   .animate-pulse {
     animation: var(--animate-pulse);
+  }
+
+  .cursor-grab {
+    cursor: grab;
   }
 
   .cursor-pointer {
@@ -1433,8 +1494,8 @@
     grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 
-  .grid-cols-\[28px_1fr_1fr\] {
-    grid-template-columns: 28px 1fr 1fr;
+  .grid-cols-\[36px_1fr_1fr\] {
+    grid-template-columns: 36px 1fr 1fr;
   }
 
   .flex-col {
@@ -1455,6 +1516,10 @@
 
   .items-start {
     align-items: flex-start;
+  }
+
+  .items-stretch {
+    align-items: stretch;
   }
 
   .justify-between {
@@ -1565,6 +1630,12 @@
     margin-block-end: calc(calc(var(--spacing) * 6) * calc(1 - var(--tw-space-y-reverse)));
   }
 
+  :where(.-space-x-1 > :not(:last-child)) {
+    --tw-space-x-reverse: 0;
+    margin-inline-start: calc(calc(var(--spacing) * -1) * var(--tw-space-x-reverse));
+    margin-inline-end: calc(calc(var(--spacing) * -1) * calc(1 - var(--tw-space-x-reverse)));
+  }
+
   :where(.divide-y > :not(:last-child)) {
     --tw-divide-y-reverse: 0;
     border-bottom-style: var(--tw-border-style);
@@ -1609,6 +1680,14 @@
 
   .rounded-3xl {
     border-radius: var(--radius-3xl);
+  }
+
+  .rounded-\[3px\] {
+    border-radius: 3px;
+  }
+
+  .rounded-\[4px\] {
+    border-radius: 4px;
   }
 
   .rounded-\[20px\] {
@@ -1674,14 +1753,9 @@
     border-width: 2px;
   }
 
-  .border-4 {
+  .border-\[4\.5px\] {
     border-style: var(--tw-border-style);
-    border-width: 4px;
-  }
-
-  .border-\[3px\] {
-    border-style: var(--tw-border-style);
-    border-width: 3px;
+    border-width: 4.5px;
   }
 
   .border-t {
@@ -1704,6 +1778,19 @@
     border-bottom-width: 2px;
   }
 
+  .border-b-\[3px\] {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 3px;
+  }
+
+  .border-\[\#81b64c\] {
+    border-color: #81b64c;
+  }
+
+  .border-\[\#45752a\] {
+    border-color: #45752a;
+  }
+
   .border-amber-200 {
     border-color: var(--color-amber-200);
   }
@@ -1722,13 +1809,27 @@
     }
   }
 
-  .border-amber-900\/80 {
-    border-color: #7b3306cc;
+  .border-black {
+    border-color: var(--color-black);
+  }
+
+  .border-black\/30 {
+    border-color: #0000004d;
   }
 
   @supports (color: color-mix(in lab, red, red)) {
-    .border-amber-900\/80 {
-      border-color: color-mix(in oklab, var(--color-amber-900) 80%, transparent);
+    .border-black\/30 {
+      border-color: color-mix(in oklab, var(--color-black) 30%, transparent);
+    }
+  }
+
+  .border-black\/40 {
+    border-color: #0006;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-black\/40 {
+      border-color: color-mix(in oklab, var(--color-black) 40%, transparent);
     }
   }
 
@@ -1848,26 +1949,8 @@
     border-color: var(--color-slate-400);
   }
 
-  .border-slate-500 {
-    border-color: var(--color-slate-500);
-  }
-
   .border-slate-800 {
     border-color: var(--color-slate-800);
-  }
-
-  .border-slate-900 {
-    border-color: var(--color-slate-900);
-  }
-
-  .border-slate-900\/35 {
-    border-color: #0f172b59;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .border-slate-900\/35 {
-      border-color: color-mix(in oklab, var(--color-slate-900) 35%, transparent);
-    }
   }
 
   .border-transparent {
@@ -1876,6 +1959,36 @@
 
   .border-white {
     border-color: var(--color-white);
+  }
+
+  .border-white\/5 {
+    border-color: #ffffff0d;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/5 {
+      border-color: color-mix(in oklab, var(--color-white) 5%, transparent);
+    }
+  }
+
+  .border-white\/10 {
+    border-color: #ffffff1a;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/10 {
+      border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
+    }
+  }
+
+  .border-white\/15 {
+    border-color: #ffffff26;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .border-white\/15 {
+      border-color: color-mix(in oklab, var(--color-white) 15%, transparent);
+    }
   }
 
   .border-white\/20 {
@@ -1922,16 +2035,60 @@
     background-color: #0b1322;
   }
 
-  .bg-\[\#b58863\] {
-    background-color: #b58863;
+  .bg-\[\#2b2926\] {
+    background-color: #2b2926;
+  }
+
+  .bg-\[\#2c2a27\] {
+    background-color: #2c2a27;
+  }
+
+  .bg-\[\#3c3a37\] {
+    background-color: #3c3a37;
+  }
+
+  .bg-\[\#4b4847\] {
+    background-color: #4b4847;
+  }
+
+  .bg-\[\#81b64c\] {
+    background-color: #81b64c;
+  }
+
+  .bg-\[\#211f1c\] {
+    background-color: #211f1c;
+  }
+
+  .bg-\[\#302e2b\] {
+    background-color: #302e2b;
+  }
+
+  .bg-\[\#403d39\] {
+    background-color: #403d39;
+  }
+
+  .bg-\[\#262421\] {
+    background-color: #262421;
+  }
+
+  .bg-\[\#454340\] {
+    background-color: #454340;
+  }
+
+  .bg-\[\#484643\] {
+    background-color: #484643;
+  }
+
+  .bg-\[\#b33430\] {
+    background-color: #b33430;
   }
 
   .bg-\[\#edd6b2\] {
     background-color: #edd6b2;
   }
 
-  .bg-\[\#f0d9b5\] {
-    background-color: #f0d9b5;
+  .bg-\[\#f1f1f1\] {
+    background-color: #f1f1f1;
   }
 
   .bg-\[\#f8ebd5\] {
@@ -1962,30 +2119,6 @@
 
   .bg-amber-400 {
     background-color: var(--color-amber-400);
-  }
-
-  .bg-amber-400\/90 {
-    background-color: #fcbb00e6;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-amber-400\/90 {
-      background-color: color-mix(in oklab, var(--color-amber-400) 90%, transparent);
-    }
-  }
-
-  .bg-amber-500 {
-    background-color: var(--color-amber-500);
-  }
-
-  .bg-amber-500\/75 {
-    background-color: #f99c00bf;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-amber-500\/75 {
-      background-color: color-mix(in oklab, var(--color-amber-500) 75%, transparent);
-    }
   }
 
   .bg-amber-900 {
@@ -2023,6 +2156,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-black\/45 {
       background-color: color-mix(in oklab, var(--color-black) 45%, transparent);
+    }
+  }
+
+  .bg-black\/55 {
+    background-color: #0000008c;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-black\/55 {
+      background-color: color-mix(in oklab, var(--color-black) 55%, transparent);
     }
   }
 
@@ -2130,16 +2273,6 @@
     background-color: var(--color-rose-500);
   }
 
-  .bg-rose-500\/80 {
-    background-color: #ff2357cc;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-rose-500\/80 {
-      background-color: color-mix(in oklab, var(--color-rose-500) 80%, transparent);
-    }
-  }
-
   .bg-sky-50 {
     background-color: var(--color-sky-50);
   }
@@ -2235,16 +2368,6 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-slate-900\/15 {
       background-color: color-mix(in oklab, var(--color-slate-900) 15%, transparent);
-    }
-  }
-
-  .bg-slate-900\/25 {
-    background-color: #0f172b40;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .bg-slate-900\/25 {
-      background-color: color-mix(in oklab, var(--color-slate-900) 25%, transparent);
     }
   }
 
@@ -3303,6 +3426,10 @@
     padding-bottom: calc(var(--spacing) * 28);
   }
 
+  .pl-1 {
+    padding-left: var(--spacing);
+  }
+
   .pl-4 {
     padding-left: calc(var(--spacing) * 4);
   }
@@ -3376,6 +3503,10 @@
     line-height: var(--tw-leading, var(--text-xs--line-height));
   }
 
+  .text-\[8px\] {
+    font-size: 8px;
+  }
+
   .text-\[9px\] {
     font-size: 9px;
   }
@@ -3392,16 +3523,20 @@
     font-size: 11px;
   }
 
+  .text-\[12px\] {
+    font-size: 12px;
+  }
+
+  .text-\[13px\] {
+    font-size: 13px;
+  }
+
   .text-\[clamp\(0\.65rem\,2\.4vw\,0\.9rem\)\] {
     font-size: clamp(.65rem, 2.4vw, .9rem);
   }
 
   .text-\[clamp\(0\.65rem\,2\.4vw\,0\.85rem\)\] {
     font-size: clamp(.65rem, 2.4vw, .85rem);
-  }
-
-  .text-\[clamp\(1\.25rem\,5\.2vw\,2\.25rem\)\] {
-    font-size: clamp(1.25rem, 5.2vw, 2.25rem);
   }
 
   .leading-none {
@@ -3474,6 +3609,34 @@
 
   .whitespace-pre-wrap {
     white-space: pre-wrap;
+  }
+
+  .text-\[\#7c7b79\] {
+    color: #7c7b79;
+  }
+
+  .text-\[\#81b64c\] {
+    color: #81b64c;
+  }
+
+  .text-\[\#262421\] {
+    color: #262421;
+  }
+
+  .text-\[\#989795\] {
+    color: #989795;
+  }
+
+  .text-\[\#c3c2c0\] {
+    color: #c3c2c0;
+  }
+
+  .text-\[\#e7e6e4\] {
+    color: #e7e6e4;
+  }
+
+  .text-\[\#f1f1f1\] {
+    color: #f1f1f1;
   }
 
   .text-amber-300 {
@@ -3664,8 +3827,8 @@
     opacity: .5;
   }
 
-  .opacity-55 {
-    opacity: .55;
+  .opacity-70 {
+    opacity: .7;
   }
 
   .opacity-90 {
@@ -3674,6 +3837,11 @@
 
   .shadow-2xl {
     --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, #00000040);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+
+  .shadow-\[0_10px_28px_rgba\(0\,0\,0\,0\.45\)\] {
+    --tw-shadow: 0 10px 28px var(--tw-shadow-color, #00000073);
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 
@@ -4006,6 +4174,12 @@
     backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
   }
 
+  .backdrop-blur-\[2px\] {
+    --tw-backdrop-blur: blur(2px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+    backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
+  }
+
   .backdrop-blur-md {
     --tw-backdrop-blur: blur(var(--blur-md));
     -webkit-backdrop-filter: var(--tw-backdrop-blur, ) var(--tw-backdrop-brightness, ) var(--tw-backdrop-contrast, ) var(--tw-backdrop-grayscale, ) var(--tw-backdrop-hue-rotate, ) var(--tw-backdrop-invert, ) var(--tw-backdrop-opacity, ) var(--tw-backdrop-saturate, ) var(--tw-backdrop-sepia, );
@@ -4059,6 +4233,11 @@
     transition-duration: var(--tw-duration, var(--default-transition-duration));
   }
 
+  .duration-100 {
+    --tw-duration: .1s;
+    transition-duration: .1s;
+  }
+
   .duration-150 {
     --tw-duration: .15s;
     transition-duration: .15s;
@@ -4094,10 +4273,6 @@
     user-select: none;
   }
 
-  .\[text-shadow\:0_1px_3px_rgba\(0\,0\,0\,0\.8\)\] {
-    text-shadow: 0 1px 3px #000c;
-  }
-
   .backface-hidden {
     backface-visibility: hidden;
   }
@@ -4109,16 +4284,6 @@
   .last\:border-b-0:last-child {
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 0;
-  }
-
-  .odd\:bg-white\/70:nth-child(odd) {
-    background-color: #ffffffb3;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .odd\:bg-white\/70:nth-child(odd) {
-      background-color: color-mix(in oklab, var(--color-white) 70%, transparent);
-    }
   }
 
   @media (hover: hover) {
@@ -4150,6 +4315,34 @@
       border-color: var(--color-indigo-300);
     }
 
+    .hover\:bg-\[\#3c3a37\]:hover {
+      background-color: #3c3a37;
+    }
+
+    .hover\:bg-\[\#4a4844\]:hover {
+      background-color: #4a4844;
+    }
+
+    .hover\:bg-\[\#4b4845\]:hover {
+      background-color: #4b4845;
+    }
+
+    .hover\:bg-\[\#81b64c\]:hover {
+      background-color: #81b64c;
+    }
+
+    .hover\:bg-\[\#93c85c\]:hover {
+      background-color: #93c85c;
+    }
+
+    .hover\:bg-\[\#383632\]:hover {
+      background-color: #383632;
+    }
+
+    .hover\:bg-\[\#b33430\]:hover {
+      background-color: #b33430;
+    }
+
     .hover\:bg-amber-100:hover {
       background-color: var(--color-amber-100);
     }
@@ -4164,12 +4357,18 @@
       }
     }
 
-    .hover\:bg-amber-200:hover {
-      background-color: var(--color-amber-200);
-    }
-
     .hover\:bg-amber-300:hover {
       background-color: var(--color-amber-300);
+    }
+
+    .hover\:bg-black\/20:hover {
+      background-color: #0003;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-black\/20:hover {
+        background-color: color-mix(in oklab, var(--color-black) 20%, transparent);
+      }
     }
 
     .hover\:bg-emerald-400:hover {
@@ -4351,6 +4550,11 @@
     }
   }
 
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+
   .active\:scale-90:active {
     --tw-scale-x: 90%;
     --tw-scale-y: 90%;
@@ -4369,12 +4573,20 @@
     scale: .98;
   }
 
+  .active\:cursor-grabbing:active {
+    cursor: grabbing;
+  }
+
   .disabled\:bg-slate-200:disabled {
     background-color: var(--color-slate-200);
   }
 
   .disabled\:text-slate-400:disabled {
     color: var(--color-slate-400);
+  }
+
+  .disabled\:opacity-35:disabled {
+    opacity: .35;
   }
 
   .disabled\:opacity-40:disabled {
@@ -4406,12 +4618,8 @@
       display: inline;
     }
 
-    .sm\:h-3\.5 {
-      height: calc(var(--spacing) * 3.5);
-    }
-
-    .sm\:w-3\.5 {
-      width: calc(var(--spacing) * 3.5);
+    .sm\:w-4 {
+      width: calc(var(--spacing) * 4);
     }
 
     .sm\:w-96 {
@@ -4434,6 +4642,15 @@
       gap: calc(var(--spacing) * 2);
     }
 
+    .sm\:border-\[5\.5px\] {
+      border-style: var(--tw-border-style);
+      border-width: 5.5px;
+    }
+
+    .sm\:p-4 {
+      padding: calc(var(--spacing) * 4);
+    }
+
     .sm\:p-5 {
       padding: calc(var(--spacing) * 5);
     }
@@ -4445,6 +4662,10 @@
     .sm\:text-base {
       font-size: var(--text-base);
       line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+
+    .sm\:text-\[11px\] {
+      font-size: 11px;
     }
   }
 
@@ -4471,6 +4692,10 @@
   }
 
   @media (min-width: 64rem) {
+    .lg\:max-h-\[340px\] {
+      max-height: 340px;
+    }
+
     .lg\:w-88 {
       width: calc(var(--spacing) * 88);
     }
@@ -4479,8 +4704,8 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .lg\:grid-cols-\[minmax\(0\,480px\)_260px\] {
-      grid-template-columns: minmax(0, 480px) 260px;
+    .lg\:grid-cols-\[minmax\(0\,520px\)_290px\] {
+      grid-template-columns: minmax(0, 520px) 290px;
     }
   }
 
@@ -5288,16 +5513,6 @@
     --tw-ring-color: var(--color-slate-900);
   }
 
-  .dark\:odd\:bg-slate-900\/40:where(.dark, .dark *):nth-child(odd) {
-    background-color: #0f172b66;
-  }
-
-  @supports (color: color-mix(in lab, red, red)) {
-    .dark\:odd\:bg-slate-900\/40:where(.dark, .dark *):nth-child(odd) {
-      background-color: color-mix(in oklab, var(--color-slate-900) 40%, transparent);
-    }
-  }
-
   @media (hover: hover) {
     .dark\:hover\:border-indigo-700:where(.dark, .dark *):hover {
       border-color: var(--color-indigo-700);
@@ -5720,6 +5935,12 @@
 }
 
 @property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-space-x-reverse {
   syntax: "*";
   inherits: false;
   initial-value: 0;
@@ -17668,6 +17889,26 @@ var Camera = createLucideIcon("camera", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChartNoAxesColumn = createLucideIcon("chart-no-axes-column", [
+	["path", {
+		d: "M5 21v-6",
+		key: "1hz6c0"
+	}],
+	["path", {
+		d: "M12 21V3",
+		key: "1lcnhd"
+	}],
+	["path", {
+		d: "M19 21V9",
+		key: "unv183"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CheckCheck = createLucideIcon("check-check", [["path", {
 	d: "M18 6 7 17l-5-5",
 	key: "116fxf"
@@ -17701,9 +17942,55 @@ var ChevronDown = createLucideIcon("chevron-down", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronLeft = createLucideIcon("chevron-left", [["path", {
+	d: "m15 18-6-6 6-6",
+	key: "1wnfg3"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronRight = createLucideIcon("chevron-right", [["path", {
+	d: "m9 18 6-6-6-6",
+	key: "mthhwq"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ChevronUp = createLucideIcon("chevron-up", [["path", {
 	d: "m18 15-6-6-6 6",
 	key: "153udz"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronsLeft = createLucideIcon("chevrons-left", [["path", {
+	d: "m11 17-5-5 5-5",
+	key: "13zhaf"
+}], ["path", {
+	d: "m18 17-5-5 5-5",
+	key: "h8a8et"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ChevronsRight = createLucideIcon("chevrons-right", [["path", {
+	d: "m6 17 5-5-5-5",
+	key: "xnjwq"
+}], ["path", {
+	d: "m13 17 5-5-5-5",
+	key: "17xmmf"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -18646,6 +18933,19 @@ var Trophy = createLucideIcon("trophy", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Undo2 = createLucideIcon("undo-2", [["path", {
+	d: "M9 14 4 9l5-5",
+	key: "102s5s"
+}], ["path", {
+	d: "M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11",
+	key: "f3b9sd"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var UserCheck = createLucideIcon("user-check", [
 	["path", {
 		d: "m16 11 2 2 4-4",
@@ -18790,6 +19090,32 @@ var Volume2 = createLucideIcon("volume-2", [
 	["path", {
 		d: "M19.364 18.364a9 9 0 0 0 0-12.728",
 		key: "ijwkga"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var VolumeX = createLucideIcon("volume-x", [
+	["path", {
+		d: "M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z",
+		key: "uqj9uw"
+	}],
+	["line", {
+		x1: "22",
+		x2: "16",
+		y1: "9",
+		y2: "15",
+		key: "1ewh16"
+	}],
+	["line", {
+		x1: "16",
+		x2: "22",
+		y1: "9",
+		y2: "15",
+		key: "5ykzw1"
 	}]
 ]);
 /**
@@ -41882,8 +42208,40 @@ var ArenaSocketClient = class {
 			bestScore: 0,
 			aiWins: 0
 		};
-		if (won) g.aiWins += 1;
-		g.bestScore = Math.max(g.bestScore, Math.max(0, Number(score) || 0));
+		const numericScore = Math.max(0, Number(score) || 0);
+		if (won) {
+			g.aiWins += 1;
+			if (gameId === "chess") {
+				rank.elo = Math.max(100, rank.elo + 2);
+				rank.wins += 1;
+				rank.matchesPlayed += 1;
+				rank.streak += 1;
+				rank.bestStreak = Math.max(rank.bestStreak, rank.streak);
+				g.wins += 1;
+				snap.recentMatches.unshift({
+					matchId: `ai_chess_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+					gameId: "chess",
+					mode: "ai",
+					player1: {
+						userId: rank.userId,
+						username: rank.username,
+						score: numericScore,
+						eloDelta: 2
+					},
+					player2: {
+						userId: "ai-chess-bot",
+						username: "Bot Cờ Vua (AI)",
+						score: 0,
+						eloDelta: 0
+					},
+					winnerId: rank.userId,
+					isDraw: false,
+					finishedAt: Date.now()
+				});
+				snap.recentMatches = snap.recentMatches.slice(0, 30);
+			}
+		}
+		g.bestScore = Math.max(g.bestScore, numericScore);
 		rank.byGame[gameId] = g;
 		rank.updatedAt = Date.now();
 		this.sortLocalRankings(snap);
@@ -44092,25 +44450,722 @@ var CaroGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo }) 
 		})]
 	});
 };
-// src/games/ChessGame.tsx
-var PIECE_UNICODE = {
-	w: {
-		k: "♔",
-		q: "♕",
-		r: "♖",
-		b: "♗",
-		n: "♘",
-		p: "♙"
-	},
-	b: {
-		k: "♚",
-		q: "♛",
-		r: "♜",
-		b: "♝",
-		n: "♞",
-		p: "♟"
+// src/lib/chessSounds.ts
+var ChessSoundEngine = class {
+	constructor() {
+		this.ctx = null;
+		this.noiseBuffer = null;
+		this.enabled = true;
+	}
+	getCtx() {
+		if (!this.enabled || typeof window === "undefined") return null;
+		try {
+			const Ctx = window.AudioContext || window.webkitAudioContext;
+			if (!Ctx) return null;
+			if (!this.ctx) this.ctx = new Ctx();
+			if (this.ctx.state === "suspended") this.ctx.resume();
+			return this.ctx;
+		} catch {
+			return null;
+		}
+	}
+	getNoiseBuffer(ctx) {
+		if (this.noiseBuffer && this.noiseBuffer.sampleRate === ctx.sampleRate) return this.noiseBuffer;
+		const len = Math.floor(ctx.sampleRate * .12);
+		const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+		const data = buf.getChannelData(0);
+		for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+		this.noiseBuffer = buf;
+		return buf;
+	}
+	/**
+	* Realistic wooden chess piece placement sound (Chess.com "Standard" wood clack + board thud)
+	*/
+	triggerWoodThud(ctx, startTime, options) {
+		const { bodyStartHz, bodyEndHz, bodyGain, clickHz, clickQ, clickGain, duration } = options;
+		const osc = ctx.createOscillator();
+		const bodyGainNode = ctx.createGain();
+		osc.type = "triangle";
+		osc.frequency.setValueAtTime(bodyStartHz, startTime);
+		osc.frequency.exponentialRampToValueAtTime(Math.max(40, bodyEndHz), startTime + duration);
+		bodyGainNode.gain.setValueAtTime(1e-4, startTime);
+		bodyGainNode.gain.linearRampToValueAtTime(bodyGain, startTime + .003);
+		bodyGainNode.gain.exponentialRampToValueAtTime(1e-4, startTime + duration);
+		const lowpass = ctx.createBiquadFilter();
+		lowpass.type = "lowpass";
+		lowpass.frequency.setValueAtTime(620, startTime);
+		osc.connect(lowpass);
+		lowpass.connect(bodyGainNode);
+		bodyGainNode.connect(ctx.destination);
+		osc.start(startTime);
+		osc.stop(startTime + duration + .015);
+		const noise = ctx.createBufferSource();
+		noise.buffer = this.getNoiseBuffer(ctx);
+		const bandpass = ctx.createBiquadFilter();
+		bandpass.type = "bandpass";
+		bandpass.frequency.setValueAtTime(clickHz, startTime);
+		bandpass.Q.setValueAtTime(clickQ, startTime);
+		const clickGainNode = ctx.createGain();
+		clickGainNode.gain.setValueAtTime(1e-4, startTime);
+		clickGainNode.gain.linearRampToValueAtTime(clickGain, startTime + .0015);
+		clickGainNode.gain.exponentialRampToValueAtTime(1e-4, startTime + .026);
+		noise.connect(bandpass);
+		bandpass.connect(clickGainNode);
+		clickGainNode.connect(ctx.destination);
+		noise.start(startTime);
+		noise.stop(startTime + .032);
+	}
+	playMove(isOpponent = false) {
+		haptics.trigger("selection");
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		this.triggerWoodThud(ctx, now, {
+			bodyStartHz: isOpponent ? 185 : 210,
+			bodyEndHz: isOpponent ? 76 : 84,
+			bodyGain: .24,
+			clickHz: isOpponent ? 1650 : 1950,
+			clickQ: 2.1,
+			clickGain: .34,
+			duration: .055
+		});
+	}
+	playCapture() {
+		haptics.trigger("medium");
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		this.triggerWoodThud(ctx, now, {
+			bodyStartHz: 295,
+			bodyEndHz: 95,
+			bodyGain: .32,
+			clickHz: 2550,
+			clickQ: 1.6,
+			clickGain: .52,
+			duration: .065
+		});
+		this.triggerWoodThud(ctx, now + .026, {
+			bodyStartHz: 190,
+			bodyEndHz: 75,
+			bodyGain: .14,
+			clickHz: 3100,
+			clickQ: 2.4,
+			clickGain: .22,
+			duration: .038
+		});
+	}
+	playCastle() {
+		haptics.trigger("light");
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		this.triggerWoodThud(ctx, now, {
+			bodyStartHz: 215,
+			bodyEndHz: 85,
+			bodyGain: .24,
+			clickHz: 1850,
+			clickQ: 2,
+			clickGain: .34,
+			duration: .05
+		});
+		this.triggerWoodThud(ctx, now + .095, {
+			bodyStartHz: 180,
+			bodyEndHz: 74,
+			bodyGain: .24,
+			clickHz: 1650,
+			clickQ: 2.1,
+			clickGain: .32,
+			duration: .055
+		});
+	}
+	playCheck() {
+		haptics.trigger("warning");
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		this.triggerWoodThud(ctx, now, {
+			bodyStartHz: 245,
+			bodyEndHz: 92,
+			bodyGain: .26,
+			clickHz: 2250,
+			clickQ: 1.8,
+			clickGain: .42,
+			duration: .06
+		});
+		const osc = ctx.createOscillator();
+		const gain = ctx.createGain();
+		osc.type = "sine";
+		osc.frequency.setValueAtTime(698.46, now);
+		osc.frequency.exponentialRampToValueAtTime(523.25, now + .14);
+		gain.gain.setValueAtTime(1e-4, now);
+		gain.gain.linearRampToValueAtTime(.09, now + .008);
+		gain.gain.exponentialRampToValueAtTime(1e-4, now + .16);
+		osc.connect(gain);
+		gain.connect(ctx.destination);
+		osc.start(now);
+		osc.stop(now + .18);
+	}
+	playPromote() {
+		haptics.trigger("success");
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		this.triggerWoodThud(ctx, now, {
+			bodyStartHz: 230,
+			bodyEndHz: 90,
+			bodyGain: .24,
+			clickHz: 2100,
+			clickQ: 2,
+			clickGain: .35,
+			duration: .055
+		});
+		[
+			523.25,
+			659.25,
+			783.99
+		].forEach((freq, idx) => {
+			const osc = ctx.createOscillator();
+			const gain = ctx.createGain();
+			const t = now + idx * .045;
+			osc.type = "triangle";
+			osc.frequency.setValueAtTime(freq, t);
+			gain.gain.setValueAtTime(1e-4, t);
+			gain.gain.linearRampToValueAtTime(.075, t + .01);
+			gain.gain.exponentialRampToValueAtTime(1e-4, t + .16);
+			osc.connect(gain);
+			gain.connect(ctx.destination);
+			osc.start(t);
+			osc.stop(t + .18);
+		});
+	}
+	playGameStart() {
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		[392, 523.25].forEach((freq, idx) => {
+			const osc = ctx.createOscillator();
+			const gain = ctx.createGain();
+			const t = now + idx * .085;
+			osc.type = "sine";
+			osc.frequency.setValueAtTime(freq, t);
+			gain.gain.setValueAtTime(1e-4, t);
+			gain.gain.linearRampToValueAtTime(.08, t + .01);
+			gain.gain.exponentialRampToValueAtTime(1e-4, t + .18);
+			osc.connect(gain);
+			gain.connect(ctx.destination);
+			osc.start(t);
+			osc.stop(t + .2);
+		});
+	}
+	playGameEnd(outcome) {
+		haptics.trigger(outcome === "win" ? "success" : "warning");
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		(outcome === "win" ? [
+			523.25,
+			659.25,
+			783.99,
+			1046.5
+		] : outcome === "lose" ? [
+			392,
+			349.23,
+			293.66
+		] : [440, 440]).forEach((freq, idx) => {
+			const osc = ctx.createOscillator();
+			const gain = ctx.createGain();
+			const t = now + idx * .09;
+			osc.type = "triangle";
+			osc.frequency.setValueAtTime(freq, t);
+			gain.gain.setValueAtTime(1e-4, t);
+			gain.gain.linearRampToValueAtTime(.08, t + .012);
+			gain.gain.exponentialRampToValueAtTime(1e-4, t + .22);
+			osc.connect(gain);
+			gain.connect(ctx.destination);
+			osc.start(t);
+			osc.stop(t + .24);
+		});
+	}
+	playIllegal() {
+		haptics.trigger("error");
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		this.triggerWoodThud(ctx, now, {
+			bodyStartHz: 115,
+			bodyEndHz: 70,
+			bodyGain: .15,
+			clickHz: 600,
+			clickQ: 1.5,
+			clickGain: .12,
+			duration: .045
+		});
 	}
 };
+var chessSounds = new ChessSoundEngine();
+// src/games/chess/ChessPieces.tsx
+function getPalette(color, styleId) {
+	if (styleId === "wood") return color === "w" ? {
+		fill: "#f4d9a6",
+		shade: "#dfb673",
+		stroke: "#693f18",
+		detail: "#7a4b1f",
+		strokeWidth: 1.75
+	} : {
+		fill: "#5a361a",
+		shade: "#3c210d",
+		stroke: "#221004",
+		detail: "#d6ac78",
+		strokeWidth: 1.75
+	};
+	if (styleId === "minimal") return color === "w" ? {
+		fill: "#ffffff",
+		shade: "#e2e8f0",
+		stroke: "#334155",
+		detail: "#475569",
+		strokeWidth: 1.25
+	} : {
+		fill: "#2b2926",
+		shade: "#1a1816",
+		stroke: "#11100f",
+		detail: "#cbd5e1",
+		strokeWidth: 1.25
+	};
+	if (styleId === "classic") return color === "w" ? {
+		fill: "#fcfaf2",
+		shade: "#e3ddc9",
+		stroke: "#272522",
+		detail: "#272522",
+		strokeWidth: 1.75
+	} : {
+		fill: "#3c3a37",
+		shade: "#262422",
+		stroke: "#161513",
+		detail: "#cfcbc2",
+		strokeWidth: 1.75
+	};
+	return color === "w" ? {
+		fill: "#ffffff",
+		shade: "#dedede",
+		stroke: "#312e2b",
+		detail: "#312e2b",
+		strokeWidth: 1.8
+	} : {
+		fill: "#565350",
+		shade: "#3f3c39",
+		stroke: "#242220",
+		detail: "#242220",
+		strokeWidth: 1.8
+	};
+}
+var ChessPieceSvg = ({ color, type, styleId = "neo", className = "w-full h-full" }) => {
+	const p = getPalette(color, styleId);
+	const isClassic = styleId === "classic";
+	const isMinimal = styleId === "minimal";
+	const isBlack = color === "b";
+	const innerLine = isBlack && styleId === "neo" ? "#242220" : p.detail;
+	const highlightTint = isBlack ? "rgba(255,255,255,0.14)" : "rgba(0,0,0,0.09)";
+	const renderShape = () => {
+		switch (type) {
+			case "p": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+				stroke: p.stroke,
+				strokeWidth: p.strokeWidth,
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M12.5 39.5c0-2.6 2.5-4.3 5.5-5h9c3 .7 5.5 2.4 5.5 5v1.5h-20v-1.5z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M18 34.5c1.5-4.5 1.8-8.2 1.2-11.5h6.6c-.6 3.3-.3 7 1.2 11.5H18z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+						cx: "22.5",
+						cy: "22.2",
+						rx: isClassic ? 5.6 : 5.1,
+						ry: "1.8",
+						fill: p.shade
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+						cx: "22.5",
+						cy: "15.5",
+						r: isClassic ? 5.1 : 5.4,
+						fill: p.fill
+					}),
+					!isMinimal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M26 11.8c1.5 1.7 1.7 4.7.3 6.8-.9 1.3-2.1 2-3.5 2.1",
+						fill: "none",
+						stroke: highlightTint,
+						strokeWidth: "2.1"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13 39.5h19",
+						stroke: p.stroke,
+						strokeWidth: "1.2",
+						opacity: "0.55"
+					})
+				]
+			});
+			case "r": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+				stroke: p.stroke,
+				strokeWidth: p.strokeWidth,
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M10.5 39.5h24v2H10.5z",
+						fill: p.shade
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M12.5 35.5h20l1.5 4h-23l1.5-4z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M14.5 17.5h16l-1.2 18H15.7l-1.2-18z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M12.2 10.2h4.2v3.1h3.5v-3.1h5.2v3.1h3.5v-3.1h4.2v5.4l-2.3 1.9H14.5l-2.3-1.9v-5.4z",
+						fill: p.fill
+					}),
+					!isMinimal && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M15 17.8h15",
+							stroke: innerLine,
+							strokeWidth: "1.2",
+							opacity: "0.7"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M15.8 35.2h13.4",
+							stroke: innerLine,
+							strokeWidth: "1.2",
+							opacity: "0.7"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M27.5 19.5l-.8 14.5",
+							stroke: highlightTint,
+							strokeWidth: "2.4"
+						})
+					] })
+				]
+			});
+			case "n": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+				stroke: p.stroke,
+				strokeWidth: p.strokeWidth,
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M11 39.5h23v2H11z",
+						fill: p.shade
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13 36.2h19l1.2 3.3H11.8l1.2-3.3z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M15 36.2c.6-6.2 3-10.3 6.2-12.5-.8-1.4-2.5-.8-4.2.5-1.5 1.1-3.2 1.2-4.6.2-1.2-.9-1.4-2.8-.4-4.2 1.4-2 4.3-4.7 6.8-6.8l.4-4.1 3.7 2.4c1.3-.3 2.7-.2 4 .3 5.2 1.9 8.1 7.2 8.1 14.5 0 3.7-.7 6.8-1.6 9.7H15z",
+						fill: p.fill
+					}),
+					!isMinimal && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+							d: "M27.2 13.3c3 2.5 4.4 7.5 4.1 14.5-.2 2.8-.7 5.2-1.3 7.1",
+							fill: "none",
+							stroke: highlightTint,
+							strokeWidth: "2.3"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "19",
+							cy: "17.2",
+							r: "1.25",
+							fill: isBlack ? "#e5e5e5" : p.stroke,
+							stroke: "none"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+							cx: "14.2",
+							cy: "22.1",
+							r: "0.95",
+							fill: isBlack ? "#d4d4d4" : p.stroke,
+							stroke: "none"
+						})
+					] })
+				]
+			});
+			case "b": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+				stroke: p.stroke,
+				strokeWidth: p.strokeWidth,
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M11 39.5h23v2H11z",
+						fill: p.shade
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13.5 35.8c2.6-1.2 5.7-1.6 9-1.6s6.4.4 9 1.6l1.5 3.7H12l1.5-3.7z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M17.2 34.2c-2.6-3.7-3.4-7.5-2.4-11.2 1-3.8 4-7.4 7.7-10.3 3.7 2.9 6.7 6.5 7.7 10.3 1 3.7.2 7.5-2.4 11.2H17.2z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+						cx: "22.5",
+						cy: "9.8",
+						r: "2.6",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ellipse", {
+						cx: "22.5",
+						cy: "34.1",
+						rx: "6.2",
+						ry: "1.7",
+						fill: p.shade
+					}),
+					!isMinimal && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M20.2 21.8l4.6-4.6M20.4 25.4h4.2M22.5 23.3v4.2",
+						stroke: isBlack ? "#d6d3ce" : p.stroke,
+						strokeWidth: "1.65"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M26.5 18.2c1.6 2.5 2 6.2.6 10.8",
+						fill: "none",
+						stroke: highlightTint,
+						strokeWidth: "2.2"
+					})] })
+				]
+			});
+			case "q": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+				stroke: p.stroke,
+				strokeWidth: p.strokeWidth,
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M10.5 39.5h24v2H10.5z",
+						fill: p.shade
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M12.5 35.6h20l1.5 3.9H11l1.5-3.9z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13 35.6L8.2 16.5l7.5 6.8 3.2-10.4 3.6 9.5 3.6-9.5 3.2 10.4 7.5-6.8L32 35.6H13z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+						cx: "7.8",
+						cy: "14.8",
+						r: "2.1",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+						cx: "14.3",
+						cy: "11.2",
+						r: "2.1",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+						cx: "22.5",
+						cy: "9.5",
+						r: "2.3",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+						cx: "30.7",
+						cy: "11.2",
+						r: "2.1",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+						cx: "37.2",
+						cy: "14.8",
+						r: "2.1",
+						fill: p.fill
+					}),
+					!isMinimal && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13.3 33.4c5.8-1.4 12.6-1.4 18.4 0",
+						fill: "none",
+						stroke: isBlack ? "#c7c3bd" : p.stroke,
+						strokeWidth: "1.35"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M12.6 35.6h19.8",
+						stroke: innerLine,
+						strokeWidth: "1.2",
+						opacity: "0.7"
+					})] })
+				]
+			});
+			case "k": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("g", {
+				stroke: p.stroke,
+				strokeWidth: p.strokeWidth,
+				strokeLinecap: "round",
+				strokeLinejoin: "round",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M22.5 6.8v7.4M18.8 9.8h7.4",
+						stroke: p.stroke,
+						strokeWidth: "2.4"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M10.5 39.5h24v2H10.5z",
+						fill: p.shade
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M12.5 35.6h20l1.5 3.9H11l1.5-3.9z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13.2 35.6c-2.6-4.2-4.2-8.2-4.2-11.5 0-4.4 3.2-7.5 7.2-7.5 2.7 0 4.8 1.3 6.3 3.4 1.5-2.1 3.6-3.4 6.3-3.4 4 0 7.2 3.1 7.2 7.5 0 3.3-1.6 7.3-4.2 11.5H13.2z",
+						fill: p.fill
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M22.5 14c-2.1 0-3.5 1.8-3.5 4.4v10.5h7V18.4c0-2.6-1.4-4.4-3.5-4.4z",
+						fill: p.shade
+					}),
+					!isMinimal && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13.5 32.8c5.5-1.5 12.5-1.5 18 0",
+						fill: "none",
+						stroke: isBlack ? "#cfcbc4" : p.stroke,
+						strokeWidth: "1.35"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+						d: "M13 35.6h19",
+						stroke: innerLine,
+						strokeWidth: "1.2",
+						opacity: "0.7"
+					})] })
+				]
+			});
+		}
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+		viewBox: "0 0 45 45",
+		className,
+		"aria-hidden": "true",
+		children: renderShape()
+	});
+};
+// src/games/chess/chessThemes.ts
+var BOARD_THEMES = [
+	{
+		id: "green",
+		name: "Chess.com Cổ điển",
+		light: "#eeeed2",
+		dark: "#769656",
+		lastLight: "#f5f682",
+		lastDark: "#b9ca43",
+		selectedLight: "#f6f669",
+		selectedDark: "#baca44",
+		coordOnLight: "#769656",
+		coordOnDark: "#eeeed2",
+		dotColor: "rgba(0, 0, 0, 0.14)"
+	},
+	{
+		id: "walnut",
+		name: "Gỗ Óc Chó",
+		light: "#f0d9b5",
+		dark: "#b58863",
+		lastLight: "#f7ec74",
+		lastDark: "#dac34b",
+		selectedLight: "#f7ec74",
+		selectedDark: "#dac34b",
+		coordOnLight: "#b58863",
+		coordOnDark: "#f0d9b5",
+		dotColor: "rgba(0, 0, 0, 0.16)"
+	},
+	{
+		id: "tournament",
+		name: "Xanh Giải Đấu",
+		light: "#eae9d2",
+		dark: "#4b7399",
+		lastLight: "#a9d3e8",
+		lastDark: "#699dc4",
+		selectedLight: "#99cce6",
+		selectedDark: "#5b92bd",
+		coordOnLight: "#4b7399",
+		coordOnDark: "#eae9d2",
+		dotColor: "rgba(15, 23, 42, 0.16)"
+	},
+	{
+		id: "icy",
+		name: "Băng Giá",
+		light: "#e8edf9",
+		dark: "#7e93b8",
+		lastLight: "#c4dcff",
+		lastDark: "#7ba7e1",
+		selectedLight: "#b5d3ff",
+		selectedDark: "#6a97d4",
+		coordOnLight: "#7e93b8",
+		coordOnDark: "#e8edf9",
+		dotColor: "rgba(15, 23, 42, 0.16)"
+	},
+	{
+		id: "emerald",
+		name: "Lục Bảo Tối",
+		light: "#adbd8f",
+		dark: "#6f8f72",
+		lastLight: "#d8e072",
+		lastDark: "#9cb84f",
+		selectedLight: "#d8e072",
+		selectedDark: "#9cb84f",
+		coordOnLight: "#4d6a50",
+		coordOnDark: "#dce6c8",
+		dotColor: "rgba(0, 0, 0, 0.18)"
+	},
+	{
+		id: "marble",
+		name: "Đá Cẩm Thạch",
+		light: "#dcdcdc",
+		dark: "#5b5e63",
+		lastLight: "#e8e28c",
+		lastDark: "#a39f49",
+		selectedLight: "#ebe47f",
+		selectedDark: "#9e9941",
+		coordOnLight: "#5b5e63",
+		coordOnDark: "#dcdcdc",
+		dotColor: "rgba(0, 0, 0, 0.18)"
+	},
+	{
+		id: "coral",
+		name: "Hồng San Hô",
+		light: "#f9e3e6",
+		dark: "#d36f7d",
+		lastLight: "#fde89b",
+		lastDark: "#dfa259",
+		selectedLight: "#fce386",
+		selectedDark: "#d89a4d",
+		coordOnLight: "#d36f7d",
+		coordOnDark: "#f9e3e6",
+		dotColor: "rgba(0, 0, 0, 0.15)"
+	}
+];
+var PIECE_STYLES = [
+	{
+		id: "neo",
+		name: "Neo (Chess.com)",
+		desc: "Chuẩn hiện đại sắc nét"
+	},
+	{
+		id: "classic",
+		name: "Staunton Cổ Điển",
+		desc: "Đường nét truyền thống"
+	},
+	{
+		id: "wood",
+		name: "Gỗ Thủ Công",
+		desc: "Sắc gỗ sồi & óc chó"
+	},
+	{
+		id: "minimal",
+		name: "Tối Giản Phẳng",
+		desc: "Hình khối hiện đại"
+	}
+];
+function getBoardTheme(id) {
+	return BOARD_THEMES.find((t) => t.id === id) || BOARD_THEMES[0];
+}
+// src/games/ChessGame.tsx
 var PIECE_VAL = {
 	p: 100,
 	n: 320,
@@ -44365,6 +45420,10 @@ var PST_CENTER = [
 		-20
 	]
 ];
+var CHESS_THEME_KEY = "ht_chess_board_theme_v1";
+var CHESS_PIECE_KEY = "ht_chess_piece_style_v1";
+var CHESS_SOUND_KEY = "ht_chess_sound_v1";
+var INITIAL_CLOCK_SECONDS = 600;
 function createInitialState() {
 	const back = [
 		"r",
@@ -44693,7 +45752,8 @@ function applyMoveRaw(state, move, recordNotation = false) {
 	if (recordNotation) {
 		const files = "abcdefgh";
 		const sqTo = `${files[tc]}${8 - tr}`;
-		const note = move.isCastle === "K" ? "O-O" : move.isCastle === "Q" ? "O-O-O" : `${moving.type === "p" ? captured ? files[fc] : "" : moving.type.toUpperCase()}${captured ? "x" : ""}${sqTo}${move.promo ? `=${move.promo.toUpperCase()}` : ""}`;
+		const checkSuffix = isInCheck(board, nextTurn) ? "+" : "";
+		const note = move.isCastle === "K" ? `O-O${checkSuffix}` : move.isCastle === "Q" ? `O-O-O${checkSuffix}` : `${moving.type === "p" ? captured ? files[fc] : "" : moving.type.toUpperCase()}${captured ? "x" : ""}${sqTo}${move.promo ? `=${move.promo.toUpperCase()}` : ""}${checkSuffix}`;
 		history = [...state.history, note];
 	}
 	return {
@@ -44778,14 +45838,82 @@ function minimax(state, depth, alpha, beta, maximizing) {
 		};
 	}
 }
-var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo }) => {
-	const [state, setState] = (0, import_react.useState)(createInitialState);
+function detectOpeningName(history) {
+	const clean = history.map((m) => m.replace(/[+#]/g, ""));
+	const line = clean.slice(0, 6).join(" ");
+	if (line.startsWith("e4 c5 Nf3 d6")) return "Phòng thủ Sicilian (Najdorf/Classical)";
+	if (line.startsWith("e4 c5")) return "Phòng thủ Sicilian";
+	if (line.startsWith("e4 e5 Nf3 Nc6 Bb5")) return "Khai cuộc Tây Ban Nha (Ruy Lopez)";
+	if (line.startsWith("e4 e5 Nf3 Nc6 Bc4")) return "Ván Ý (Italian Game)";
+	if (line.startsWith("e4 e5 Nf3 Nc6")) return "Khai cuộc Hai Mã / Ba Mã";
+	if (line.startsWith("e4 e5")) return "Khai cuộc Mở (King’s Pawn Game)";
+	if (line.startsWith("e4 e6")) return "Phòng thủ Pháp (French Defense)";
+	if (line.startsWith("e4 c6")) return "Phòng thủ Caro-Kann";
+	if (line.startsWith("d4 d5 c4")) return "Gambit Hậu (Queen’s Gambit)";
+	if (line.startsWith("d4 Nf6 c4 g6")) return "Phòng thủ Ấn Độ Vua";
+	if (line.startsWith("d4 d5")) return "Khai cuộc Tốt Hậu (Closed Game)";
+	if (line.startsWith("c4")) return "Khai cuộc Anh (English Opening)";
+	if (line.startsWith("Nf3")) return "Khai cuộc Réti";
+	if (clean.length === 0) return "Vị trí xuất phát chuẩn";
+	if (clean[0] === "e4") return "Khai cuộc Tốt Vua (e4)";
+	if (clean[0] === "d4") return "Khai cuộc Tốt Hậu (d4)";
+	return "Thế trận tự do";
+}
+function formatClock(sec) {
+	const s = Math.max(0, Math.floor(sec));
+	const m = Math.floor(s / 60);
+	const r = s % 60;
+	return `${m}:${r < 10 ? "0" : ""}${r}`;
+}
+function playChessMoveSound(prevBoard, nextBoard, nextTurn, move, isOpponent) {
+	if (isInCheck(nextBoard, nextTurn)) chessSounds.playCheck();
+	else if (move.promo) chessSounds.playPromote();
+	else if (move.isCastle) chessSounds.playCastle();
+	else if (prevBoard[move.to[0]][move.to[1]] || move.isEp) chessSounds.playCapture();
+	else chessSounds.playMove(isOpponent);
+}
+var ChessGame = ({ currentUserId, username, avatarUrl, currentElo = 1e3, mode, difficulty, activeMatch, onFinishSolo, onToast }) => {
+	const [snapshots, setSnapshots] = (0, import_react.useState)(() => [createInitialState()]);
+	const [viewStep, setViewStep] = (0, import_react.useState)(null);
 	const [selected, setSelected] = (0, import_react.useState)(null);
+	const [dragFrom, setDragFrom] = (0, import_react.useState)(null);
 	const [promoPending, setPromoPending] = (0, import_react.useState)(null);
 	const [flipped, setFlipped] = (0, import_react.useState)(false);
 	const [aiThinking, setAiThinking] = (0, import_react.useState)(false);
-	const [resultBanner, setResultBanner] = (0, import_react.useState)(null);
+	const [gameOverInfo, setGameOverInfo] = (0, import_react.useState)(null);
+	const [showEndModal, setShowEndModal] = (0, import_react.useState)(false);
+	const [showStylePanel, setShowStylePanel] = (0, import_react.useState)(false);
+	const [showEvalBar, setShowEvalBar] = (0, import_react.useState)(true);
+	const [soundEnabled, setSoundEnabled] = (0, import_react.useState)(() => {
+		try {
+			return localStorage.getItem(CHESS_SOUND_KEY) !== "0";
+		} catch {
+			return true;
+		}
+	});
+	const [boardThemeId, setBoardThemeId] = (0, import_react.useState)(() => {
+		try {
+			return localStorage.getItem(CHESS_THEME_KEY) || "green";
+		} catch {
+			return "green";
+		}
+	});
+	const [pieceStyleId, setPieceStyleId] = (0, import_react.useState)(() => {
+		try {
+			return localStorage.getItem(CHESS_PIECE_KEY) || "neo";
+		} catch {
+			return "neo";
+		}
+	});
+	const [clocks, setClocks] = (0, import_react.useState)({
+		w: INITIAL_CLOCK_SECONDS,
+		b: INITIAL_CLOCK_SECONDS
+	});
 	const soloReportedRef = (0, import_react.useRef)(false);
+	const moveListRef = (0, import_react.useRef)(null);
+	const liveState = snapshots[snapshots.length - 1];
+	const isViewingHistory = viewStep !== null && viewStep < snapshots.length - 1;
+	const displayState = isViewingHistory ? snapshots[viewStep] : liveState;
 	const isOnline = mode === "online" && activeMatch;
 	const myColor = (0, import_react.useMemo)(() => {
 		if (!isOnline || !activeMatch) return "w";
@@ -44795,43 +45923,129 @@ var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo })
 		activeMatch,
 		currentUserId
 	]);
+	const theme = (0, import_react.useMemo)(() => getBoardTheme(boardThemeId), [boardThemeId]);
 	(0, import_react.useEffect)(() => {
-		setState(createInitialState());
+		chessSounds.enabled = soundEnabled;
+		try {
+			localStorage.setItem(CHESS_SOUND_KEY, soundEnabled ? "1" : "0");
+		} catch {}
+	}, [soundEnabled]);
+	(0, import_react.useEffect)(() => {
+		try {
+			localStorage.setItem(CHESS_THEME_KEY, boardThemeId);
+		} catch {}
+	}, [boardThemeId]);
+	(0, import_react.useEffect)(() => {
+		try {
+			localStorage.setItem(CHESS_PIECE_KEY, pieceStyleId);
+		} catch {}
+	}, [pieceStyleId]);
+	(0, import_react.useEffect)(() => {
+		if (moveListRef.current && !isViewingHistory) moveListRef.current.scrollTop = moveListRef.current.scrollHeight;
+	}, [liveState.history.length, isViewingHistory]);
+	(0, import_react.useEffect)(() => {
+		setSnapshots([createInitialState()]);
+		setViewStep(null);
 		setSelected(null);
+		setDragFrom(null);
 		setPromoPending(null);
-		setResultBanner(null);
+		setGameOverInfo(null);
+		setShowEndModal(false);
+		setClocks({
+			w: INITIAL_CLOCK_SECONDS,
+			b: INITIAL_CLOCK_SECONDS
+		});
 		soloReportedRef.current = false;
 		setFlipped(Boolean(isOnline && activeMatch && activeMatch.players[1].userId === currentUserId));
+		chessSounds.playGameStart();
 	}, [
 		activeMatch?.matchId,
 		mode,
 		currentUserId,
 		isOnline
 	]);
-	const legalMoves = (0, import_react.useMemo)(() => getLegalMoves(state, state.turn), [state]);
-	const inCheck = (0, import_react.useMemo)(() => isInCheck(state.board, state.turn), [state]);
+	(0, import_react.useEffect)(() => {
+		if (gameOverInfo || liveState.history.length === 0) return;
+		const timer = window.setInterval(() => {
+			setClocks((prev) => {
+				const activeTurn = liveState.turn;
+				const nextVal = prev[activeTurn] - 1;
+				if (nextVal <= 0) {
+					const winnerColor = activeTurn === "w" ? "b" : "w";
+					const userWon = isOnline ? winnerColor === myColor : mode === "ai" ? winnerColor === "w" : true;
+					setGameOverInfo({
+						title: winnerColor === "w" ? "Trắng thắng!" : "Đen thắng!",
+						subtitle: "Hết thời gian thi đấu",
+						outcome: isOnline || mode === "ai" ? userWon ? "win" : "lose" : "win",
+						eloGain: mode === "ai" && userWon ? 2 : void 0
+					});
+					setShowEndModal(true);
+					chessSounds.playGameEnd(userWon ? "win" : "lose");
+					if (isOnline && activeMatch) {
+						const winnerId = winnerColor === "w" ? activeMatch.players[0].userId : activeMatch.players[1].userId;
+						arenaSocket.finishMatch(activeMatch.matchId, winnerId, false, "Hết thời gian thi đấu");
+					} else if (mode === "ai" && !soloReportedRef.current) {
+						soloReportedRef.current = true;
+						onFinishSolo("chess", userWon, userWon ? 100 : 15);
+						if (userWon) onToast("Thắng máy hết giờ! +2 Elo");
+					}
+					return {
+						...prev,
+						[activeTurn]: 0
+					};
+				}
+				return {
+					...prev,
+					[activeTurn]: nextVal
+				};
+			});
+		}, 1e3);
+		return () => clearInterval(timer);
+	}, [
+		activeMatch,
+		gameOverInfo,
+		isOnline,
+		liveState.history.length,
+		liveState.turn,
+		mode,
+		myColor,
+		onFinishSolo,
+		onToast
+	]);
+	const legalMoves = (0, import_react.useMemo)(() => getLegalMoves(liveState, liveState.turn), [liveState]);
+	const inCheck = (0, import_react.useMemo)(() => isInCheck(displayState.board, displayState.turn), [displayState]);
 	const checkGameEnd = (0, import_react.useCallback)((nextState) => {
 		if (getLegalMoves(nextState, nextState.turn).length === 0) {
 			if (isInCheck(nextState.board, nextState.turn)) {
 				const winnerColor = nextState.turn === "w" ? "b" : "w";
-				const msg = `Chiếu bí! Bên ${winnerColor === "w" ? "Trắng" : "Đen"} giành chiến thắng`;
-				setResultBanner(msg);
+				const userWon = isOnline ? winnerColor === myColor : mode === "ai" ? winnerColor === "w" : true;
+				const eloGain = mode === "ai" && userWon ? 2 : void 0;
+				const reasonMsg = `Chiếu bí! Bên ${winnerColor === "w" ? "Trắng" : "Đen"} thắng`;
+				setGameOverInfo({
+					title: isOnline || mode === "ai" ? userWon ? "Bạn đã thắng!" : "Bạn đã thua" : `${winnerColor === "w" ? "Trắng" : "Đen"} thắng!`,
+					subtitle: "Bằng chiếu bí (Checkmate)",
+					outcome: isOnline || mode === "ai" ? userWon ? "win" : "lose" : "win",
+					eloGain
+				});
+				setShowEndModal(true);
+				chessSounds.playGameEnd(userWon ? "win" : "lose");
 				if (isOnline && activeMatch) {
 					const winnerId = winnerColor === "w" ? activeMatch.players[0].userId : activeMatch.players[1].userId;
-					if (winnerId === currentUserId) soundFX.playWin();
-					else soundFX.playLose();
-					arenaSocket.finishMatch(activeMatch.matchId, winnerId, false, msg);
+					arenaSocket.finishMatch(activeMatch.matchId, winnerId, false, reasonMsg);
 				} else if (mode === "ai" && !soloReportedRef.current) {
 					soloReportedRef.current = true;
-					const won = winnerColor === "w";
-					if (won) soundFX.playWin();
-					else soundFX.playLose();
-					onFinishSolo("chess", won, won ? 100 : 20);
+					onFinishSolo("chess", userWon, userWon ? 100 : 20);
+					if (userWon) onToast("Chiếu bí thắng máy! Bạn được cộng +2 Elo");
 				}
 			} else {
-				const msg = "Hòa cờ (Stalemate)";
-				setResultBanner(msg);
-				if (isOnline && activeMatch) arenaSocket.finishMatch(activeMatch.matchId, null, true, msg);
+				setGameOverInfo({
+					title: "Ván đấu hòa",
+					subtitle: "Hòa cờ (Stalemate)",
+					outcome: "draw"
+				});
+				setShowEndModal(true);
+				chessSounds.playGameEnd("draw");
+				if (isOnline && activeMatch) arenaSocket.finishMatch(activeMatch.matchId, null, true, "Hòa cờ (Stalemate)");
 				else if (mode === "ai" && !soloReportedRef.current) {
 					soloReportedRef.current = true;
 					onFinishSolo("chess", false, 50);
@@ -44839,13 +46053,29 @@ var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo })
 			}
 			return true;
 		}
+		if (nextState.halfMove >= 100) {
+			setGameOverInfo({
+				title: "Ván đấu hòa",
+				subtitle: "Hòa theo luật 50 nước đi",
+				outcome: "draw"
+			});
+			setShowEndModal(true);
+			chessSounds.playGameEnd("draw");
+			if (isOnline && activeMatch) arenaSocket.finishMatch(activeMatch.matchId, null, true, "Hòa theo luật 50 nước");
+			else if (mode === "ai" && !soloReportedRef.current) {
+				soloReportedRef.current = true;
+				onFinishSolo("chess", false, 50);
+			}
+			return true;
+		}
 		return false;
 	}, [
 		activeMatch,
-		currentUserId,
 		isOnline,
 		mode,
-		onFinishSolo
+		myColor,
+		onFinishSolo,
+		onToast
 	]);
 	(0, import_react.useEffect)(() => {
 		if (!isOnline || !activeMatch) return;
@@ -44853,14 +46083,14 @@ var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo })
 			if (event === "match:move") {
 				const data = payload;
 				if (data.matchId !== activeMatch.matchId || data.fromUserId === currentUserId) return;
-				setState((prev) => {
-					const next = applyMoveRaw(prev, data.move, true);
-					if (isInCheck(next.board, next.turn)) soundFX.playCheck();
-					else if (prev.board[data.move.to[0]][data.move.to[1]]) soundFX.playCapture();
-					else soundFX.playMove();
+				setSnapshots((prev) => {
+					const latest = prev[prev.length - 1];
+					const next = applyMoveRaw(latest, data.move, true);
+					playChessMoveSound(latest.board, next.board, next.turn, data.move, true);
 					checkGameEnd(next);
-					return next;
+					return [...prev, next];
 				});
+				setViewStep(null);
 			}
 		});
 	}, [
@@ -44870,8 +46100,9 @@ var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo })
 		isOnline
 	]);
 	(0, import_react.useEffect)(() => {
-		if (mode !== "ai" || resultBanner || state.turn !== "b") return;
+		if (mode !== "ai" || gameOverInfo || liveState.turn !== "b") return;
 		setAiThinking(true);
+		const delayMs = difficulty === "easy" ? 280 : difficulty === "medium" ? 360 : 420;
 		const timer = window.setTimeout(() => {
 			const depth = {
 				easy: 1,
@@ -44880,34 +46111,33 @@ var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo })
 			}[difficulty];
 			let chosen;
 			if (difficulty === "easy" && Math.random() < .35) {
-				const all = getLegalMoves(state, "b");
+				const all = getLegalMoves(liveState, "b");
 				chosen = all[Math.floor(Math.random() * all.length)];
-			} else chosen = minimax(state, depth, -1e400, 1e400, false).move;
+			} else chosen = minimax(liveState, depth, -1e400, 1e400, false).move;
 			if (chosen) {
-				const next = applyMoveRaw(state, chosen, true);
-				if (isInCheck(next.board, next.turn)) soundFX.playCheck();
-				else if (state.board[chosen.to[0]][chosen.to[1]]) soundFX.playCapture();
-				else soundFX.playMove();
-				setState(next);
+				const next = applyMoveRaw(liveState, chosen, true);
+				playChessMoveSound(liveState.board, next.board, next.turn, chosen, true);
+				setSnapshots((prev) => [...prev, next]);
+				setViewStep(null);
 				checkGameEnd(next);
 			}
 			setAiThinking(false);
-		}, 260);
+		}, delayMs);
 		return () => clearTimeout(timer);
 	}, [
 		checkGameEnd,
 		difficulty,
-		mode,
-		resultBanner,
-		state
+		gameOverInfo,
+		liveState,
+		mode
 	]);
 	const executeMove = (move) => {
-		const next = applyMoveRaw(state, move, true);
-		if (isInCheck(next.board, next.turn)) soundFX.playCheck();
-		else if (state.board[move.to[0]][move.to[1]] || move.isEp) soundFX.playCapture();
-		else soundFX.playMove();
-		setState(next);
+		const next = applyMoveRaw(liveState, move, true);
+		playChessMoveSound(liveState.board, next.board, next.turn, move, false);
+		setSnapshots((prev) => [...prev, next]);
+		setViewStep(null);
 		setSelected(null);
+		setDragFrom(null);
 		setPromoPending(null);
 		if (isOnline && activeMatch) {
 			const nextTurnId = next.turn === "w" ? activeMatch.players[0].userId : activeMatch.players[1].userId;
@@ -44915,61 +46145,134 @@ var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo })
 		}
 		checkGameEnd(next);
 	};
+	const tryMoveBetween = (from, toR, toC) => {
+		const matching = legalMoves.filter((m) => m.from[0] === from[0] && m.from[1] === from[1] && m.to[0] === toR && m.to[1] === toC);
+		if (matching.length > 0) {
+			if (matching.some((m) => m.promo)) {
+				setPromoPending({
+					from,
+					to: [toR, toC]
+				});
+				return true;
+			}
+			executeMove(matching[0]);
+			return true;
+		}
+		return false;
+	};
 	const handleSquareClick = (r, c) => {
-		if (resultBanner || aiThinking || promoPending) return;
-		if (isOnline && state.turn !== myColor) return;
-		if (mode === "ai" && state.turn !== "w") return;
+		if (isViewingHistory) {
+			setViewStep(null);
+			return;
+		}
+		if (gameOverInfo || aiThinking || promoPending) return;
+		if (isOnline && liveState.turn !== myColor) return;
+		if (mode === "ai" && liveState.turn !== "w") return;
 		if (selected) {
-			const matching = legalMoves.filter((m) => m.from[0] === selected[0] && m.from[1] === selected[1] && m.to[0] === r && m.to[1] === c);
-			if (matching.length > 0) {
-				if (matching.some((m) => m.promo)) {
-					setPromoPending({
-						from: selected,
-						to: [r, c]
-					});
-					return;
-				}
-				executeMove(matching[0]);
+			if (selected[0] === r && selected[1] === c) {
+				setSelected(null);
 				return;
 			}
+			if (tryMoveBetween(selected, r, c)) return;
 		}
-		const clickedPiece = state.board[r][c];
-		if (clickedPiece && clickedPiece.color === state.turn) setSelected([r, c]);
-		else setSelected(null);
+		const clickedPiece = liveState.board[r][c];
+		if (clickedPiece && clickedPiece.color === liveState.turn) setSelected([r, c]);
+		else {
+			if (selected) chessSounds.playIllegal();
+			setSelected(null);
+		}
 	};
 	const selectedTargets = (0, import_react.useMemo)(() => {
-		if (!selected) return /* @__PURE__ */ new Set();
-		const set = /* @__PURE__ */ new Set();
-		for (const m of legalMoves) if (m.from[0] === selected[0] && m.from[1] === selected[1]) set.add(`${m.to[0]}-${m.to[1]}`);
-		return set;
-	}, [legalMoves, selected]);
+		const map = /* @__PURE__ */ new Map();
+		if (!selected || isViewingHistory) return map;
+		for (const m of legalMoves) if (m.from[0] === selected[0] && m.from[1] === selected[1]) {
+			const isCapture = Boolean(liveState.board[m.to[0]][m.to[1]] || m.isEp);
+			map.set(`${m.to[0]}-${m.to[1]}`, isCapture);
+		}
+		return map;
+	}, [
+		isViewingHistory,
+		legalMoves,
+		liveState.board,
+		selected
+	]);
 	const kingCheckPos = (0, import_react.useMemo)(() => {
 		if (!inCheck) return null;
-		return findKing(state.board, state.turn);
+		return findKing(displayState.board, displayState.turn);
 	}, [
-		inCheck,
-		state.board,
-		state.turn
+		displayState.board,
+		displayState.turn,
+		inCheck
 	]);
 	const materialScore = (list) => list.reduce((acc, t) => acc + Math.round(PIECE_VAL[t] / 100), 0);
-	const wMat = materialScore(state.captured.w);
-	const bMat = materialScore(state.captured.b);
+	const wMat = materialScore(displayState.captured.w);
+	const bMat = materialScore(displayState.captured.b);
+	const evalData = (0, import_react.useMemo)(() => {
+		if (gameOverInfo) {
+			if (gameOverInfo.outcome === "draw") return {
+				label: "0.0",
+				whitePct: 50
+			};
+			const whiteWon = mode === "ai" && gameOverInfo.outcome === "win" || isOnline && (myColor === "w" && gameOverInfo.outcome === "win" || myColor === "b" && gameOverInfo.outcome === "lose") || !isOnline && mode === "local" && liveState.turn === "b";
+			return {
+				label: whiteWon ? "1-0" : "0-1",
+				whitePct: whiteWon ? 100 : 0
+			};
+		}
+		const pawns = evaluateBoard(displayState.board) / 100;
+		const whitePct = 50 + Math.max(-10, Math.min(10, pawns)) / 10 * 44;
+		const absLabel = Math.abs(pawns).toFixed(1);
+		return {
+			label: pawns > .15 ? `+${absLabel}` : pawns < -.15 ? `-${absLabel}` : "0.0",
+			whitePct
+		};
+	}, [
+		displayState.board,
+		gameOverInfo,
+		isOnline,
+		liveState.turn,
+		mode,
+		myColor
+	]);
 	const resetGame = () => {
 		if (isOnline) return;
-		setState(createInitialState());
+		setSnapshots([createInitialState()]);
+		setViewStep(null);
 		setSelected(null);
+		setDragFrom(null);
 		setPromoPending(null);
-		setResultBanner(null);
+		setGameOverInfo(null);
+		setShowEndModal(false);
+		setClocks({
+			w: INITIAL_CLOCK_SECONDS,
+			b: INITIAL_CLOCK_SECONDS
+		});
 		soloReportedRef.current = false;
+		chessSounds.playGameStart();
+	};
+	const handleUndo = () => {
+		if (isOnline || gameOverInfo || aiThinking) return;
+		const stepBack = mode === "ai" ? 2 : 1;
+		if (snapshots.length <= stepBack) return;
+		setSnapshots((prev) => prev.slice(0, prev.length - stepBack));
+		setViewStep(null);
+		setSelected(null);
+		chessSounds.playMove(false);
 	};
 	const resign = () => {
-		if (resultBanner) return;
+		if (gameOverInfo) return;
 		if (isOnline && activeMatch) {
 			const opp = activeMatch.players.find((p) => p.userId !== currentUserId);
 			if (opp) arenaSocket.finishMatch(activeMatch.matchId, opp.userId, false, "Đối thủ đã đầu hàng");
 			return;
 		}
-		setResultBanner("Bạn đã đầu hàng. AI thắng ván này.");
+		setGameOverInfo({
+			title: "Bạn đã đầu hàng",
+			subtitle: "Máy giành chiến thắng ván này",
+			outcome: "lose"
+		});
+		setShowEndModal(true);
+		chessSounds.playGameEnd("lose");
 		if (mode === "ai" && !soloReportedRef.current) {
 			soloReportedRef.current = true;
 			onFinishSolo("chess", false, 10);
@@ -45013,203 +46316,568 @@ var ChessGame = ({ currentUserId, mode, difficulty, activeMatch, onFinishSolo })
 		6,
 		7
 	];
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "grid grid-cols-1 lg:grid-cols-[minmax(0,480px)_260px] gap-5 items-start justify-center",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "space-y-3",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700",
+	const topColor = flipped ? "w" : "b";
+	const bottomColor = flipped ? "b" : "w";
+	const botProfile = (0, import_react.useMemo)(() => {
+		if (difficulty === "easy") return {
+			name: "Bot Jimmy",
+			rating: 400,
+			tag: "Dễ"
+		};
+		if (difficulty === "medium") return {
+			name: "Bot Elena",
+			rating: 1e3,
+			tag: "Trung bình"
+		};
+		return {
+			name: "Bot Magnus AI",
+			rating: 1600,
+			tag: "Khó"
+		};
+	}, [difficulty]);
+	const onlineTopPlayer = isOnline && activeMatch ? activeMatch.players[topColor === "w" ? 0 : 1] : null;
+	const onlineBottomPlayer = isOnline && activeMatch ? activeMatch.players[bottomColor === "w" ? 0 : 1] : null;
+	const renderPlayerBar = (sideColor, position) => {
+		const isMyBar = isOnline ? sideColor === myColor : sideColor === "w";
+		const capturedByThisSide = sideColor === "w" ? displayState.captured.w : displayState.captured.b;
+		const matDiff = sideColor === "w" ? wMat - bMat : bMat - wMat;
+		const isTurn = !gameOverInfo && liveState.turn === sideColor;
+		const clockSec = clocks[sideColor];
+		const isLowTime = clockSec <= 20 && !gameOverInfo;
+		const onlinePl = position === "top" ? onlineTopPlayer : onlineBottomPlayer;
+		const name = isOnline && onlinePl ? onlinePl.username : isMyBar ? username : mode === "ai" ? botProfile.name : "Người chơi Đen";
+		const ratingText = isOnline ? isMyBar ? currentElo : onlinePl?.elo ?? 1e3 : isMyBar ? currentElo : mode === "ai" ? botProfile.rating : 1e3;
+		const sortedCap = [...capturedByThisSide].sort((a, b) => PIECE_VAL[a] - PIECE_VAL[b]);
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex items-center justify-between gap-2.5 py-1.5 px-1",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-2.5 min-w-0",
+				children: [isMyBar ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+					userId: currentUserId,
+					name: username,
+					url: avatarUrl,
+					size: "sm"
+				}) : isOnline && onlinePl ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Avatar, {
+					userId: onlinePl.userId,
+					name: onlinePl.username,
+					url: onlinePl.avatarUrl,
+					size: "sm"
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "w-8 h-8 rounded-md bg-[#454340] border border-white/10 flex items-center justify-center text-base shrink-0",
+					children: mode === "ai" ? "🤖" : "♟️"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 text-xs font-bold",
+						className: "flex items-center gap-1.5",
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `w-3 h-3 rounded-full border ${state.turn === "w" ? "bg-white border-slate-400" : "bg-slate-900 border-slate-500"}` }),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-slate-800 dark:text-slate-100",
-								children: resultBanner ? resultBanner : aiThinking ? "AI đang tính nước đi..." : state.turn === "w" ? "Lượt Trắng" : "Lượt Đen"
+								className: "text-[13px] font-bold text-white truncate",
+								children: name
 							}),
-							inCheck && !resultBanner && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "px-2 py-0.5 rounded-md bg-rose-500 text-white text-[10px] font-extrabold animate-pulse",
-								children: "CHIẾU TƯỚNG"
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-[12px] font-mono-num text-[#989795] shrink-0",
+								children: [
+									"(",
+									ratingText,
+									")"
+								]
+							}),
+							isMyBar && gameOverInfo?.eloGain && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "text-[11px] font-mono-num font-extrabold text-[#81b64c] shrink-0",
+								children: [
+									"+",
+									gameOverInfo.eloGain,
+									" Elo"
+								]
+							}),
+							!isMyBar && mode === "ai" && aiThinking && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[11px] text-[#81b64c] font-semibold animate-pulse",
+								children: "đang nghĩ..."
 							})
 						]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1.5",
+						className: "flex items-center gap-1 min-h-[16px]",
+						children: [sortedCap.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex items-center -space-x-1",
+							children: sortedCap.map((pt, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "w-3.5 h-3.5 inline-flex items-center justify-center",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChessPieceSvg, {
+									color: sideColor === "w" ? "b" : "w",
+									type: pt,
+									styleId: pieceStyleId
+								})
+							}, `${pt}-${idx}`))
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-[10px] text-[#7c7b79]",
+							children: sideColor === "w" ? "Quân Trắng" : "Quân Đen"
+						}), matDiff > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "text-[11px] font-mono-num font-bold text-[#989795] ml-1",
+							children: ["+", matDiff]
+						})]
+					})]
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: `px-3 py-1.5 rounded-[4px] font-mono-num text-sm sm:text-base font-extrabold tracking-tight min-w-[72px] text-right transition-colors ${isLowTime && isTurn ? "bg-[#b33430] text-white" : isTurn ? "bg-white text-[#262421] shadow-sm" : "bg-[#262421] text-[#989795] border border-white/5"}`,
+				children: formatClock(clockSec)
+			})]
+		});
+	};
+	const openingTitle = (0, import_react.useMemo)(() => detectOpeningName(displayState.history), [displayState.history]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "rounded-xl bg-[#302e2b] text-[#e7e6e4] p-2.5 sm:p-4 shadow-2xl border border-black/30",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid grid-cols-1 lg:grid-cols-[minmax(0,520px)_290px] gap-4 items-stretch justify-center",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-col justify-between",
+				children: [
+					renderPlayerBar(topColor, "top"),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-stretch gap-2 my-1",
+						children: [showEvalBar && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "w-3.5 sm:w-4 rounded-[3px] overflow-hidden bg-[#403d39] border border-black/40 flex flex-col justify-between relative shrink-0 select-none",
+							title: `Đánh giá thế cờ: ${evalData.label}`,
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "w-full bg-[#403d39] transition-all duration-300",
+									style: { height: `${100 - evalData.whitePct}%` }
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "w-full bg-[#f1f1f1] transition-all duration-300",
+									style: { height: `${evalData.whitePct}%` }
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: `absolute left-0 right-0 text-center text-[8px] font-mono-num font-black leading-none px-0.5 ${evalData.whitePct >= 50 ? "bottom-1 text-[#262421]" : "top-1 text-[#f1f1f1]"}`,
+									children: evalData.label
+								})
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative aspect-square w-full rounded-[3px] overflow-hidden shadow-[0_10px_28px_rgba(0,0,0,0.45)] select-none",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "grid w-full h-full",
+									style: {
+										gridTemplateColumns: "repeat(8, minmax(0, 1fr))",
+										gridTemplateRows: "repeat(8, minmax(0, 1fr))"
+									},
+									children: rowIndices.map((r) => colIndices.map((c) => {
+										const isLight = (r + c) % 2 === 0;
+										const piece = displayState.board[r][c];
+										const isSel = !isViewingHistory && selected?.[0] === r && selected?.[1] === c;
+										const targetCapture = selectedTargets.get(`${r}-${c}`);
+										const isTarget = targetCapture !== void 0;
+										const isLast = displayState.lastMove?.from[0] === r && displayState.lastMove?.from[1] === c || displayState.lastMove?.to[0] === r && displayState.lastMove?.to[1] === c;
+										const isKingChecked = kingCheckPos?.[0] === r && kingCheckPos?.[1] === c;
+										const squareBg = isSel ? isLight ? theme.selectedLight : theme.selectedDark : isLast ? isLight ? theme.lastLight : theme.lastDark : isLight ? theme.light : theme.dark;
+										const canDragPiece = !isViewingHistory && !gameOverInfo && !aiThinking && !promoPending && Boolean(piece) && piece?.color === liveState.turn && (!isOnline || liveState.turn === myColor) && (mode !== "ai" || liveState.turn === "w");
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => handleSquareClick(r, c),
+											onDragOver: (e) => {
+												if (dragFrom) e.preventDefault();
+											},
+											onDrop: (e) => {
+												e.preventDefault();
+												if (!dragFrom) return;
+												tryMoveBetween(dragFrom, r, c);
+												setDragFrom(null);
+											},
+											style: { backgroundColor: squareBg },
+											className: "relative aspect-square w-full h-full min-w-0 min-h-0 overflow-hidden p-0 flex items-center justify-center cursor-pointer focus:outline-none",
+											children: [
+												isKingChecked && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "absolute inset-0 pointer-events-none",
+													style: { background: "radial-gradient(circle, rgba(255,0,0,0.92) 0%, rgba(225,35,35,0.72) 45%, rgba(225,35,35,0) 76%)" }
+												}),
+												c === colIndices[0] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													style: { color: isLight ? theme.coordOnLight : theme.coordOnDark },
+													className: "absolute top-[2px] left-[3px] text-[9px] sm:text-[11px] font-bold leading-none pointer-events-none",
+													children: 8 - r
+												}),
+												r === rowIndices[7] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													style: { color: isLight ? theme.coordOnLight : theme.coordOnDark },
+													className: "absolute bottom-[2px] right-[3px] text-[9px] sm:text-[11px] font-bold leading-none pointer-events-none",
+													children: "abcdefgh"[c]
+												}),
+												isTarget && !targetCapture && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													style: { backgroundColor: theme.dotColor },
+													className: "w-[30%] h-[30%] rounded-full pointer-events-none z-10"
+												}),
+												isTarget && targetCapture && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													style: { borderColor: theme.dotColor },
+													className: "absolute w-[88%] h-[88%] rounded-full border-[4.5px] sm:border-[5.5px] pointer-events-none z-10"
+												}),
+												piece && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+													draggable: canDragPiece,
+													onDragStart: (e) => {
+														if (!canDragPiece) return;
+														e.dataTransfer.effectAllowed = "move";
+														setDragFrom([r, c]);
+														setSelected([r, c]);
+													},
+													onDragEnd: () => setDragFrom(null),
+													className: `w-[86%] h-[86%] flex items-center justify-center z-10 transition-transform duration-100 ${isSel ? "scale-[1.06]" : "hover:scale-[1.03]"} ${canDragPiece ? "cursor-grab active:cursor-grabbing" : ""}`,
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChessPieceSvg, {
+														color: piece.color,
+														type: piece.type,
+														styleId: pieceStyleId
+													})
+												})
+											]
+										}, `${r}-${c}`);
+									}))
+								}),
+								promoPending && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "absolute inset-0 bg-black/55 flex items-center justify-center z-30",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "bg-[#262421] rounded-lg p-3.5 shadow-2xl border border-white/15 text-center space-y-2.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-bold text-white",
+											children: "Chọn quân phong cấp"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "flex gap-1.5",
+											children: [
+												"q",
+												"r",
+												"b",
+												"n"
+											].map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => executeMove({
+													from: promoPending.from,
+													to: promoPending.to,
+													promo: t
+												}),
+												className: "w-13 h-13 p-1.5 rounded-md bg-[#3c3a37] hover:bg-[#81b64c] transition-colors flex items-center justify-center cursor-pointer",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChessPieceSvg, {
+													color: liveState.turn,
+													type: t,
+													styleId: pieceStyleId
+												})
+											}, t))
+										})]
+									})
+								}),
+								gameOverInfo && showEndModal && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "absolute inset-0 bg-black/55 backdrop-blur-[2px] flex items-center justify-center z-30 p-4",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "w-full max-w-[290px] rounded-xl bg-[#262421] border border-white/15 overflow-hidden shadow-2xl",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: `px-4 py-3 flex items-center justify-between ${gameOverInfo.outcome === "win" ? "bg-[#81b64c] text-white" : gameOverInfo.outcome === "lose" ? "bg-[#b33430] text-white" : "bg-[#4b4847] text-white"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-2",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Crown, { className: "w-4.5 h-4.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-sm font-extrabold",
+													children: gameOverInfo.title
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => setShowEndModal(false),
+												className: "p-1 rounded hover:bg-black/20 cursor-pointer",
+												title: "Đóng để xem bàn cờ",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+											})]
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "p-4 text-center space-y-3",
+											children: [
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+													className: "text-xs text-[#c3c2c0] font-medium",
+													children: gameOverInfo.subtitle
+												}),
+												gameOverInfo.eloGain && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "py-2 px-3 rounded-lg bg-[#302e2b] border border-white/10",
+													children: [
+														/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+															className: "text-[11px] text-[#989795]",
+															children: "Thưởng đấu với máy"
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "text-base font-mono-num font-black text-[#81b64c]",
+															children: [
+																"+",
+																gameOverInfo.eloGain,
+																" Elo"
+															]
+														}),
+														/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+															className: "text-[11px] font-mono-num text-[#c3c2c0]",
+															children: ["Elo hiện tại: ", currentElo]
+														})
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "flex gap-2",
+													children: [!isOnline && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: resetGame,
+														className: "flex-1 py-2.5 px-3 rounded-lg bg-[#81b64c] hover:bg-[#93c85c] border-b-[3px] border-[#45752a] text-white text-xs font-extrabold cursor-pointer whitespace-nowrap",
+														children: "Ván mới"
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+														type: "button",
+														onClick: () => setShowEndModal(false),
+														className: "flex-1 py-2.5 px-3 rounded-lg bg-[#3c3a37] hover:bg-[#4b4845] text-white text-xs font-bold cursor-pointer whitespace-nowrap",
+														children: "Xem bàn cờ"
+													})]
+												})
+											]
+										})]
+									})
+								})
+							]
+						})]
+					}),
+					renderPlayerBar(bottomColor, "bottom")
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "rounded-lg bg-[#262421] border border-white/5 flex flex-col overflow-hidden min-h-[420px]",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-3.5 py-2.5 bg-[#211f1c] border-b border-white/5 flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-xs font-extrabold text-white truncate",
+								children: gameOverInfo ? gameOverInfo.title : openingTitle
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "text-[11px] text-[#989795] truncate",
+								children: mode === "ai" ? `Đấu với ${botProfile.name} · Thắng +2 Elo` : isOnline ? `Cầm quân ${myColor === "w" ? "Trắng" : "Đen"} · Đấu hạng Elo` : "Chế độ 2 người cùng máy"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1 shrink-0",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setShowStylePanel((v) => !v),
+									className: `p-1.5 rounded-md transition-colors cursor-pointer ${showStylePanel ? "bg-[#81b64c] text-white" : "hover:bg-[#3c3a37] text-[#c3c2c0]"}`,
+									title: "Đổi phong cách bàn cờ & quân cờ",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: "w-4 h-4" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setShowEvalBar((v) => !v),
+									className: `p-1.5 rounded-md transition-colors cursor-pointer ${showEvalBar ? "bg-[#3c3a37] text-white" : "hover:bg-[#3c3a37] text-[#7c7b79]"}`,
+									title: "Hiện/ẩn thanh đánh giá thế cờ",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartNoAxesColumn, { className: "w-4 h-4" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setSoundEnabled((s) => !s),
+									className: "p-1.5 rounded-md hover:bg-[#3c3a37] text-[#c3c2c0] cursor-pointer",
+									title: soundEnabled ? "Tắt âm thanh" : "Bật âm thanh",
+									children: soundEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-4 h-4 text-[#7c7b79]" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setFlipped((f) => !f),
+									className: "p-1.5 rounded-md hover:bg-[#3c3a37] text-[#c3c2c0] cursor-pointer",
+									title: "Xoay bàn cờ",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-4 h-4" })
+								})
+							]
+						})]
+					}),
+					showStylePanel ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex-1 overflow-y-auto p-3.5 space-y-4",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-xs font-extrabold text-white",
+									children: "Tùy chỉnh phong cách"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setShowStylePanel(false),
+									className: "text-[11px] font-bold text-[#81b64c] hover:underline cursor-pointer",
+									children: "Xong"
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] font-bold text-[#989795]",
+									children: "Màu bàn cờ"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "grid grid-cols-2 gap-1.5",
+									children: BOARD_THEMES.map((t) => {
+										const active = t.id === boardThemeId;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => {
+												setBoardThemeId(t.id);
+												chessSounds.playMove(false);
+											},
+											className: `flex items-center gap-2 p-2 rounded-lg text-left transition-all cursor-pointer border ${active ? "bg-[#3c3a37] border-[#81b64c] text-white" : "bg-[#302e2b] border-transparent text-[#c3c2c0] hover:bg-[#383632]"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "w-6 h-6 rounded-[3px] overflow-hidden grid grid-cols-2 shrink-0 border border-black/30",
+												children: [
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { backgroundColor: t.light } }),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { backgroundColor: t.dark } }),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { backgroundColor: t.dark } }),
+													/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { style: { backgroundColor: t.light } })
+												]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+												className: "text-[11px] font-semibold truncate",
+												children: t.name
+											})]
+										}, t.id);
+									})
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "text-[11px] font-bold text-[#989795]",
+									children: "Kiểu quân cờ"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "grid grid-cols-2 gap-1.5",
+									children: PIECE_STYLES.map((ps) => {
+										const active = ps.id === pieceStyleId;
+										return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+											type: "button",
+											onClick: () => {
+												setPieceStyleId(ps.id);
+												chessSounds.playMove(true);
+											},
+											className: `p-2 rounded-lg text-left transition-all cursor-pointer border space-y-1 ${active ? "bg-[#3c3a37] border-[#81b64c] text-white" : "bg-[#302e2b] border-transparent text-[#c3c2c0] hover:bg-[#383632]"}`,
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center justify-center gap-1 rounded py-1",
+												style: { backgroundColor: theme.dark },
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "w-6 h-6",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChessPieceSvg, {
+														color: "w",
+														type: "n",
+														styleId: ps.id
+													})
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "w-6 h-6",
+													children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChessPieceSvg, {
+														color: "b",
+														type: "q",
+														styleId: ps.id
+													})
+												})]
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												className: "text-[11px] font-bold truncate",
+												children: ps.name
+											})]
+										}, ps.id);
+									})
+								})]
+							})
+						]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						ref: moveListRef,
+						className: "flex-1 max-h-[290px] lg:max-h-[340px] overflow-y-auto text-xs font-mono-num",
+						children: liveState.history.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "h-full min-h-[160px] flex flex-col items-center justify-center text-center px-4 text-[#7c7b79] space-y-1.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-2xl opacity-70",
+									children: "♟️"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-xs font-semibold text-[#c3c2c0]",
+									children: "Chờ nước đi đầu tiên"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px]",
+									children: "Nhấn hoặc kéo quân Trắng để bắt đầu ván đấu."
+								})
+							]
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: Array.from({ length: Math.ceil(liveState.history.length / 2) }, (_, idx) => {
+							const whiteIdx = idx * 2 + 1;
+							const blackIdx = idx * 2 + 2;
+							const activeStep = viewStep ?? snapshots.length - 1;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: `grid grid-cols-[36px_1fr_1fr] items-center px-2 py-1 ${idx % 2 === 0 ? "bg-[#2b2926]" : "bg-[#262421]"}`,
+								children: [
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "text-[#7c7b79] text-[11px] pl-1",
+										children: [idx + 1, "."]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setViewStep(whiteIdx),
+										className: `text-left px-2 py-0.5 rounded text-xs font-bold cursor-pointer truncate ${activeStep === whiteIdx ? "bg-[#484643] text-white" : "text-[#e7e6e4] hover:bg-[#383632]"}`,
+										children: liveState.history[idx * 2]
+									}),
+									liveState.history[idx * 2 + 1] ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => setViewStep(blackIdx),
+										className: `text-left px-2 py-0.5 rounded text-xs font-bold cursor-pointer truncate ${activeStep === blackIdx ? "bg-[#484643] text-white" : "text-[#c3c2c0] hover:bg-[#383632]"}`,
+										children: liveState.history[idx * 2 + 1]
+									}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {})
+								]
+							}, idx);
+						}) })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-2 py-1.5 bg-[#211f1c] border-t border-white/5 grid grid-cols-4 gap-1",
 						children: [
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
-								onClick: () => setFlipped((f) => !f),
-								className: "p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer",
-								title: "Xoay bàn cờ",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-3.5 h-3.5" })
+								disabled: snapshots.length <= 1,
+								onClick: () => setViewStep(0),
+								className: "py-1.5 rounded bg-[#2c2a27] hover:bg-[#3c3a37] disabled:opacity-35 flex items-center justify-center text-[#c3c2c0] cursor-pointer",
+								title: "Về đầu ván",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronsLeft, { className: "w-4 h-4" })
 							}),
-							!isOnline && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
-								onClick: resetGame,
-								className: "p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 cursor-pointer",
-								title: "Ván mới",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-3.5 h-3.5" })
+								disabled: (viewStep ?? snapshots.length - 1) <= 0,
+								onClick: () => setViewStep(Math.max(0, (viewStep ?? snapshots.length - 1) - 1)),
+								className: "py-1.5 rounded bg-[#2c2a27] hover:bg-[#3c3a37] disabled:opacity-35 flex items-center justify-center text-[#c3c2c0] cursor-pointer",
+								title: "Nước trước",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronLeft, { className: "w-4 h-4" })
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: viewStep === null || viewStep >= snapshots.length - 1,
+								onClick: () => {
+									if (viewStep === null) return;
+									const next = viewStep + 1;
+									setViewStep(next >= snapshots.length - 1 ? null : next);
+								},
+								className: "py-1.5 rounded bg-[#2c2a27] hover:bg-[#3c3a37] disabled:opacity-35 flex items-center justify-center text-[#c3c2c0] cursor-pointer",
+								title: "Nước sau",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "w-4 h-4" })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: !isViewingHistory,
+								onClick: () => setViewStep(null),
+								className: "py-1.5 rounded bg-[#2c2a27] hover:bg-[#3c3a37] disabled:opacity-35 flex items-center justify-center text-[#c3c2c0] cursor-pointer",
+								title: "Về nước hiện tại",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronsRight, { className: "w-4 h-4" })
+							})
+						]
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-3 bg-[#211f1c] border-t border-white/5 space-y-2",
+						children: [!isOnline && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: resetGame,
+							className: "w-full py-2.5 px-4 rounded-lg bg-[#81b64c] hover:bg-[#93c85c] border-b-[3px] border-[#45752a] text-white text-xs font-extrabold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Ván mới" })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [!isOnline && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: handleUndo,
+								disabled: snapshots.length <= (mode === "ai" ? 2 : 1) || Boolean(gameOverInfo) || aiThinking,
+								className: "flex-1 py-2 px-3 rounded-lg bg-[#3c3a37] hover:bg-[#4a4844] disabled:opacity-40 text-[#e7e6e4] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Undo2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đi lại" })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 								type: "button",
 								onClick: resign,
-								className: "px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flag, { className: "w-3 h-3" }), "Đầu hàng"]
-							})
-						]
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex items-center justify-between text-xs px-2 text-slate-600 dark:text-slate-300 min-h-[24px]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1 flex-wrap",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-semibold text-[11px] text-slate-400",
-								children: "Quân Đen ăn:"
-							}),
-							state.captured.b.map((t, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-base leading-none",
-								children: PIECE_UNICODE.w[t]
-							}, i)),
-							bMat > wMat && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono-num text-[11px] font-bold text-emerald-500",
-								children: ["+", bMat - wMat]
-							})
-						]
-					})
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "relative aspect-square w-full max-w-[480px] mx-auto rounded-2xl overflow-hidden border-4 border-amber-900/80 dark:border-slate-700 shadow-xl select-none",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "grid w-full h-full",
-						style: {
-							gridTemplateColumns: "repeat(8, minmax(0, 1fr))",
-							gridTemplateRows: "repeat(8, minmax(0, 1fr))"
-						},
-						children: rowIndices.map((r) => colIndices.map((c) => {
-							const isLight = (r + c) % 2 === 0;
-							const piece = state.board[r][c];
-							const isSel = selected?.[0] === r && selected?.[1] === c;
-							const isTarget = selectedTargets.has(`${r}-${c}`);
-							const isLast = state.lastMove?.from[0] === r && state.lastMove?.from[1] === c || state.lastMove?.to[0] === r && state.lastMove?.to[1] === c;
-							const isKingChecked = kingCheckPos?.[0] === r && kingCheckPos?.[1] === c;
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-								type: "button",
-								onClick: () => handleSquareClick(r, c),
-								className: `relative aspect-square w-full h-full min-w-0 min-h-0 overflow-hidden p-0 leading-none flex items-center justify-center transition-colors cursor-pointer ${isKingChecked ? "bg-rose-500/80" : isSel ? "bg-amber-400/90" : isLast ? isLight ? "bg-amber-200" : "bg-amber-500/75" : isLight ? "bg-[#f0d9b5]" : "bg-[#b58863]"}`,
-								children: [
-									c === colIndices[0] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "absolute top-0.5 left-1 text-[9px] font-mono-num font-bold opacity-55 text-slate-900 pointer-events-none leading-none",
-										children: 8 - r
-									}),
-									r === rowIndices[7] && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "absolute bottom-0.5 right-1 text-[9px] font-mono-num font-bold opacity-55 text-slate-900 pointer-events-none leading-none",
-										children: "abcdefgh"[c]
-									}),
-									isTarget && !piece && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-slate-900/25 pointer-events-none" }),
-									isTarget && piece && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute inset-1 rounded-full border-[3px] border-slate-900/35 pointer-events-none" }),
-									piece && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: `text-[clamp(1.25rem,5.2vw,2.25rem)] leading-none select-none pointer-events-none drop-shadow-sm transition-transform ${isSel ? "scale-110" : ""} ${piece.color === "w" ? "text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]" : "text-slate-950"}`,
-										children: PIECE_UNICODE[piece.color][piece.type]
-									})
-								]
-							}, `${r}-${c}`);
-						}))
-					}), promoPending && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "absolute inset-0 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center z-20",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-2xl border border-slate-200 dark:border-slate-700 text-center space-y-3",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "text-xs font-bold text-slate-800 dark:text-white",
-								children: "Chọn quân phong cấp"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "flex gap-2",
-								children: [
-									"q",
-									"r",
-									"b",
-									"n"
-								].map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => executeMove({
-										from: promoPending.from,
-										to: promoPending.to,
-										promo: t
-									}),
-									className: "w-12 h-12 rounded-xl bg-amber-100 hover:bg-amber-200 text-3xl flex items-center justify-center text-slate-900 cursor-pointer",
-									children: PIECE_UNICODE[state.turn][t]
-								}, t))
+								disabled: Boolean(gameOverInfo),
+								className: "flex-1 py-2 px-3 rounded-lg bg-[#3c3a37] hover:bg-[#b33430] disabled:opacity-40 text-[#e7e6e4] text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flag, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Đầu hàng" })]
 							})]
-						})
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "flex items-center justify-between text-xs px-2 text-slate-600 dark:text-slate-300 min-h-[24px]",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-1 flex-wrap",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-semibold text-[11px] text-slate-400",
-								children: "Quân Trắng ăn:"
-							}),
-							state.captured.w.map((t, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "text-base leading-none",
-								children: PIECE_UNICODE.b[t]
-							}, i)),
-							wMat > bMat && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "font-mono-num text-[11px] font-bold text-emerald-500",
-								children: ["+", wMat - bMat]
-							})
-						]
+						})]
 					})
-				})
-			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-4 space-y-3",
-			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center justify-between",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
-						className: "text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400",
-						children: "Biên bản ván đấu"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-						className: "text-[11px] font-mono-num text-slate-400",
-						children: [state.history.length, " nước"]
-					})]
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "max-h-64 overflow-y-auto space-y-1 text-xs font-mono-num",
-					children: state.history.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "text-slate-400 text-[11px] py-4 text-center",
-						children: "Chưa có nước đi nào."
-					}) : Array.from({ length: Math.ceil(state.history.length / 2) }, (_, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "grid grid-cols-[28px_1fr_1fr] gap-2 px-2 py-1 rounded-lg odd:bg-white/70 dark:odd:bg-slate-900/40",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "text-slate-400",
-								children: [idx + 1, "."]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-semibold text-slate-800 dark:text-slate-100",
-								children: state.history[idx * 2]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "font-semibold text-slate-600 dark:text-slate-300",
-								children: state.history[idx * 2 + 1] || ""
-							})
-						]
-					}, idx))
-				}),
-				isOnline && activeMatch && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "pt-2 border-t border-slate-200 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400",
-					children: ["Bạn cầm quân ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", {
-						className: "text-slate-800 dark:text-white",
-						children: myColor === "w" ? "Trắng (đi trước)" : "Đen"
-					})]
-				})
-			]
-		})]
+				]
+			})]
+		})
 	});
 };
 // src/games/PuzzleBoardGames.tsx
@@ -46301,6 +47969,8 @@ var GamesPage = ({ currentUserId, profile, onlinePlayers, incomingInvites, sentI
 		const props = {
 			currentUserId,
 			username: profile?.username || "Bạn",
+			avatarUrl: profile?.avatar_url || null,
+			currentElo: myRanking?.elo ?? 1e3,
 			mode: effectiveMode,
 			difficulty,
 			activeMatch,
@@ -51241,10 +52911,20 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 };
 // src/lib/appInfo.ts
 var APP_NAME = "HT Chat";
-var APP_VERSION = "v5.2.1";
+var APP_VERSION = "v5.2.2";
 var APP_DEVELOPER = "Pham Hoang Thai";
 var APP_RELEASE_DATE = "08/12/2026";
 var APP_CHANGELOG = [
+	{
+		version: "v5.2.2",
+		date: "08/12/2026",
+		highlights: [
+			"Nâng cấp giao diện Cờ Vua chuẩn Chess.com với thanh đánh giá thế cờ, đồng hồ đếm giờ, xem lại nước đi và kéo thả quân",
+			"Cho phép tùy chỉnh 7 màu bàn cờ và 4 bộ quân cờ (Neo, Staunton Cổ Điển, Gỗ Thủ Công, Tối Giản)",
+			"Âm thanh gỗ đi quân, ăn quân, nhập thành và chiếu tướng chân thực chuẩn Chess.com",
+			"Cộng ngay +2 Elo vào bảng xếp hạng khi đánh bại máy AI ở bộ môn Cờ Vua"
+		]
+	},
 	{
 		version: "v5.2.1",
 		date: "08/12/2026",
