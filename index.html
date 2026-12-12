@@ -254,6 +254,8 @@
     --radius-3xl: 1.5rem;
     --drop-shadow-xs: 0 1px 1px #0000000d;
     --drop-shadow-sm: 0 1px 2px #00000026;
+    --drop-shadow-lg: 0 4px 4px #00000026;
+    --drop-shadow-xl: 0 9px 7px #0000001a;
     --ease-out: cubic-bezier(0, 0, .2, 1);
     --ease-in-out: cubic-bezier(.4, 0, .2, 1);
     --animate-ping: ping 1s cubic-bezier(0, 0, .2, 1) infinite;
@@ -1160,6 +1162,10 @@
     max-height: 80vh;
   }
 
+  .max-h-\[82vh\] {
+    max-height: 82vh;
+  }
+
   .max-h-\[290px\] {
     max-height: 290px;
   }
@@ -1364,10 +1370,6 @@
     max-width: 180px;
   }
 
-  .max-w-\[220px\] {
-    max-width: 220px;
-  }
-
   .max-w-\[260px\] {
     max-width: 260px;
   }
@@ -1416,6 +1418,10 @@
     min-width: calc(var(--spacing) * 5);
   }
 
+  .min-w-\[3px\] {
+    min-width: 3px;
+  }
+
   .min-w-\[16px\] {
     min-width: 16px;
   }
@@ -1426,6 +1432,10 @@
 
   .min-w-\[72px\] {
     min-width: 72px;
+  }
+
+  .min-w-\[200px\] {
+    min-width: 200px;
   }
 
   .flex-1 {
@@ -1650,6 +1660,10 @@
 
   .gap-\[1px\] {
     gap: 1px;
+  }
+
+  .gap-\[3px\] {
+    gap: 3px;
   }
 
   :where(.space-y-1 > :not(:last-child)) {
@@ -2740,6 +2754,26 @@
     }
   }
 
+  .bg-white\/20 {
+    background-color: #fff3;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/20 {
+      background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
+    }
+  }
+
+  .bg-white\/25 {
+    background-color: #ffffff40;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/25 {
+      background-color: color-mix(in oklab, var(--color-white) 25%, transparent);
+    }
+  }
+
   .bg-white\/40 {
     background-color: #fff6;
   }
@@ -2767,6 +2801,16 @@
   @supports (color: color-mix(in lab, red, red)) {
     .bg-white\/60 {
       background-color: color-mix(in oklab, var(--color-white) 60%, transparent);
+    }
+  }
+
+  .bg-white\/75 {
+    background-color: #ffffffbf;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .bg-white\/75 {
+      background-color: color-mix(in oklab, var(--color-white) 75%, transparent);
     }
   }
 
@@ -3420,6 +3464,10 @@
     fill: var(--color-orange-500);
   }
 
+  .fill-rose-500 {
+    fill: var(--color-rose-500);
+  }
+
   .fill-white {
     fill: var(--color-white);
   }
@@ -3660,6 +3708,10 @@
 
   .pb-0 {
     padding-bottom: 0;
+  }
+
+  .pb-0\.5 {
+    padding-bottom: calc(var(--spacing) * .5);
   }
 
   .pb-1 {
@@ -3952,6 +4004,10 @@
     color: var(--color-cyan-700);
   }
 
+  .text-emerald-400 {
+    color: var(--color-emerald-400);
+  }
+
   .text-emerald-500 {
     color: var(--color-emerald-500);
   }
@@ -4136,6 +4192,10 @@
 
   .opacity-60 {
     opacity: .6;
+  }
+
+  .opacity-65 {
+    opacity: .65;
   }
 
   .opacity-70 {
@@ -4410,9 +4470,21 @@
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
 
+  .drop-shadow-lg {
+    --tw-drop-shadow-size: drop-shadow(0 4px 4px var(--tw-drop-shadow-color, #00000026));
+    --tw-drop-shadow: drop-shadow(var(--drop-shadow-lg));
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
   .drop-shadow-sm {
     --tw-drop-shadow-size: drop-shadow(0 1px 2px var(--tw-drop-shadow-color, #00000026));
     --tw-drop-shadow: drop-shadow(var(--drop-shadow-sm));
+    filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
+  }
+
+  .drop-shadow-xl {
+    --tw-drop-shadow-size: drop-shadow(0 9px 7px var(--tw-drop-shadow-color, #0000001a));
+    --tw-drop-shadow: drop-shadow(var(--drop-shadow-xl));
     filter: var(--tw-blur, ) var(--tw-brightness, ) var(--tw-contrast, ) var(--tw-grayscale, ) var(--tw-hue-rotate, ) var(--tw-invert, ) var(--tw-saturate, ) var(--tw-sepia, ) var(--tw-drop-shadow, );
   }
 
@@ -4699,6 +4771,16 @@
       }
     }
 
+    .hover\:bg-indigo-400\/70:hover {
+      background-color: #7d87ffb3;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-indigo-400\/70:hover {
+        background-color: color-mix(in oklab, var(--color-indigo-400) 70%, transparent);
+      }
+    }
+
     .hover\:bg-indigo-500:hover {
       background-color: var(--color-indigo-500);
     }
@@ -4831,6 +4913,16 @@
       }
     }
 
+    .hover\:bg-white\/35:hover {
+      background-color: #ffffff59;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/35:hover {
+        background-color: color-mix(in oklab, var(--color-white) 35%, transparent);
+      }
+    }
+
     .hover\:bg-white\/60:hover {
       background-color: #fff9;
     }
@@ -4838,6 +4930,16 @@
     @supports (color: color-mix(in lab, red, red)) {
       .hover\:bg-white\/60:hover {
         background-color: color-mix(in oklab, var(--color-white) 60%, transparent);
+      }
+    }
+
+    .hover\:bg-white\/65:hover {
+      background-color: #ffffffa6;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-white\/65:hover {
+        background-color: color-mix(in oklab, var(--color-white) 65%, transparent);
       }
     }
 
@@ -4853,12 +4955,20 @@
       color: var(--color-slate-700);
     }
 
+    .hover\:text-slate-800:hover {
+      color: var(--color-slate-800);
+    }
+
     .hover\:text-slate-900:hover {
       color: var(--color-slate-900);
     }
 
     .hover\:underline:hover {
       text-decoration-line: underline;
+    }
+
+    .hover\:opacity-90:hover {
+      opacity: .9;
     }
 
     .hover\:shadow-md:hover {
@@ -4986,6 +5096,10 @@
 
     .sm\:max-w-\[75\%\] {
       max-width: 75%;
+    }
+
+    .sm\:min-w-\[230px\] {
+      min-width: 230px;
     }
 
     .sm\:grid-cols-2 {
@@ -5373,6 +5487,10 @@
     }
   }
 
+  .dark\:bg-indigo-400:where(.dark, .dark *) {
+    background-color: var(--color-indigo-400);
+  }
+
   .dark\:bg-indigo-400\/15:where(.dark, .dark *) {
     background-color: #7d87ff26;
   }
@@ -5501,6 +5619,10 @@
     background-color: var(--color-slate-300);
   }
 
+  .dark\:bg-slate-600:where(.dark, .dark *) {
+    background-color: var(--color-slate-600);
+  }
+
   .dark\:bg-slate-700:where(.dark, .dark *) {
     background-color: var(--color-slate-700);
   }
@@ -5583,6 +5705,16 @@
     }
   }
 
+  .dark\:bg-slate-900\/75:where(.dark, .dark *) {
+    background-color: #0f172bbf;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dark\:bg-slate-900\/75:where(.dark, .dark *) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 75%, transparent);
+    }
+  }
+
   .dark\:bg-slate-900\/80:where(.dark, .dark *) {
     background-color: #0f172bcc;
   }
@@ -5645,6 +5777,10 @@
     .dark\:bg-violet-950\/60:where(.dark, .dark *) {
       background-color: color-mix(in oklab, var(--color-violet-950) 60%, transparent);
     }
+  }
+
+  .dark\:bg-white:where(.dark, .dark *) {
+    background-color: var(--color-white);
   }
 
   .dark\:bg-white\/5:where(.dark, .dark *) {
@@ -5976,6 +6112,10 @@
     color: var(--color-emerald-400);
   }
 
+  .dark\:text-emerald-600:where(.dark, .dark *) {
+    color: var(--color-emerald-600);
+  }
+
   .dark\:text-indigo-200:where(.dark, .dark *) {
     color: var(--color-indigo-200);
   }
@@ -6119,6 +6259,16 @@
       }
     }
 
+    .dark\:hover\:bg-indigo-950\/40:where(.dark, .dark *):hover {
+      background-color: #1e1a4d66;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-indigo-950\/40:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-indigo-950) 40%, transparent);
+      }
+    }
+
     .dark\:hover\:bg-indigo-950\/50:where(.dark, .dark *):hover {
       background-color: #1e1a4d80;
     }
@@ -6126,6 +6276,16 @@
     @supports (color: color-mix(in lab, red, red)) {
       .dark\:hover\:bg-indigo-950\/50:where(.dark, .dark *):hover {
         background-color: color-mix(in oklab, var(--color-indigo-950) 50%, transparent);
+      }
+    }
+
+    .dark\:hover\:bg-indigo-950\/60:where(.dark, .dark *):hover {
+      background-color: #1e1a4d99;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .dark\:hover\:bg-indigo-950\/60:where(.dark, .dark *):hover {
+        background-color: color-mix(in oklab, var(--color-indigo-950) 60%, transparent);
       }
     }
 
@@ -6505,6 +6665,37 @@
   -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
+}
+
+@keyframes doubleTapHeart {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.3) rotate(-10deg);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.22) rotate(6deg);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -54%) scale(1) rotate(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -72%) scale(1.32) rotate(-4deg);
+  }
+}
+
+.double-tap-heart {
+  pointer-events: none;
+  z-index: 40;
+  animation: .72s cubic-bezier(.22, 1.28, .36, 1) forwards doubleTapHeart;
+  position: absolute;
+  top: 50%;
+  left: 50%;
 }
 
 ::-webkit-scrollbar {
@@ -18899,6 +19090,42 @@ var Globe = createLucideIcon("globe", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Hash = createLucideIcon("hash", [
+	["line", {
+		x1: "4",
+		x2: "20",
+		y1: "9",
+		y2: "9",
+		key: "4lhtct"
+	}],
+	["line", {
+		x1: "4",
+		x2: "20",
+		y1: "15",
+		y2: "15",
+		key: "vyu0kd"
+	}],
+	["line", {
+		x1: "10",
+		x2: "8",
+		y1: "3",
+		y2: "21",
+		key: "1ggp8o"
+	}],
+	["line", {
+		x1: "16",
+		x2: "14",
+		y1: "3",
+		y2: "21",
+		key: "weycgp"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Heart = createLucideIcon("heart", [["path", {
 	d: "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5",
 	key: "mvr1a0"
@@ -18971,6 +19198,37 @@ var Image$1 = createLucideIcon("image", [
 	["path", {
 		d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21",
 		key: "1xmnt7"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Images = createLucideIcon("images", [
+	["path", {
+		d: "m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16",
+		key: "9kzy35"
+	}],
+	["path", {
+		d: "M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2",
+		key: "1t0f0t"
+	}],
+	["circle", {
+		cx: "13",
+		cy: "7",
+		r: "1",
+		fill: "currentColor",
+		key: "1obus6"
+	}],
+	["rect", {
+		x: "8",
+		y: "2",
+		width: "14",
+		height: "14",
+		rx: "2",
+		key: "1gvhby"
 	}]
 ]);
 /**
@@ -42380,10 +42638,10 @@ var soundFX = new SoundEngine();
 // src/components/CopperPage.tsx
 var COPPER_HISTORY_KEY = "ht_copper_history_v1";
 var QUICK_PROMPTS = [
-	"Gợi ý 3 mẹo khai cuộc cờ vua dễ thắng",
-	"Viết giúp mình một status ngắn thật ấn tượng",
-	"Giải thích nhanh cách hoạt động của hệ thống Elo",
-	"Gợi ý ý tưởng trò chuyện làm quen tự nhiên"
+	"Viết caption ngắn bắt trend kèm #hashtag thật hút tương tác",
+	"Gợi ý 3 mẹo khai cuộc cờ vua giúp tăng Elo nhanh",
+	"Tóm tắt ý chính hoặc dịch nhanh đoạn chat sang tiếng Anh tự nhiên",
+	"Gợi ý câu mở đầu bắt chuyện duyên dáng không bị gượng"
 ];
 var CopperPage = ({ onToast }) => {
 	const [messages, setMessages] = (0, import_react.useState)(() => {
@@ -42401,7 +42659,14 @@ var CopperPage = ({ onToast }) => {
 	const [personaOpen, setPersonaOpen] = (0, import_react.useState)(false);
 	const [input, setInput] = (0, import_react.useState)("");
 	const [sending, setSending] = (0, import_react.useState)(false);
+	const [copiedId, setCopiedId] = (0, import_react.useState)(null);
+	const [speakingId, setSpeakingId] = (0, import_react.useState)(null);
 	const logRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+		};
+	}, []);
 	(0, import_react.useEffect)(() => {
 		try {
 			localStorage.setItem(COPPER_HISTORY_KEY, JSON.stringify(messages.slice(-40)));
@@ -42463,9 +42728,43 @@ var CopperPage = ({ onToast }) => {
 	};
 	const handleClear = () => {
 		haptics.trigger("light");
+		if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+		setSpeakingId(null);
 		setMessages([]);
 		localStorage.removeItem(COPPER_HISTORY_KEY);
 		onToast?.("Đã xóa đoạn chat với Copper");
+	};
+	const handleCopy = async (id, text) => {
+		haptics.trigger("light");
+		try {
+			await navigator.clipboard.writeText(text);
+			setCopiedId(id);
+			window.setTimeout(() => setCopiedId((cur) => cur === id ? null : cur), 1800);
+			onToast?.("Đã sao chép câu trả lời");
+		} catch {
+			onToast?.("Không sao chép được nội dung");
+		}
+	};
+	const handleSpeak = (id, text) => {
+		if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+			onToast?.("Trình duyệt chưa hỗ trợ đọc văn bản");
+			return;
+		}
+		haptics.trigger("selection");
+		const synth = window.speechSynthesis;
+		if (speakingId === id) {
+			synth.cancel();
+			setSpeakingId(null);
+			return;
+		}
+		synth.cancel();
+		const utter = new SpeechSynthesisUtterance(text);
+		utter.lang = /[àáạảãăằắặẳẵâầấậẩẫèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text) ? "vi-VN" : "en-US";
+		utter.rate = 1.02;
+		utter.onend = () => setSpeakingId((cur) => cur === id ? null : cur);
+		utter.onerror = () => setSpeakingId((cur) => cur === id ? null : cur);
+		setSpeakingId(id);
+		synth.speak(utter);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col h-full",
@@ -42556,9 +42855,28 @@ var CopperPage = ({ onToast }) => {
 								alt: "Copper AI",
 								className: "w-full h-full object-cover"
 							})
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: `max-w-[85%] px-4 py-3 rounded-[22px] text-sm leading-relaxed whitespace-pre-wrap break-words ${m.role === "user" ? "bg-gradient-to-br from-indigo-600 to-indigo-500 text-white rounded-br-md shadow-md" : "liquid-glass-card text-slate-800 dark:text-slate-100 rounded-bl-md"}`,
-							children: m.content
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: `max-w-[85%] flex flex-col ${m.role === "user" ? "items-end" : "items-start"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: `w-full px-4 py-3 rounded-[22px] text-sm leading-relaxed whitespace-pre-wrap break-words ${m.role === "user" ? "bg-gradient-to-br from-indigo-600 to-indigo-500 text-white rounded-br-md shadow-md" : "liquid-glass-card text-slate-800 dark:text-slate-100 rounded-bl-md"}`,
+								children: m.content
+							}), m.role === "assistant" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 mt-1 px-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => void handleCopy(m.id, m.content),
+									className: "px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-800 dark:hover:text-white inline-flex items-center gap-1 cursor-pointer transition-colors",
+									children: copiedId === m.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3 h-3 text-emerald-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-emerald-600 dark:text-emerald-400",
+										children: "Đã chép"
+									})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Sao chép" })] })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => handleSpeak(m.id, m.content),
+									className: `px-2 py-1 rounded-lg text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors ${speakingId === m.id ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300" : "text-slate-500 dark:text-slate-400 hover:bg-slate-900/5 dark:hover:bg-white/10 hover:text-slate-800 dark:hover:text-white"}`,
+									children: speakingId === m.id ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dừng đọc" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Nghe đọc" })] })
+								})]
+							})]
 						})]
 					}, m.id)), sending && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "flex items-end gap-2 justify-start msg-bubble-pop",
@@ -50405,6 +50723,7 @@ function savePostReactionChoice(userId, postId, reaction) {
 	return next;
 }
 // src/components/HomePage.tsx
+var HASHTAG_RE = /(#[a-zA-Z0-9_\u00C0-\u024F\u1E00-\u1EFF]+)/g;
 var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, onOpenChat, onToast }) => {
 	const [posts, setPosts] = (0, import_react.useState)([]);
 	const [friends, setFriends] = (0, import_react.useState)([]);
@@ -50412,11 +50731,14 @@ var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, o
 	const [hasMore, setHasMore] = (0, import_react.useState)(false);
 	const [page, setPage] = (0, import_react.useState)(0);
 	const [feedFilter, setFeedFilter] = (0, import_react.useState)("all");
+	const [feedSort, setFeedSort] = (0, import_react.useState)("latest");
+	const [activeHashtag, setActiveHashtag] = (0, import_react.useState)(null);
 	const [searchOpen, setSearchOpen] = (0, import_react.useState)(false);
 	const [feedQuery, setFeedQuery] = (0, import_react.useState)("");
 	const [savedPostIds, setSavedPostIds] = (0, import_react.useState)(() => readSavedPostIds(currentUserId));
 	const [reactionChoices, setReactionChoices] = (0, import_react.useState)(() => readPostReactionChoices(currentUserId));
 	const [reactionTrayPostId, setReactionTrayPostId] = (0, import_react.useState)(null);
+	const [heartBurstPostId, setHeartBurstPostId] = (0, import_react.useState)(null);
 	const reactionLongPressRef = (0, import_react.useRef)(null);
 	const reactionTriggeredRef = (0, import_react.useRef)(false);
 	const [composerOpen, setComposerOpen] = (0, import_react.useState)(false);
@@ -50701,23 +51023,71 @@ var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, o
 			return a.username.localeCompare(b.username);
 		});
 	}, [friends, onlineUserIds]);
+	const triggerPostDoubleTapHeart = (post) => {
+		setHeartBurstPostId(post.id);
+		window.setTimeout(() => {
+			setHeartBurstPostId((cur) => cur === post.id ? null : cur);
+		}, 760);
+		if (!post.likedByMe) applyPostReaction(post, "love");
+		else {
+			soundFX.playReaction();
+			haptics.trigger("selection");
+		}
+	};
+	const renderPostTextWithHashtags = (text, onTagClick) => {
+		return text.split(HASHTAG_RE).map((part, idx) => {
+			if (part.startsWith("#") && part.length > 1) {
+				const lowerTag = part.toLowerCase();
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: (e) => {
+						e.stopPropagation();
+						onTagClick(lowerTag);
+					},
+					className: "font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer",
+					children: part
+				}, `${part}_${idx}`);
+			}
+			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_react.Fragment, { children: part }, idx);
+		});
+	};
+	const trendingHashtags = (0, import_react.useMemo)(() => {
+		const counts = /* @__PURE__ */ new Map();
+		for (const p of posts) {
+			const matches = parsePostContent(p.content).text.match(HASHTAG_RE) || [];
+			new Set(matches.map((m) => m.toLowerCase())).forEach((tag) => {
+				counts.set(tag, (counts.get(tag) || 0) + 1);
+			});
+		}
+		return [...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+	}, [posts]);
 	const savedSet = (0, import_react.useMemo)(() => new Set(savedPostIds), [savedPostIds]);
 	const visiblePosts = (0, import_react.useMemo)(() => {
 		const q = feedQuery.trim().toLowerCase();
-		return posts.filter((p) => {
+		const filtered = posts.filter((p) => {
 			if (feedFilter === "media" && !p.image_url) return false;
 			if (feedFilter === "saved" && !savedSet.has(p.id)) return false;
+			const parsed = parsePostContent(p.content);
+			if (activeHashtag && !parsed.text.toLowerCase().includes(activeHashtag)) return false;
 			if (q) {
-				const parsed = parsePostContent(p.content);
 				const author = (p.profile?.username || "").toLowerCase();
 				const body = parsed.text.toLowerCase();
 				if (!author.includes(q) && !body.includes(q)) return false;
 			}
 			return true;
 		});
+		if (feedSort === "trending") return [...filtered].sort((a, b) => {
+			const scoreA = a.likeCount * 2 + a.commentCount * 3;
+			const scoreB = b.likeCount * 2 + b.commentCount * 3;
+			if (scoreB !== scoreA) return scoreB - scoreA;
+			return Date.parse(b.created_at) - Date.parse(a.created_at);
+		});
+		return filtered;
 	}, [
+		activeHashtag,
 		feedFilter,
 		feedQuery,
+		feedSort,
 		posts,
 		savedSet
 	]);
@@ -50957,27 +51327,71 @@ var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, o
 								})]
 							})]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-							className: "grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-900/5 dark:bg-white/10",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col sm:flex-row sm:items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex-1 grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-900/5 dark:bg-white/10",
+								children: [
+									{
+										id: "all",
+										label: "Tất cả"
+									},
+									{
+										id: "media",
+										label: "Ảnh đẹp"
+									},
+									{
+										id: "saved",
+										label: `Đã lưu (${savedPostIds.length})`
+									}
+								].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setFeedFilter(tab.id),
+									className: `py-2 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${feedFilter === tab.id ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
+									children: tab.label
+								}, tab.id))
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "grid grid-cols-2 gap-1 p-1 rounded-2xl bg-slate-900/5 dark:bg-white/10 shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => setFeedSort("latest"),
+									className: `py-2 px-3 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap ${feedSort === "latest" ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+									children: "Mới nhất"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setFeedSort("trending"),
+									className: `py-2 px-3 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap ${feedSort === "trending" ? "bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-xs" : "text-slate-600 dark:text-slate-300"}`,
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Thịnh hành" })]
+								})]
+							})]
+						}),
+						(trendingHashtags.length > 0 || activeHashtag) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5 overflow-x-auto pb-0.5",
 							children: [
-								{
-									id: "all",
-									label: "Tất cả"
-								},
-								{
-									id: "media",
-									label: "Ảnh đẹp"
-								},
-								{
-									id: "saved",
-									label: `Đã lưu (${savedPostIds.length})`
-								}
-							].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-								type: "button",
-								onClick: () => setFeedFilter(tab.id),
-								className: `py-2 px-3 rounded-xl text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${feedFilter === tab.id ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
-								children: tab.label
-							}, tab.id))
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-[11px] font-bold text-slate-500 dark:text-slate-400 inline-flex items-center gap-1 shrink-0 mr-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Hash, { className: "w-3.5 h-3.5 text-indigo-500" }), " Xu hướng:"]
+								}),
+								activeHashtag && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setActiveHashtag(null),
+									className: "px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Bỏ lọc" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-3 h-3" })]
+								}),
+								trendingHashtags.map(([tag, count]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => setActiveHashtag((cur) => cur === tag ? null : tag),
+									className: `px-2.5 py-1 rounded-lg text-xs font-bold shrink-0 cursor-pointer transition-colors ${activeHashtag === tag ? "bg-indigo-600 text-white" : "bg-white/75 dark:bg-slate-900/75 border border-slate-200/70 dark:border-slate-700 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60"}`,
+									children: [
+										tag,
+										" ",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "opacity-65 font-mono-num",
+											children: ["· ", count]
+										})
+									]
+								}, tag))
+							]
 						}),
 						loading ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "py-12 text-center text-sm text-slate-500 dark:text-slate-400",
@@ -51055,24 +51469,28 @@ var HomePage = ({ currentUserId, currentProfile, onlineUserIds, onOpenProfile, o
 											})
 										]
 									}),
-									parsedPost.text && isColoredCard ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: `mt-3 rounded-2xl p-6 min-h-[168px] flex items-center justify-center text-center shadow-inner ${parsedPost.backdrop.gradientClass}`,
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									parsedPost.text && isColoredCard ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										onDoubleClick: () => triggerPostDoubleTapHeart(post),
+										className: `relative mt-3 rounded-2xl p-6 min-h-[168px] flex items-center justify-center text-center shadow-inner cursor-pointer select-none ${parsedPost.backdrop.gradientClass}`,
+										title: "Nhấn đúp để thả tim",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 											className: "text-lg sm:text-xl font-extrabold leading-snug text-white whitespace-pre-wrap break-words drop-shadow-xs",
 											children: parsedPost.text
-										})
+										}), heartBurstPostId === post.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "double-tap-heart w-16 h-16 text-white fill-rose-500 drop-shadow-xl" })]
 									}) : parsedPost.text ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "mt-3 text-sm leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-wrap break-words",
-										children: parsedPost.text
+										children: renderPostTextWithHashtags(parsedPost.text, (tag) => setActiveHashtag(tag))
 									}) : null,
-									post.image_url && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-										className: "mt-3 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+									post.image_url && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										onDoubleClick: () => triggerPostDoubleTapHeart(post),
+										className: "relative mt-3 rounded-2xl overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer select-none",
+										title: "Nhấn đúp để thả tim",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
 											src: post.image_url,
 											alt: "Ảnh bài viết",
 											referrerPolicy: "no-referrer",
 											className: "w-full max-h-[480px] object-contain mx-auto"
-										})
+										}), heartBurstPostId === post.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "double-tap-heart w-16 h-16 text-white fill-rose-500 drop-shadow-xl" })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "relative flex items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800",
@@ -51910,6 +52328,91 @@ async function compressWallpaperFile(file, maxDimension = 1440, quality = .84) {
 	} finally {
 		URL.revokeObjectURL(objectUrl);
 	}
+}
+// src/lib/chatExtras.ts
+var CHAT_STREAK_KEY = "htchat_chat_streaks_v1";
+function getTodayDayKey(now = /* @__PURE__ */ new Date()) {
+	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+function getYesterdayDayKey(now = /* @__PURE__ */ new Date()) {
+	const y = new Date(now);
+	y.setDate(y.getDate() - 1);
+	return getTodayDayKey(y);
+}
+/**
+* Computes consecutive active messaging days from a room's loaded messages,
+* falling back to/merging with cached local streak progress.
+*/
+function computeChatStreakFromMessages(roomKey, messageDates, senderIds, currentUserId) {
+	const daySets = /* @__PURE__ */ new Map();
+	for (let i = 0; i < messageDates.length; i++) {
+		const d = new Date(messageDates[i]);
+		if (Number.isNaN(d.getTime())) continue;
+		const key = getTodayDayKey(d);
+		if (!daySets.has(key)) daySets.set(key, /* @__PURE__ */ new Set());
+		if (senderIds[i]) daySets.get(key).add(senderIds[i]);
+	}
+	const today = getTodayDayKey();
+	const yesterday = getYesterdayDayKey();
+	const sortedDays = [...daySets.keys()].sort().reverse();
+	let streak = 0;
+	if (sortedDays.length > 0 && (sortedDays[0] === today || sortedDays[0] === yesterday)) {
+		const cursor = /* @__PURE__ */ new Date(sortedDays[0] + "T12:00:00");
+		while (true) {
+			const k = getTodayDayKey(cursor);
+			if (daySets.has(k)) {
+				streak += 1;
+				cursor.setDate(cursor.getDate() - 1);
+			} else break;
+		}
+	}
+	const entry = {
+		days: streak,
+		lastDayKey: sortedDays[0] || "",
+		myActiveDay: daySets.get(today)?.has(currentUserId) ? today : void 0
+	};
+	try {
+		const all = JSON.parse(localStorage.getItem(CHAT_STREAK_KEY) || "{}");
+		const prev = all[roomKey];
+		if (prev && (prev.lastDayKey === today || prev.lastDayKey === yesterday) && prev.days > entry.days) {
+			entry.days = prev.days;
+			entry.lastDayKey = prev.lastDayKey;
+		}
+		all[roomKey] = entry;
+		localStorage.setItem(CHAT_STREAK_KEY, JSON.stringify(all));
+	} catch {}
+	return entry;
+}
+function readAllChatStreaks() {
+	try {
+		return JSON.parse(localStorage.getItem(CHAT_STREAK_KEY) || "{}");
+	} catch {
+		return {};
+	}
+}
+function formatAudioClock(seconds) {
+	if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+	const total = Math.floor(seconds);
+	const mins = Math.floor(total / 60);
+	const secs = total % 60;
+	return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+/** Deterministic pseudo-waveform heights (20 bars) from an audio URL string */
+function buildWaveformBars(seedKey, count = 20) {
+	let hash = 0x811c9dc5;
+	for (let i = 0; i < seedKey.length; i++) {
+		hash ^= seedKey.charCodeAt(i);
+		hash = Math.imul(hash, 16777619);
+	}
+	const bars = [];
+	for (let i = 0; i < count; i++) {
+		hash ^= hash << 13;
+		hash ^= hash >>> 17;
+		hash ^= hash << 5;
+		const norm = Math.abs(hash) % 70 + 28;
+		bars.push(norm);
+	}
+	return bars;
 }
 // src/lib/stickers.ts
 var STICKER_PACKS = [
@@ -53227,6 +53730,92 @@ function formatDynamicMsgTime(isoDate, nowMs) {
 	if (diffHours < 6 && getLocalDayKey$1(isoDate) === getLocalDayKey$1(new Date(nowMs).toISOString())) return `${diffHours} giờ trước · ${exact}`;
 	return exact;
 }
+var VoiceBubblePlayer = ({ url, isMine }) => {
+	const audioRef = (0, import_react.useRef)(null);
+	const [playing, setPlaying] = (0, import_react.useState)(false);
+	const [currentTime, setCurrentTime] = (0, import_react.useState)(0);
+	const [duration, setDuration] = (0, import_react.useState)(0);
+	const [rate, setRate] = (0, import_react.useState)(1);
+	const bars = (0, import_react.useMemo)(() => buildWaveformBars(url, 20), [url]);
+	const togglePlay = (e) => {
+		e.stopPropagation();
+		const audio = audioRef.current;
+		if (!audio) return;
+		if (playing) {
+			audio.pause();
+			setPlaying(false);
+		} else {
+			audio.playbackRate = rate;
+			audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
+		}
+	};
+	const cycleRate = (e) => {
+		e.stopPropagation();
+		const next = rate === 1 ? 1.5 : rate === 1.5 ? 2 : 1;
+		setRate(next);
+		if (audioRef.current) audioRef.current.playbackRate = next;
+		haptics.trigger("selection");
+	};
+	const seekToRatio = (e, idx) => {
+		e.stopPropagation();
+		const audio = audioRef.current;
+		if (!audio || !duration || !Number.isFinite(duration)) return;
+		audio.currentTime = (idx + .5) / bars.length * duration;
+		setCurrentTime(audio.currentTime);
+	};
+	const progress = duration > 0 ? Math.min(1, currentTime / duration) : 0;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex items-center gap-2.5 min-w-[200px] sm:min-w-[230px] py-0.5",
+		onClick: (e) => e.stopPropagation(),
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("audio", {
+				ref: audioRef,
+				src: url,
+				preload: "metadata",
+				onLoadedMetadata: (e) => {
+					const d = e.currentTarget.duration;
+					if (Number.isFinite(d) && d > 0) setDuration(d);
+				},
+				onTimeUpdate: (e) => setCurrentTime(e.currentTarget.currentTime),
+				onEnded: () => {
+					setPlaying(false);
+					setCurrentTime(0);
+				}
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				onClick: togglePlay,
+				className: `w-8 h-8 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-transform active:scale-90 ${isMine ? "bg-white/25 hover:bg-white/35 text-white" : "bg-indigo-600 hover:bg-indigo-700 text-white"}`,
+				"aria-label": playing ? "Tạm dừng ghi âm" : "Phát ghi âm",
+				children: playing ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pause, { className: "w-3.5 h-3.5 fill-current" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Play, { className: "w-3.5 h-3.5 fill-current ml-0.5" })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex-1 min-w-0",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "flex items-center gap-[3px] h-6",
+					children: bars.map((heightPct, idx) => {
+						const active = (idx + 1) / bars.length <= progress;
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: (e) => seekToRatio(e, idx),
+							style: { height: `${heightPct}%` },
+							className: `flex-1 min-w-[3px] rounded-full transition-colors cursor-pointer ${isMine ? active ? "bg-white" : "bg-white/40 hover:bg-white/65" : active ? "bg-indigo-600 dark:bg-indigo-400" : "bg-slate-300 dark:bg-slate-600 hover:bg-indigo-400/70"}`,
+							"aria-label": "Tua ghi âm"
+						}, idx);
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between text-[10px] font-mono-num mt-0.5 opacity-85",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: formatAudioClock(playing || currentTime > 0 ? currentTime : duration) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: cycleRate,
+						className: `px-1.5 py-0.2 rounded font-bold cursor-pointer ${isMine ? "bg-white/20 text-white" : "bg-slate-900/10 dark:bg-white/10 text-slate-700 dark:text-slate-200"}`,
+						children: [rate, "x"]
+					})]
+				})]
+			})
+		]
+	});
+};
 var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflineAt = {}, initialChatUserId, onClearInitialChat, onChatFocusChange, onActivePartnerChange, onUnreadChange, onInviteToGame, onProfileUpdated, onToast }) => {
 	const [friends, setFriends] = (0, import_react.useState)([]);
 	const [groups, setGroups] = (0, import_react.useState)([]);
@@ -53287,6 +53876,11 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 	const [pollQuestion, setPollQuestion] = (0, import_react.useState)("");
 	const [pollOptions, setPollOptions] = (0, import_react.useState)(["", ""]);
 	const [justSentIds, setJustSentIds] = (0, import_react.useState)({});
+	const [chatStreaks, setChatStreaks] = (0, import_react.useState)(() => readAllChatStreaks());
+	const [heartBurstMsgId, setHeartBurstMsgId] = (0, import_react.useState)(null);
+	const [sharedGalleryOpen, setSharedGalleryOpen] = (0, import_react.useState)(false);
+	const [sharedGalleryTab, setSharedGalleryTab] = (0, import_react.useState)("images");
+	const [recordingSec, setRecordingSec] = (0, import_react.useState)(0);
 	const [pinnedByRoom, setPinnedByRoom] = (0, import_react.useState)(() => {
 		try {
 			return JSON.parse(localStorage.getItem(PINNED_STORAGE_KEY) || "{}");
@@ -53325,6 +53919,9 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 	const roomChannelRef = (0, import_react.useRef)(null);
 	const lastTypingBroadcastRef = (0, import_react.useRef)(0);
 	const typingExpireTimerRef = (0, import_react.useRef)(null);
+	const lastTapRef = (0, import_react.useRef)(null);
+	const tapRevealTimerRef = (0, import_react.useRef)(null);
+	const recordTimerRef = (0, import_react.useRef)(null);
 	const isConversationOpen = Boolean(selectedUser || selectedGroup);
 	const roomKey = (0, import_react.useMemo)(() => {
 		if (selectedGroup) return `g_${selectedGroup.id}`;
@@ -53354,6 +53951,8 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 		return () => {
 			unsub();
 			noteMusicPlayer.stop();
+			if (tapRevealTimerRef.current) clearTimeout(tapRevealTimerRef.current);
+			if (recordTimerRef.current) clearInterval(recordTimerRef.current);
 		};
 	}, []);
 	(0, import_react.useEffect)(() => {
@@ -53543,7 +54142,16 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 		if (selectedGroup) query = query.eq("group_id", selectedGroup.id);
 		else if (selectedUser) query = query.or(`and(sender_id.eq.${currentUserId},receiver_id.eq.${selectedUser.id}),and(sender_id.eq.${selectedUser.id},receiver_id.eq.${currentUserId})`);
 		const { data } = await query;
-		setMessages(data || []);
+		const loadedMsgs = data || [];
+		setMessages(loadedMsgs);
+		const activeRoomKey = selectedGroup ? `g_${selectedGroup.id}` : selectedUser ? `p_${[currentUserId, selectedUser.id].sort().join("_")}` : null;
+		if (activeRoomKey) {
+			const entry = computeChatStreakFromMessages(activeRoomKey, loadedMsgs.map((x) => x.created_at), loadedMsgs.map((x) => x.sender_id), currentUserId);
+			setChatStreaks((prev) => ({
+				...prev,
+				[activeRoomKey]: entry
+			}));
+		}
 		if (selectedUser) {
 			localStorage.setItem(`htchat_seen_${currentUserId}_${selectedUser.id}`, String(Date.now()));
 			setLatestPreview((prev) => {
@@ -53684,6 +54292,15 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 						unread: 0,
 						lastAt: msgMs
 					}
+				}));
+			}
+			const sendRoomKey = overrideReceiver ? `p_${[currentUserId, overrideReceiver.id].sort().join("_")}` : selectedGroup ? `g_${selectedGroup.id}` : selectedUser ? `p_${[currentUserId, selectedUser.id].sort().join("_")}` : null;
+			if (sendRoomKey) {
+				const combined = sendRoomKey === roomKey ? [...messages, sentMsg] : [sentMsg];
+				const entry = computeChatStreakFromMessages(sendRoomKey, combined.map((x) => x.created_at), combined.map((x) => x.sender_id), currentUserId);
+				setChatStreaks((prev) => ({
+					...prev,
+					[sendRoomKey]: entry
 				}));
 			}
 			loadConversations();
@@ -54009,6 +54626,11 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 		if (recording && mediaRecorderRef.current) {
 			mediaRecorderRef.current.stop();
 			setRecording(false);
+			if (recordTimerRef.current) {
+				clearInterval(recordTimerRef.current);
+				recordTimerRef.current = null;
+			}
+			setRecordingSec(0);
 			return;
 		}
 		try {
@@ -54020,6 +54642,11 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 			};
 			mr.onstop = async () => {
 				stream.getTracks().forEach((t) => t.stop());
+				if (recordTimerRef.current) {
+					clearInterval(recordTimerRef.current);
+					recordTimerRef.current = null;
+				}
+				setRecordingSec(0);
 				const blob = new Blob(voiceChunksRef.current, { type: mr.mimeType || "audio/webm" });
 				if (blob.size < 1e3) return;
 				const path = `messages/${currentUserId}/${crypto.randomUUID()}.webm`;
@@ -54028,6 +54655,11 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 			};
 			mediaRecorderRef.current = mr;
 			mr.start(250);
+			setRecordingSec(0);
+			if (recordTimerRef.current) clearInterval(recordTimerRef.current);
+			recordTimerRef.current = window.setInterval(() => {
+				setRecordingSec((s) => s + 1);
+			}, 1e3);
 			setRecording(true);
 		} catch {
 			onToast("Không thể truy cập micro");
@@ -54465,6 +55097,8 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 						const meta = latestPreview[u.id];
 						const isOnline = onlineUserIds.has(u.id);
 						const act = formatActivityStatus(isOnline, u.last_seen_at, recentOfflineAt[u.id], nowMs);
+						const dmRoomKey = `p_${[currentUserId, u.id].sort().join("_")}`;
+						const dmStreak = chatStreaks[dmRoomKey]?.days || 0;
 						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "relative group",
 							children: [
@@ -54489,9 +55123,16 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 												className: "font-bold text-sm text-slate-900 dark:text-white truncate inline-flex items-center gap-1",
 												children: [u.username, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VerifiedBadge, { verified: u.is_verified })]
-											}), meta?.time && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-												className: "text-[11px] text-slate-400 shrink-0 font-mono-num",
-												children: meta.time
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "flex items-center gap-1.5 shrink-0",
+												children: [dmStreak > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "text-[11px] font-bold text-amber-500 font-mono-num",
+													title: `Chuỗi ${dmStreak} ngày nhắn tin`,
+													children: ["🔥", dmStreak]
+												}), meta?.time && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "text-[11px] text-slate-400 font-mono-num",
+													children: meta.time
+												})]
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 											className: "flex items-center justify-between gap-2 mt-0.5",
@@ -54589,9 +55230,16 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 											className: "truncate",
 											children: selectedUser ? selectedUser.username : selectedGroup?.name
 										}), selectedUser && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VerifiedBadge, { verified: selectedUser.is_verified })]
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs text-slate-500 dark:text-slate-400",
-										children: typingPartnerName ? "Đang soạn tin nhắn..." : selectedGroup ? "Nhóm chat" : formatActivityStatus(onlineUserIds.has(selectedUser.id), selectedUser.last_seen_at, recentOfflineAt[selectedUser.id], nowMs).text
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-xs text-slate-500 dark:text-slate-400 truncate",
+										children: [typingPartnerName ? "Đang soạn tin nhắn..." : selectedGroup ? "Nhóm chat" : formatActivityStatus(onlineUserIds.has(selectedUser.id), selectedUser.last_seen_at, recentOfflineAt[selectedUser.id], nowMs).text, !typingPartnerName && roomKey && (chatStreaks[roomKey]?.days || 0) > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+											className: "text-amber-500 font-bold",
+											children: [
+												" · 🔥 Chuỗi ",
+												chatStreaks[roomKey].days,
+												" ngày"
+											]
+										})]
 									})]
 								})
 							]
@@ -54626,6 +55274,17 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 										className: "hidden sm:inline",
 										children: "Thách đấu"
 									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										haptics.trigger("light");
+										setSharedGalleryOpen(true);
+									},
+									className: "w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:scale-105 flex items-center justify-center cursor-pointer transition-all",
+									title: "Kho ảnh, ghi âm & bình chọn chung",
+									"aria-label": "Kho chung",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Images, { className: "w-4 h-4" })
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 									type: "button",
@@ -55031,7 +55690,28 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 														longPressTriggeredRef.current = false;
 														return;
 													}
-													toggleRevealMessageTime(m.id);
+													const now = Date.now();
+													if (parsed.kind !== "recalled" && lastTapRef.current && lastTapRef.current.id === m.id && now - lastTapRef.current.at < 270) {
+														if (tapRevealTimerRef.current) {
+															clearTimeout(tapRevealTimerRef.current);
+															tapRevealTimerRef.current = null;
+														}
+														lastTapRef.current = null;
+														setHeartBurstMsgId(m.id);
+														window.setTimeout(() => setHeartBurstMsgId((cur) => cur === m.id ? null : cur), 720);
+														haptics.trigger("medium");
+														if (reactionMap[m.id]?.[currentUserId] !== "❤️") handleToggleReaction(m.id, "❤️");
+														else soundFX.playReaction();
+														return;
+													}
+													lastTapRef.current = {
+														id: m.id,
+														at: now
+													};
+													if (tapRevealTimerRef.current) clearTimeout(tapRevealTimerRef.current);
+													tapRevealTimerRef.current = window.setTimeout(() => {
+														toggleRevealMessageTime(m.id);
+													}, 230);
 												},
 												onContextMenu: (e) => {
 													if (parsed.kind === "recalled") return;
@@ -55094,152 +55774,158 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 													}),
 													/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 														className: "relative",
-														children: [parsed.kind === "recalled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-															className: `rounded-[20px] px-3.5 py-2 text-xs italic border border-dashed backdrop-blur-md ${hasWallpaperBg ? "bg-white/92 dark:bg-slate-900/92 border-slate-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm" : "border-slate-400/50 text-slate-500 dark:text-slate-400 bg-white/40 dark:bg-slate-900/40"}`,
-															children: isMine ? "Bạn đã thu hồi tin nhắn" : "Tin nhắn đã được thu hồi"
-														}) : parsed.kind === "vanish" && nowMs >= parsed.expiresAt ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-															className: `rounded-[20px] px-3.5 py-2 text-xs italic border border-dashed backdrop-blur-md inline-flex items-center gap-1.5 ${hasWallpaperBg ? "bg-white/92 dark:bg-slate-900/92 border-slate-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm" : "border-amber-400/50 text-slate-500 dark:text-slate-400 bg-white/45 dark:bg-slate-900/45"}`,
-															children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-3.5 h-3.5 text-amber-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tin nhắn tự hủy đã biến mất" })]
-														}) : parsed.kind === "sticker" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-															className: "py-1 transition-transform hover:scale-105 active:scale-95",
-															children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StickerArtwork, {
-																stickerId: parsed.stickerId,
-																size: "lg"
-															})
-														}) : parsed.kind === "poll" ? (() => {
-															const votesMap = pollVotes[parsed.pollId] || {};
-															const voteEntries = Object.values(votesMap);
-															const totalVotes = voteEntries.length;
-															const myChoice = votesMap[currentUserId];
-															return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																onClick: (e) => e.stopPropagation(),
-																className: `w-64 sm:w-72 rounded-[22px] p-3.5 space-y-2.5 shadow-md ${hasWallpaperBg ? "bg-white/95 dark:bg-slate-900/95 border border-white/75 dark:border-white/15 backdrop-blur-md text-slate-900 dark:text-slate-100" : "liquid-glass-card text-slate-900 dark:text-slate-100"}`,
-																children: [
-																	/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																		className: "flex items-center justify-between gap-2 text-[11px] font-bold text-indigo-600 dark:text-indigo-300",
-																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-																			className: "inline-flex items-center gap-1",
-																			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartNoAxesColumn, { className: "w-3.5 h-3.5" }), " Bình chọn"]
-																		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-																			className: "font-mono-num text-slate-400",
-																			children: [totalVotes, " phiếu"]
-																		})]
-																	}),
-																	/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-																		className: "text-sm font-extrabold leading-snug",
-																		children: parsed.question
-																	}),
-																	/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-																		className: "space-y-1.5",
-																		children: parsed.options.map((opt, oIdx) => {
-																			const count = voteEntries.filter((v) => v === oIdx).length;
-																			const pct = totalVotes > 0 ? Math.round(count / totalVotes * 100) : 0;
-																			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-																				type: "button",
-																				onClick: () => handleVotePoll(parsed.pollId, oIdx),
-																				className: `relative w-full overflow-hidden rounded-xl border px-3 py-2 text-left text-xs font-bold transition-colors cursor-pointer ${myChoice === oIdx ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-200" : "border-slate-200/80 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800"}`,
-																				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																					className: "absolute inset-y-0 left-0 bg-indigo-500/15 dark:bg-indigo-400/20 transition-all duration-300",
-																					style: { width: `${pct}%` }
-																				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-																					className: "relative z-10 flex items-center justify-between gap-2",
+														children: [
+															heartBurstMsgId === m.id && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+																className: "pointer-events-none absolute inset-0 z-20 flex items-center justify-center",
+																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heart, { className: "double-tap-heart w-10 h-10 text-rose-500 fill-rose-500 drop-shadow-lg" })
+															}),
+															parsed.kind === "recalled" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+																className: `rounded-[20px] px-3.5 py-2 text-xs italic border border-dashed backdrop-blur-md ${hasWallpaperBg ? "bg-white/92 dark:bg-slate-900/92 border-slate-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm" : "border-slate-400/50 text-slate-500 dark:text-slate-400 bg-white/40 dark:bg-slate-900/40"}`,
+																children: isMine ? "Bạn đã thu hồi tin nhắn" : "Tin nhắn đã được thu hồi"
+															}) : parsed.kind === "vanish" && nowMs >= parsed.expiresAt ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: `rounded-[20px] px-3.5 py-2 text-xs italic border border-dashed backdrop-blur-md inline-flex items-center gap-1.5 ${hasWallpaperBg ? "bg-white/92 dark:bg-slate-900/92 border-slate-300/80 dark:border-slate-700 text-slate-700 dark:text-slate-200 shadow-sm" : "border-amber-400/50 text-slate-500 dark:text-slate-400 bg-white/45 dark:bg-slate-900/45"}`,
+																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-3.5 h-3.5 text-amber-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Tin nhắn tự hủy đã biến mất" })]
+															}) : parsed.kind === "sticker" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+																className: "py-1 transition-transform hover:scale-105 active:scale-95",
+																children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StickerArtwork, {
+																	stickerId: parsed.stickerId,
+																	size: "lg"
+																})
+															}) : parsed.kind === "poll" ? (() => {
+																const votesMap = pollVotes[parsed.pollId] || {};
+																const voteEntries = Object.values(votesMap);
+																const totalVotes = voteEntries.length;
+																const myChoice = votesMap[currentUserId];
+																return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	onClick: (e) => e.stopPropagation(),
+																	className: `w-64 sm:w-72 rounded-[22px] p-3.5 space-y-2.5 shadow-md ${hasWallpaperBg ? "bg-white/95 dark:bg-slate-900/95 border border-white/75 dark:border-white/15 backdrop-blur-md text-slate-900 dark:text-slate-100" : "liquid-glass-card text-slate-900 dark:text-slate-100"}`,
+																	children: [
+																		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																			className: "flex items-center justify-between gap-2 text-[11px] font-bold text-indigo-600 dark:text-indigo-300",
+																			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+																				className: "inline-flex items-center gap-1",
+																				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChartNoAxesColumn, { className: "w-3.5 h-3.5" }), " Bình chọn"]
+																			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+																				className: "font-mono-num text-slate-400",
+																				children: [totalVotes, " phiếu"]
+																			})]
+																		}),
+																		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																			className: "text-sm font-extrabold leading-snug",
+																			children: parsed.question
+																		}),
+																		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+																			className: "space-y-1.5",
+																			children: parsed.options.map((opt, oIdx) => {
+																				const count = voteEntries.filter((v) => v === oIdx).length;
+																				const pct = totalVotes > 0 ? Math.round(count / totalVotes * 100) : 0;
+																				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+																					type: "button",
+																					onClick: () => handleVotePoll(parsed.pollId, oIdx),
+																					className: `relative w-full overflow-hidden rounded-xl border px-3 py-2 text-left text-xs font-bold transition-colors cursor-pointer ${myChoice === oIdx ? "border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-200" : "border-slate-200/80 dark:border-slate-700 bg-white/60 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800"}`,
 																					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																						className: "truncate",
-																						children: opt
+																						className: "absolute inset-y-0 left-0 bg-indigo-500/15 dark:bg-indigo-400/20 transition-all duration-300",
+																						style: { width: `${pct}%` }
 																					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-																						className: "font-mono-num text-[11px] shrink-0",
-																						children: [pct, "%"]
+																						className: "relative z-10 flex items-center justify-between gap-2",
+																						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																							className: "truncate",
+																							children: opt
+																						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+																							className: "font-mono-num text-[11px] shrink-0",
+																							children: [pct, "%"]
+																						})]
 																					})]
-																				})]
-																			}, `${parsed.pollId}_${oIdx}`);
+																				}, `${parsed.pollId}_${oIdx}`);
+																			})
 																		})
-																	})
-																]
-															});
-														})() : parsed.kind === "shared_post" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-															className: `w-64 sm:w-72 rounded-[22px] overflow-hidden shadow-md ${hasWallpaperBg ? "bg-white/95 dark:bg-slate-900/95 border border-white/75 dark:border-white/15 backdrop-blur-md text-slate-900 dark:text-slate-100" : "liquid-glass-card text-slate-900 dark:text-slate-100"}`,
-															children: [parsed.imageUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-																src: parsed.imageUrl,
-																alt: "Bài viết chia sẻ",
-																referrerPolicy: "no-referrer",
-																className: "w-full h-32 object-cover"
-															}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																className: "p-3 space-y-1",
-																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-																	className: "text-[11px] font-bold text-indigo-600 dark:text-indigo-300",
-																	children: ["Bài viết của ", parsed.author]
-																}), parsed.excerpt && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-																	className: "text-xs leading-relaxed line-clamp-3",
-																	children: parsed.excerpt
+																	]
+																});
+															})() : parsed.kind === "shared_post" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																className: `w-64 sm:w-72 rounded-[22px] overflow-hidden shadow-md ${hasWallpaperBg ? "bg-white/95 dark:bg-slate-900/95 border border-white/75 dark:border-white/15 backdrop-blur-md text-slate-900 dark:text-slate-100" : "liquid-glass-card text-slate-900 dark:text-slate-100"}`,
+																children: [parsed.imageUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+																	src: parsed.imageUrl,
+																	alt: "Bài viết chia sẻ",
+																	referrerPolicy: "no-referrer",
+																	className: "w-full h-32 object-cover"
+																}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "p-3 space-y-1",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+																		className: "text-[11px] font-bold text-indigo-600 dark:text-indigo-300",
+																		children: ["Bài viết của ", parsed.author]
+																	}), parsed.excerpt && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																		className: "text-xs leading-relaxed line-clamp-3",
+																		children: parsed.excerpt
+																	})]
 																})]
-															})]
-														}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-															className: `rounded-[20px] px-3.5 py-2 text-sm ${isMine ? `bg-gradient-to-br ${mineBubbleGradient} text-white rounded-br-md shadow-md ${hasWallpaperBg ? "ring-1 ring-white/25" : ""}` : hasWallpaperBg ? "bg-white/95 dark:bg-slate-900/94 text-slate-900 dark:text-slate-100 border border-white/75 dark:border-white/15 shadow-md backdrop-blur-md rounded-bl-md" : "liquid-glass-card text-slate-900 dark:text-slate-100 rounded-bl-md shadow-sm"}`,
-															children: parsed.kind === "image" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
-																src: parsed.url,
-																alt: "Ảnh",
-																referrerPolicy: "no-referrer",
-																className: "max-w-[260px] max-h-72 rounded-xl object-cover cursor-pointer",
-																onClick: (e) => {
-																	e.stopPropagation();
-																	window.open(parsed.url, "_blank");
-																}
-															}) : parsed.kind === "voice" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("audio", {
-																controls: true,
-																src: parsed.url,
-																className: "h-9 max-w-[220px]"
-															}) : parsed.kind === "reply" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																className: "space-y-1.5",
-																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-																	type: "button",
+															}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+																className: `rounded-[20px] px-3.5 py-2 text-sm ${isMine ? `bg-gradient-to-br ${mineBubbleGradient} text-white rounded-br-md shadow-md ${hasWallpaperBg ? "ring-1 ring-white/25" : ""}` : hasWallpaperBg ? "bg-white/95 dark:bg-slate-900/94 text-slate-900 dark:text-slate-100 border border-white/75 dark:border-white/15 shadow-md backdrop-blur-md rounded-bl-md" : "liquid-glass-card text-slate-900 dark:text-slate-100 rounded-bl-md shadow-sm"}`,
+																children: parsed.kind === "image" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+																	src: parsed.url,
+																	alt: "Ảnh",
+																	referrerPolicy: "no-referrer",
+																	className: "max-w-[260px] max-h-72 rounded-xl object-cover cursor-pointer",
 																	onClick: (e) => {
 																		e.stopPropagation();
-																		scrollToMessage(parsed.replyToId);
-																	},
-																	className: `w-full text-left px-2.5 py-1.5 rounded-xl border text-[11px] cursor-pointer ${isMine ? "bg-white/15 border-white/25 text-white/90" : "bg-slate-900/5 dark:bg-white/10 border-slate-200/70 dark:border-white/15 text-slate-700 dark:text-slate-200"}`,
-																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																		className: "block font-bold truncate",
-																		children: parsed.replyAuthor
-																	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																		className: "block truncate opacity-85",
-																		children: parsed.replyPreview
+																		window.open(parsed.url, "_blank");
+																	}
+																}) : parsed.kind === "voice" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VoiceBubblePlayer, {
+																	url: parsed.url,
+																	isMine
+																}) : parsed.kind === "reply" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: "space-y-1.5",
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+																		type: "button",
+																		onClick: (e) => {
+																			e.stopPropagation();
+																			scrollToMessage(parsed.replyToId);
+																		},
+																		className: `w-full text-left px-2.5 py-1.5 rounded-xl border text-[11px] cursor-pointer ${isMine ? "bg-white/15 border-white/25 text-white/90" : "bg-slate-900/5 dark:bg-white/10 border-slate-200/70 dark:border-white/15 text-slate-700 dark:text-slate-200"}`,
+																		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																			className: "block font-bold truncate",
+																			children: parsed.replyAuthor
+																		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																			className: "block truncate opacity-85",
+																			children: parsed.replyPreview
+																		})]
+																	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																		className: "whitespace-pre-wrap break-words leading-relaxed",
+																		children: parsed.body
+																	})]
+																}) : parsed.kind === "vanish" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+																	className: `inline-flex items-center gap-1 text-[10px] font-bold mb-0.5 ${isMine ? "text-amber-200" : "text-amber-600 dark:text-amber-300"}`,
+																	children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Timer$1, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+																		className: "font-mono-num",
+																		children: [
+																			"Tự hủy sau ",
+																			Math.max(1, Math.ceil((parsed.expiresAt - nowMs) / 1e3)),
+																			"s"
+																		]
 																	})]
 																}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 																	className: "whitespace-pre-wrap break-words leading-relaxed",
 																	children: parsed.body
+																})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+																	className: "whitespace-pre-wrap break-words leading-relaxed",
+																	children: parsed.text
+																}), parsed.edited && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																	className: `block text-[10px] mt-0.5 ${isMine ? "text-white/80" : "text-slate-400 dark:text-slate-400"}`,
+																	children: "Đã chỉnh sửa"
+																})] })
+															}),
+															reactionList.length > 0 && parsed.kind !== "recalled" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+																type: "button",
+																onClick: (e) => {
+																	e.stopPropagation();
+																	setActiveActionMsgId(actionOpen ? null : m.id);
+																},
+																className: `reaction-pop absolute -bottom-2.5 ${isMine ? "right-1" : "left-1"} px-1.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 shadow-sm flex items-center gap-0.5 text-[11px] cursor-pointer`,
+																children: [reactionList.map(([em]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: em }, em)), reactionEntries.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+																	className: "text-[10px] font-bold text-slate-500 dark:text-slate-300 font-mono-num ml-0.5",
+																	children: reactionEntries.length
 																})]
-															}) : parsed.kind === "vanish" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-																className: `inline-flex items-center gap-1 text-[10px] font-bold mb-0.5 ${isMine ? "text-amber-200" : "text-amber-600 dark:text-amber-300"}`,
-																children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Timer$1, { className: "w-3 h-3" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-																	className: "font-mono-num",
-																	children: [
-																		"Tự hủy sau ",
-																		Math.max(1, Math.ceil((parsed.expiresAt - nowMs) / 1e3)),
-																		"s"
-																	]
-																})]
-															}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-																className: "whitespace-pre-wrap break-words leading-relaxed",
-																children: parsed.body
-															})] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-																className: "whitespace-pre-wrap break-words leading-relaxed",
-																children: parsed.text
-															}), parsed.edited && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																className: `block text-[10px] mt-0.5 ${isMine ? "text-white/80" : "text-slate-400 dark:text-slate-400"}`,
-																children: "Đã chỉnh sửa"
-															})] })
-														}), reactionList.length > 0 && parsed.kind !== "recalled" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-															type: "button",
-															onClick: (e) => {
-																e.stopPropagation();
-																setActiveActionMsgId(actionOpen ? null : m.id);
-															},
-															className: `reaction-pop absolute -bottom-2.5 ${isMine ? "right-1" : "left-1"} px-1.5 py-0.5 rounded-full bg-white dark:bg-slate-800 border border-slate-200/90 dark:border-slate-700 shadow-sm flex items-center gap-0.5 text-[11px] cursor-pointer`,
-															children: [reactionList.map(([em]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: em }, em)), reactionEntries.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-																className: "text-[10px] font-bold text-slate-500 dark:text-slate-300 font-mono-num ml-0.5",
-																children: reactionEntries.length
-															})]
-														})]
+															})
+														]
 													}),
 													!isMine && parsed.kind !== "recalled" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 														type: "button",
@@ -55613,12 +56299,15 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 											e.target.value = "";
 										}
 									}),
-									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 										type: "button",
 										onClick: () => void toggleVoiceRecording(),
-										className: `w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center shrink-0 cursor-pointer ${recording ? "bg-rose-500 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}`,
+										className: `h-9 sm:h-10 px-2.5 rounded-xl flex items-center justify-center gap-1.5 shrink-0 cursor-pointer transition-all ${recording ? "bg-rose-500 text-white animate-pulse" : "w-9 sm:w-10 px-0 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}`,
 										title: recording ? "Dừng & gửi voice" : "Ghi âm",
-										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4" })
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "w-4 h-4 shrink-0" }), recording && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "text-[11px] font-bold font-mono-num whitespace-nowrap",
+											children: formatAudioClock(recordingSec)
+										})]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										ref: composerInputRef,
@@ -56067,16 +56756,164 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 						})
 					]
 				})
+			}),
+			sharedGalleryOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				onClick: () => setSharedGalleryOpen(false),
+				className: "fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					onClick: (e) => e.stopPropagation(),
+					className: "w-full max-w-md max-h-[82vh] rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Images, { className: "w-4 h-4 text-indigo-600 dark:text-indigo-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "text-base font-extrabold text-slate-900 dark:text-white",
+								children: "Kho chung đoạn chat"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => setSharedGalleryOpen(false),
+							className: "w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center cursor-pointer",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+						})]
+					}), (() => {
+						const images = [];
+						const voices = [];
+						const polls = [];
+						for (const m of messages) {
+							const p = parseMessageContent(msgOverrides[m.id] ?? m.content);
+							const t = formatHHMM(m.created_at);
+							if (p.kind === "image") images.push({
+								id: m.id,
+								url: p.url,
+								time: t
+							});
+							else if (p.kind === "voice") voices.push({
+								id: m.id,
+								url: p.url,
+								isMine: m.sender_id === currentUserId,
+								time: t
+							});
+							else if (p.kind === "poll") {
+								const total = Object.keys(pollVotes[p.pollId] || {}).length;
+								polls.push({
+									id: m.id,
+									question: p.question,
+									votes: total,
+									time: t
+								});
+							}
+						}
+						images.reverse();
+						voices.reverse();
+						polls.reverse();
+						return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "px-4 pt-3 flex items-center gap-1.5",
+							children: [
+								{
+									id: "images",
+									label: `Ảnh (${images.length})`
+								},
+								{
+									id: "voices",
+									label: `Ghi âm (${voices.length})`
+								},
+								{
+									id: "polls",
+									label: `Bình chọn (${polls.length})`
+								}
+							].map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setSharedGalleryTab(tab.id),
+								className: `px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${sharedGalleryTab === tab.id ? "bg-indigo-600 text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}`,
+								children: tab.label
+							}, tab.id))
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex-1 overflow-y-auto p-4",
+							children: sharedGalleryTab === "images" ? images.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 text-center py-10",
+								children: "Chưa có ảnh nào được gửi trong đoạn chat này."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "grid grid-cols-3 gap-2",
+								children: images.map((img) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										setSharedGalleryOpen(false);
+										scrollToMessage(img.id);
+									},
+									className: "aspect-square rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer hover:opacity-90 transition-opacity",
+									title: `Nhảy tới ảnh (${img.time})`,
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+										src: img.url,
+										alt: "Ảnh đã chia sẻ",
+										referrerPolicy: "no-referrer",
+										className: "w-full h-full object-cover"
+									})
+								}, img.id))
+							}) : sharedGalleryTab === "voices" ? voices.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 text-center py-10",
+								children: "Chưa có tin nhắn thoại nào."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "space-y-2.5",
+								children: voices.map((v) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-between gap-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(VoiceBubblePlayer, {
+										url: v.url,
+										isMine: false
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[11px] text-slate-400 font-mono-num shrink-0",
+										children: v.time
+									})]
+								}, v.id))
+							}) : polls.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-500 text-center py-10",
+								children: "Chưa có bình chọn nào."
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "space-y-2",
+								children: polls.map((pl) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									onClick: () => {
+										setSharedGalleryOpen(false);
+										scrollToMessage(pl.id);
+									},
+									className: "w-full text-left p-3 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 transition-colors cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-bold text-slate-900 dark:text-white",
+										children: pl.question
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+										className: "text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono-num",
+										children: [
+											pl.votes,
+											" phiếu · ",
+											pl.time
+										]
+									})]
+								}, pl.id))
+							})
+						})] });
+					})()]
+				})
 			})
 		]
 	});
 };
 // src/lib/appInfo.ts
 var APP_NAME = "HT Chat";
-var APP_VERSION = "v5.3.0";
+var APP_VERSION = "v5.4.0";
 var APP_DEVELOPER = "Pham Hoang Thai";
-var APP_RELEASE_DATE = "09/12/2026";
+var APP_RELEASE_DATE = "12/12/2026";
 var APP_CHANGELOG = [
+	{
+		version: "v5.4.0",
+		date: "12/12/2026",
+		highlights: [
+			"Bảng tin xu hướng: nhấn #hashtag để lọc chủ đề, thanh Xu hướng nổi bật, chuyển chế độ Mới nhất / Thịnh hành và chạm đúp thả ❤️ trên ảnh & bài viết màu",
+			"Tin nhắn thế hệ mới: chạm đúp tin nhắn thả ❤️ hiệu ứng tim bay, trình phát ghi âm dạng sóng (tua nhanh & chỉnh tốc độ 1x/1.5x/2x), đồng hồ đếm giây khi ghi âm",
+			"Chuỗi nhắn tin hằng ngày (🔥 X ngày) hiển thị ở danh sách bạn bè & tiêu đề đoạn chat cùng Kho chung (Ảnh, Ghi âm, Bình chọn)",
+			"Copper AI hỗ trợ Sao chép nhanh & Nghe đọc giọng nói tiếng Việt/Anh; Trang cá nhân thêm thống kê chuỗi game, bài đã lưu và nút Chia sẻ hồ sơ"
+		]
+	},
 	{
 		version: "v5.3.0",
 		date: "09/12/2026",
@@ -56153,6 +56990,130 @@ var APP_CHANGELOG = [
 		highlights: ["Mạng xã hội HT Chat, nhắn tin thời gian thực và 10 trò chơi đối kháng xếp hạng Elo"]
 	}
 ];
+// src/lib/gameStreak.ts
+var STREAK_KEY_PREFIX = "htchat_game_streak_v1_";
+function getLocalDayKey(date = /* @__PURE__ */ new Date()) {
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+function shiftLocalDate(base, deltaDays) {
+	const next = new Date(base.getFullYear(), base.getMonth(), base.getDate());
+	next.setDate(next.getDate() + deltaDays);
+	return next;
+}
+var SHORT_WEEKDAYS = [
+	"CN",
+	"T2",
+	"T3",
+	"T4",
+	"T5",
+	"T6",
+	"T7"
+];
+function readRawStreak(userId) {
+	if (!userId || typeof localStorage === "undefined") return {
+		currentStreak: 0,
+		bestStreak: 0,
+		lastPlayedDay: null,
+		playedDays: [],
+		todayMatches: 0
+	};
+	try {
+		const raw = localStorage.getItem(`${STREAK_KEY_PREFIX}${userId}`);
+		if (!raw) return {
+			currentStreak: 0,
+			bestStreak: 0,
+			lastPlayedDay: null,
+			playedDays: [],
+			todayMatches: 0
+		};
+		const parsed = JSON.parse(raw);
+		return {
+			currentStreak: Number(parsed.currentStreak) || 0,
+			bestStreak: Number(parsed.bestStreak) || 0,
+			lastPlayedDay: typeof parsed.lastPlayedDay === "string" ? parsed.lastPlayedDay : null,
+			playedDays: Array.isArray(parsed.playedDays) ? parsed.playedDays.filter((x) => typeof x === "string") : [],
+			todayMatches: Number(parsed.todayMatches) || 0,
+			lastGameId: parsed.lastGameId
+		};
+	} catch {
+		return {
+			currentStreak: 0,
+			bestStreak: 0,
+			lastPlayedDay: null,
+			playedDays: [],
+			todayMatches: 0
+		};
+	}
+}
+function saveRawStreak(userId, data) {
+	if (!userId || typeof localStorage === "undefined") return;
+	try {
+		localStorage.setItem(`${STREAK_KEY_PREFIX}${userId}`, JSON.stringify(data));
+	} catch {}
+}
+function buildStatus(raw, now = /* @__PURE__ */ new Date()) {
+	const today = getLocalDayKey(now);
+	const yesterday = getLocalDayKey(shiftLocalDate(now, -1));
+	const playedToday = raw.lastPlayedDay === today;
+	const currentStreak = raw.lastPlayedDay === today || raw.lastPlayedDay === yesterday ? raw.currentStreak : 0;
+	const playedSet = new Set(raw.playedDays);
+	const recentDays = [];
+	for (let offset = -6; offset <= 0; offset++) {
+		const d = shiftLocalDate(now, offset);
+		const dayKey = getLocalDayKey(d);
+		recentDays.push({
+			dayKey,
+			label: offset === 0 ? "Nay" : SHORT_WEEKDAYS[d.getDay()],
+			isToday: offset === 0,
+			played: playedSet.has(dayKey)
+		});
+	}
+	return {
+		currentStreak,
+		bestStreak: Math.max(raw.bestStreak, currentStreak),
+		playedToday,
+		todayMatches: playedToday ? Math.max(1, raw.todayMatches) : 0,
+		lastPlayedDay: raw.lastPlayedDay,
+		lastGameId: raw.lastGameId,
+		recentDays
+	};
+}
+function readGameStreak(userId, now = /* @__PURE__ */ new Date()) {
+	return buildStatus(readRawStreak(userId), now);
+}
+function recordDailyGamePlay(userId, gameId, now = /* @__PURE__ */ new Date()) {
+	const raw = readRawStreak(userId);
+	const today = getLocalDayKey(now);
+	const yesterday = getLocalDayKey(shiftLocalDate(now, -1));
+	if (raw.lastPlayedDay === today) {
+		const updated = {
+			...raw,
+			todayMatches: (raw.todayMatches || 1) + 1,
+			lastGameId: gameId ?? raw.lastGameId,
+			playedDays: raw.playedDays.includes(today) ? raw.playedDays : [...raw.playedDays, today].slice(-30)
+		};
+		saveRawStreak(userId, updated);
+		return {
+			status: buildStatus(updated, now),
+			incremented: false
+		};
+	}
+	const nextStreak = raw.lastPlayedDay === yesterday ? raw.currentStreak + 1 : 1;
+	const nextDays = Array.from(/* @__PURE__ */ new Set([...raw.playedDays, today])).slice(-30);
+	const updated = {
+		currentStreak: nextStreak,
+		bestStreak: Math.max(raw.bestStreak, nextStreak),
+		lastPlayedDay: today,
+		playedDays: nextDays,
+		todayMatches: 1,
+		lastGameId: gameId ?? raw.lastGameId
+	};
+	saveRawStreak(userId, updated);
+	return {
+		status: buildStatus(updated, now),
+		incremented: true
+	};
+}
 // src/components/ProfilePage.tsx
 var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, taskbarColor, onTaskbarColorChange, onProfileUpdated, onDownloadHtml, onToast }) => {
 	const [editingBio, setEditingBio] = (0, import_react.useState)(false);
@@ -56167,8 +57128,23 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 	const [notifEnabled, setNotifEnabled] = (0, import_react.useState)(() => localStorage.getItem("htchat_notif") === "1");
 	const [changelogOpen, setChangelogOpen] = (0, import_react.useState)(false);
 	const [loggingOut, setLoggingOut] = (0, import_react.useState)(false);
+	const [copiedProfileCard, setCopiedProfileCard] = (0, import_react.useState)(false);
+	const gameStreak = readGameStreak(currentUserId);
+	const savedPostsCount = readSavedPostIds(currentUserId).length;
 	const avatarInputRef = (0, import_react.useRef)(null);
 	const coverInputRef = (0, import_react.useRef)(null);
+	const handleShareProfileCard = async () => {
+		const shareText = `Kết bạn với @${profile?.username || "Thành viên HT Chat"} trên ${APP_NAME} (${APP_VERSION})!${profile?.bio?.trim() ? `\n"${profile.bio.trim()}"` : ""}`;
+		haptics.trigger("light");
+		try {
+			await navigator.clipboard.writeText(shareText);
+			setCopiedProfileCard(true);
+			window.setTimeout(() => setCopiedProfileCard(false), 2e3);
+			onToast("Đã sao chép thẻ hồ sơ để chia sẻ");
+		} catch {
+			onToast("Không thể sao chép thẻ hồ sơ");
+		}
+	};
 	const uploadMedia = async (file, kind) => {
 		if (!file.type.startsWith("image/")) {
 			onToast("Vui lòng chọn file ảnh");
@@ -56327,6 +57303,39 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 										className: "text-xs text-slate-500 dark:text-slate-400 mt-0.5",
 										children: email
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "mt-3 flex flex-wrap items-center justify-center gap-2",
+										children: [
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-bold inline-flex items-center gap-1.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Flame, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-mono-num",
+													children: [
+														"Chuỗi game: ",
+														gameStreak.currentStreak,
+														" ngày"
+													]
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-xs font-bold inline-flex items-center gap-1.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bookmark, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-mono-num",
+													children: [
+														"Đã lưu: ",
+														savedPostsCount,
+														" bài"
+													]
+												})]
+											}),
+											/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+												type: "button",
+												onClick: () => void handleShareProfileCard(),
+												className: "px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90 transition-opacity whitespace-nowrap",
+												children: [copiedProfileCard ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Share2, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copiedProfileCard ? "Đã sao chép thẻ" : "Chia sẻ hồ sơ" })]
+											})
+										]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "w-full mt-5 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-left",
@@ -56795,130 +57804,6 @@ var CallOverlay = ({ call }) => {
 		]
 	});
 };
-// src/lib/gameStreak.ts
-var STREAK_KEY_PREFIX = "htchat_game_streak_v1_";
-function getLocalDayKey(date = /* @__PURE__ */ new Date()) {
-	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-function shiftLocalDate(base, deltaDays) {
-	const next = new Date(base.getFullYear(), base.getMonth(), base.getDate());
-	next.setDate(next.getDate() + deltaDays);
-	return next;
-}
-var SHORT_WEEKDAYS = [
-	"CN",
-	"T2",
-	"T3",
-	"T4",
-	"T5",
-	"T6",
-	"T7"
-];
-function readRawStreak(userId) {
-	if (!userId || typeof localStorage === "undefined") return {
-		currentStreak: 0,
-		bestStreak: 0,
-		lastPlayedDay: null,
-		playedDays: [],
-		todayMatches: 0
-	};
-	try {
-		const raw = localStorage.getItem(`${STREAK_KEY_PREFIX}${userId}`);
-		if (!raw) return {
-			currentStreak: 0,
-			bestStreak: 0,
-			lastPlayedDay: null,
-			playedDays: [],
-			todayMatches: 0
-		};
-		const parsed = JSON.parse(raw);
-		return {
-			currentStreak: Number(parsed.currentStreak) || 0,
-			bestStreak: Number(parsed.bestStreak) || 0,
-			lastPlayedDay: typeof parsed.lastPlayedDay === "string" ? parsed.lastPlayedDay : null,
-			playedDays: Array.isArray(parsed.playedDays) ? parsed.playedDays.filter((x) => typeof x === "string") : [],
-			todayMatches: Number(parsed.todayMatches) || 0,
-			lastGameId: parsed.lastGameId
-		};
-	} catch {
-		return {
-			currentStreak: 0,
-			bestStreak: 0,
-			lastPlayedDay: null,
-			playedDays: [],
-			todayMatches: 0
-		};
-	}
-}
-function saveRawStreak(userId, data) {
-	if (!userId || typeof localStorage === "undefined") return;
-	try {
-		localStorage.setItem(`${STREAK_KEY_PREFIX}${userId}`, JSON.stringify(data));
-	} catch {}
-}
-function buildStatus(raw, now = /* @__PURE__ */ new Date()) {
-	const today = getLocalDayKey(now);
-	const yesterday = getLocalDayKey(shiftLocalDate(now, -1));
-	const playedToday = raw.lastPlayedDay === today;
-	const currentStreak = raw.lastPlayedDay === today || raw.lastPlayedDay === yesterday ? raw.currentStreak : 0;
-	const playedSet = new Set(raw.playedDays);
-	const recentDays = [];
-	for (let offset = -6; offset <= 0; offset++) {
-		const d = shiftLocalDate(now, offset);
-		const dayKey = getLocalDayKey(d);
-		recentDays.push({
-			dayKey,
-			label: offset === 0 ? "Nay" : SHORT_WEEKDAYS[d.getDay()],
-			isToday: offset === 0,
-			played: playedSet.has(dayKey)
-		});
-	}
-	return {
-		currentStreak,
-		bestStreak: Math.max(raw.bestStreak, currentStreak),
-		playedToday,
-		todayMatches: playedToday ? Math.max(1, raw.todayMatches) : 0,
-		lastPlayedDay: raw.lastPlayedDay,
-		lastGameId: raw.lastGameId,
-		recentDays
-	};
-}
-function readGameStreak(userId, now = /* @__PURE__ */ new Date()) {
-	return buildStatus(readRawStreak(userId), now);
-}
-function recordDailyGamePlay(userId, gameId, now = /* @__PURE__ */ new Date()) {
-	const raw = readRawStreak(userId);
-	const today = getLocalDayKey(now);
-	const yesterday = getLocalDayKey(shiftLocalDate(now, -1));
-	if (raw.lastPlayedDay === today) {
-		const updated = {
-			...raw,
-			todayMatches: (raw.todayMatches || 1) + 1,
-			lastGameId: gameId ?? raw.lastGameId,
-			playedDays: raw.playedDays.includes(today) ? raw.playedDays : [...raw.playedDays, today].slice(-30)
-		};
-		saveRawStreak(userId, updated);
-		return {
-			status: buildStatus(updated, now),
-			incremented: false
-		};
-	}
-	const nextStreak = raw.lastPlayedDay === yesterday ? raw.currentStreak + 1 : 1;
-	const nextDays = Array.from(/* @__PURE__ */ new Set([...raw.playedDays, today])).slice(-30);
-	const updated = {
-		currentStreak: nextStreak,
-		bestStreak: Math.max(raw.bestStreak, nextStreak),
-		lastPlayedDay: today,
-		playedDays: nextDays,
-		todayMatches: 1,
-		lastGameId: gameId ?? raw.lastGameId
-	};
-	saveRawStreak(userId, updated);
-	return {
-		status: buildStatus(updated, now),
-		incremented: true
-	};
-}
 // src/App.tsx
 var DEFAULT_RANKINGS = {
 	players: [],
