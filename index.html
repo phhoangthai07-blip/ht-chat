@@ -5106,6 +5106,10 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .sm\:grid-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
     .sm\:flex-row {
       flex-direction: row;
     }
@@ -18950,6 +18954,19 @@ var Download = createLucideIcon("download", [
 		key: "brsn70"
 	}]
 ]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Droplets = createLucideIcon("droplets", [["path", {
+	d: "M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z",
+	key: "1ptgy4"
+}], ["path", {
+	d: "M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97",
+	key: "1sl1rz"
+}]]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -42373,6 +42390,13 @@ var HapticEngine = class {
 				case "light":
 					navigator.vibrate(11);
 					break;
+				case "droplet":
+					navigator.vibrate([
+						8,
+						24,
+						11
+					]);
+					break;
 				case "medium":
 					navigator.vibrate(17);
 					break;
@@ -42406,7 +42430,16 @@ var HapticEngine = class {
 };
 var haptics = new HapticEngine();
 // src/lib/sound.ts
+var TASKBAR_SOUND_STORAGE_KEY = "htchat_taskbar_sound";
 var SEND_SOUND_URL = __HT_EMBEDDED_ASSET_1__;
+var WATER_DROP_NOTES = [
+	440,
+	493.88,
+	554.37,
+	659.25,
+	739.99,
+	880
+];
 var SoundEngine = class {
 	constructor() {
 		this.ctx = null;
@@ -42416,8 +42449,20 @@ var SoundEngine = class {
 		this.sendAudioEl = null;
 		this.sendPreloadStarted = false;
 		this.sendDecoding = false;
+		this.lastDropAt = 0;
 		this.enabled = true;
-		if (typeof window !== "undefined") this.preloadSendSound();
+		this.taskbarSoundMode = "water_haptic";
+		if (typeof window !== "undefined") {
+			const savedMode = localStorage.getItem(TASKBAR_SOUND_STORAGE_KEY);
+			if (savedMode === "water_haptic" || savedMode === "water" || savedMode === "haptic" || savedMode === "off") this.taskbarSoundMode = savedMode;
+			this.preloadSendSound();
+		}
+	}
+	setTaskbarSoundMode(mode) {
+		this.taskbarSoundMode = mode;
+		if (typeof window !== "undefined") try {
+			localStorage.setItem(TASKBAR_SOUND_STORAGE_KEY, mode);
+		} catch {}
 	}
 	preloadSendSound() {
 		if (this.sendPreloadStarted || typeof window === "undefined") return;
@@ -42493,9 +42538,117 @@ var SoundEngine = class {
 		osc.start(now);
 		osc.stop(now + duration + .02);
 	}
-	playTap(gainVal = .02) {
+	playTap(gainVal = .025) {
 		haptics.trigger("selection");
-		this.tone(180, 95, .028, "sine", gainVal);
+		this.playTactilePop("soft", gainVal);
+	}
+	/**
+	* Subtle acoustic tactile feedback (damped Taptic-like micro membrane thud)
+	*/
+	playTactilePop(strength = "soft", customGain) {
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const now = ctx.currentTime;
+		const baseGain = customGain ?? (strength === "firm" ? .068 : strength === "medium" ? .05 : .036);
+		const startFreq = strength === "firm" ? 195 : strength === "medium" ? 172 : 152;
+		const endFreq = strength === "firm" ? 62 : 68;
+		const dur = strength === "firm" ? .036 : .026;
+		const osc = ctx.createOscillator();
+		const gain = ctx.createGain();
+		osc.type = "sine";
+		osc.frequency.setValueAtTime(startFreq, now);
+		osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+		gain.gain.setValueAtTime(1e-4, now);
+		gain.gain.linearRampToValueAtTime(baseGain, now + .003);
+		gain.gain.exponentialRampToValueAtTime(1e-4, now + dur);
+		osc.connect(gain);
+		gain.connect(ctx.destination);
+		osc.start(now);
+		osc.stop(now + dur + .015);
+		const transient = ctx.createOscillator();
+		const tFilter = ctx.createBiquadFilter();
+		const tGain = ctx.createGain();
+		transient.type = "triangle";
+		transient.frequency.setValueAtTime(strength === "firm" ? 760 : 620, now);
+		transient.frequency.exponentialRampToValueAtTime(240, now + .014);
+		tFilter.type = "lowpass";
+		tFilter.frequency.setValueAtTime(1400, now);
+		tGain.gain.setValueAtTime(1e-4, now);
+		tGain.gain.linearRampToValueAtTime(baseGain * .35, now + .002);
+		tGain.gain.exponentialRampToValueAtTime(1e-4, now + .014);
+		transient.connect(tFilter);
+		tFilter.connect(tGain);
+		tGain.connect(ctx.destination);
+		transient.start(now);
+		transient.stop(now + .02);
+	}
+	/**
+	* Soothing water droplet acoustics: smooth upward bubble-resonance pitch glide
+	* shaped with a warm lowpass filter and subtle liquid harmonic ripple.
+	*/
+	playWaterDrop(pitchIdx = 0, mode = "tap") {
+		const ctx = this.getCtx();
+		if (!ctx) return;
+		const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
+		if (mode === "glide" && nowMs - this.lastDropAt < 42) return;
+		this.lastDropAt = nowMs;
+		const now = ctx.currentTime;
+		const baseFreq = WATER_DROP_NOTES[(pitchIdx % WATER_DROP_NOTES.length + WATER_DROP_NOTES.length) % WATER_DROP_NOTES.length];
+		const isGlide = mode === "glide";
+		const dur = isGlide ? .058 : .088;
+		const peakGain = isGlide ? .042 : .058;
+		const warmFilter = ctx.createBiquadFilter();
+		warmFilter.type = "lowpass";
+		warmFilter.frequency.setValueAtTime(isGlide ? 2400 : 2800, now);
+		warmFilter.Q.setValueAtTime(.9, now);
+		warmFilter.connect(ctx.destination);
+		const dropOsc = ctx.createOscillator();
+		const dropGain = ctx.createGain();
+		dropOsc.type = "sine";
+		dropOsc.frequency.setValueAtTime(baseFreq * .78, now);
+		dropOsc.frequency.exponentialRampToValueAtTime(baseFreq * 1.48, now + dur * .72);
+		dropOsc.frequency.exponentialRampToValueAtTime(baseFreq * 1.64, now + dur);
+		dropGain.gain.setValueAtTime(1e-4, now);
+		dropGain.gain.linearRampToValueAtTime(peakGain, now + .008);
+		dropGain.gain.exponentialRampToValueAtTime(1e-4, now + dur);
+		dropOsc.connect(dropGain);
+		dropGain.connect(warmFilter);
+		dropOsc.start(now);
+		dropOsc.stop(now + dur + .02);
+		if (!isGlide) {
+			const rippleDelay = .036;
+			const rippleDur = .068;
+			const rippleOsc = ctx.createOscillator();
+			const rippleGain = ctx.createGain();
+			rippleOsc.type = "sine";
+			rippleOsc.frequency.setValueAtTime(baseFreq * 1.25, now + rippleDelay);
+			rippleOsc.frequency.exponentialRampToValueAtTime(baseFreq * 1.92, now + rippleDelay + rippleDur);
+			rippleGain.gain.setValueAtTime(1e-4, now + rippleDelay);
+			rippleGain.gain.linearRampToValueAtTime(.017, now + rippleDelay + .008);
+			rippleGain.gain.exponentialRampToValueAtTime(1e-4, now + rippleDelay + rippleDur);
+			rippleOsc.connect(rippleGain);
+			rippleGain.connect(warmFilter);
+			rippleOsc.start(now + rippleDelay);
+			rippleOsc.stop(now + rippleDelay + rippleDur + .02);
+		}
+	}
+	/**
+	* Combined soothing water droplet + tactile audio feedback for taskbar interactions
+	*/
+	playTaskbarInteract(tabIndex = 0, isGlide = false) {
+		haptics.trigger(isGlide ? "selection" : "droplet");
+		if (!this.enabled || this.taskbarSoundMode === "off") return;
+		if (this.taskbarSoundMode === "water_haptic" || this.taskbarSoundMode === "haptic") this.playTactilePop(isGlide ? "soft" : "medium");
+		if (this.taskbarSoundMode === "water_haptic" || this.taskbarSoundMode === "water") this.playWaterDrop(tabIndex, isGlide ? "glide" : "tap");
+	}
+	/**
+	* Gentle soft water-ripple feedback for subtle UI switches & controls
+	*/
+	playSoftRipple() {
+		haptics.trigger("selection");
+		if (!this.enabled || this.taskbarSoundMode === "off") return;
+		if (this.taskbarSoundMode === "water_haptic" || this.taskbarSoundMode === "haptic") this.playTactilePop("soft", .024);
+		if (this.taskbarSoundMode === "water_haptic" || this.taskbarSoundMode === "water") this.playWaterDrop(2, "glide");
 	}
 	playSendFallbackSynth() {
 		const ctx = this.getCtx();
@@ -56900,10 +57053,15 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 };
 // src/lib/appInfo.ts
 var APP_NAME = "HT Chat";
-var APP_VERSION = "v5.4.0";
+var APP_VERSION = "v5.4.1";
 var APP_DEVELOPER = "Pham Hoang Thai";
 var APP_RELEASE_DATE = "12/12/2026";
 var APP_CHANGELOG = [
+	{
+		version: "v5.4.1",
+		date: "12/12/2026",
+		highlights: ["Âm thanh giọt nước ngũ cung êm tai kết hợp phản hồi xúc giác (âm chạm màng ấm + rung giọt nước) mỗi khi chạm hoặc trượt qua thanh taskbar", "Tùy chọn chế độ âm thanh thanh taskbar ngay trong Trang cá nhân (Giọt nước + Xúc giác / Giọt nước êm / Âm xúc giác / Tắt)"]
+	},
 	{
 		version: "v5.4.0",
 		date: "12/12/2026",
@@ -57125,6 +57283,7 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 		return localStorage.getItem("htchat_sound") !== "0";
 	});
 	const [hapticsEnabled, setHapticsEnabled] = (0, import_react.useState)(() => localStorage.getItem("htchat_haptics") !== "0");
+	const [taskbarSoundMode, setTaskbarSoundMode] = (0, import_react.useState)(() => soundFX.taskbarSoundMode);
 	const [notifEnabled, setNotifEnabled] = (0, import_react.useState)(() => localStorage.getItem("htchat_notif") === "1");
 	const [changelogOpen, setChangelogOpen] = (0, import_react.useState)(false);
 	const [loggingOut, setLoggingOut] = (0, import_react.useState)(false);
@@ -57197,14 +57356,27 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 		soundFX.enabled = next;
 		localStorage.setItem("htchat_sound", next ? "1" : "0");
 		haptics.trigger("selection");
-		if (next) soundFX.playScore();
+		if (next) soundFX.playTaskbarInteract(2, false);
 	};
 	const toggleHaptics = () => {
 		const next = !hapticsEnabled;
 		setHapticsEnabled(next);
 		haptics.setEnabled(next);
-		if (next) haptics.trigger("success");
+		if (next) {
+			haptics.trigger("droplet");
+			soundFX.playTactilePop("medium");
+		}
 		onToast(next ? "Đã bật phản hồi xúc giác" : "Đã tắt phản hồi xúc giác");
+	};
+	const selectTaskbarSoundMode = (mode, previewIdx) => {
+		soundFX.setTaskbarSoundMode(mode);
+		setTaskbarSoundMode(mode);
+		if (mode === "off") {
+			haptics.trigger("selection");
+			onToast("Đã tắt âm thanh thanh taskbar");
+			return;
+		}
+		soundFX.playTaskbarInteract(previewIdx, false);
 	};
 	const toggleNotif = async () => {
 		if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission();
@@ -57430,7 +57602,7 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 									className: "flex items-center justify-between py-3 border-b border-slate-100 dark:border-slate-800",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4 text-emerald-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hiệu ứng âm thanh trò chơi" })]
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "w-4 h-4 text-emerald-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Hiệu ứng âm thanh toàn app" })]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 										type: "button",
 										onClick: toggleSound,
@@ -57448,6 +57620,42 @@ var ProfilePage = ({ currentUserId, email, profile, darkMode, onToggleDark, task
 										onClick: toggleHaptics,
 										className: `px-3.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${hapticsEnabled ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300" : "bg-slate-100 dark:bg-slate-800 text-slate-500"}`,
 										children: hapticsEnabled ? "Đang bật" : "Đã tắt"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "py-3 border-b border-slate-100 dark:border-slate-800 space-y-2",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Droplets, { className: "w-4 h-4 text-sky-500" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Âm thanh thanh taskbar" })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+										className: "grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/90",
+										children: [
+											{
+												id: "water_haptic",
+												label: "Giọt nước + Xúc giác",
+												idx: 2
+											},
+											{
+												id: "water",
+												label: "Giọt nước êm",
+												idx: 4
+											},
+											{
+												id: "haptic",
+												label: "Âm xúc giác",
+												idx: 0
+											},
+											{
+												id: "off",
+												label: "Tắt",
+												idx: 0
+											}
+										].map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											type: "button",
+											onClick: () => selectTaskbarSoundMode(opt.id, opt.idx),
+											className: `py-2 px-2 rounded-xl text-[11px] font-bold transition-all cursor-pointer whitespace-nowrap ${taskbarSoundMode === opt.id ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-300 shadow-xs" : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"}`,
+											children: opt.label
+										}, opt.id))
 									})]
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -57809,6 +58017,14 @@ var DEFAULT_RANKINGS = {
 	players: [],
 	recentMatches: []
 };
+var TAB_ORDER = [
+	"home",
+	"messages",
+	"games",
+	"copper",
+	"friends",
+	"profile"
+];
 function getBackendOrigins() {
 	const origins = [];
 	if (!(typeof window !== "undefined" && (window.location.protocol === "file:" || /\.(github\.io|pages\.dev|netlify\.app|vercel\.app)$/i.test(window.location.hostname)))) origins.push("");
@@ -57889,9 +58105,12 @@ function App() {
 	const glideTimeoutRef = (0, import_react.useRef)(null);
 	const taskbarRef = (0, import_react.useRef)(null);
 	const scrubbingRef = (0, import_react.useRef)(false);
-	const navigateTab = (0, import_react.useCallback)((tab, hapticKind = "light") => {
+	const lastTaskbarPressRef = (0, import_react.useRef)(null);
+	const navigateTab = (0, import_react.useCallback)((tab, _hapticKind = "droplet", isGlide = false) => {
 		userNavigatedRef.current = true;
-		haptics.trigger(hapticKind);
+		const tabIdx = Math.max(0, TAB_ORDER.indexOf(tab));
+		if (activeTabRef.current !== tab) soundFX.playTaskbarInteract(tabIdx, isGlide);
+		else if (!isGlide) soundFX.playSoftRipple();
 		setRippleTab({
 			id: tab,
 			key: Date.now()
@@ -58343,19 +58562,21 @@ function App() {
 		unreadMsgCount
 	]);
 	const activeIndex = (0, import_react.useMemo)(() => Math.max(0, navItems.findIndex((item) => item.id === activeTab)), [activeTab, navItems]);
-	const handleTaskbarPointerScrub = (0, import_react.useCallback)((clientX) => {
+	const handleTaskbarPointerScrub = (0, import_react.useCallback)((clientX, isInitialPress = false) => {
 		const el = taskbarRef.current;
 		if (!el) return;
 		const rect = el.getBoundingClientRect();
 		const rel = Math.max(0, Math.min(.9999, (clientX - rect.left) / rect.width));
 		const idx = Math.floor(rel * navItems.length);
 		const target = navItems[idx]?.id;
-		if (target && target !== activeTab) navigateTab(target, "selection");
-	}, [
-		activeTab,
-		navItems,
-		navigateTab
-	]);
+		if (target && target !== activeTabRef.current) {
+			if (isInitialPress) lastTaskbarPressRef.current = {
+				tab: target,
+				at: Date.now()
+			};
+			navigateTab(target, isInitialPress ? "droplet" : "selection", !isInitialPress);
+		}
+	}, [navItems, navigateTab]);
 	if (!authReady) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "min-h-dvh flex items-center justify-center liquid-ambient-bg text-slate-600 dark:text-slate-300 text-sm font-semibold",
 		children: "Đang khởi tạo HT Chat..."
@@ -58410,7 +58631,7 @@ function App() {
 				}), bubbles.map((b) => b.kind === "message" && b.senderId ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => {
-						haptics.trigger("selection");
+						soundFX.playSoftRipple();
 						dismissBubble(b.id);
 						setInitialChatUserId(b.senderId);
 						navigateTab("messages");
@@ -58439,7 +58660,10 @@ function App() {
 						})]
 					})]
 				}, b.id) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					onClick: () => dismissBubble(b.id),
+					onClick: () => {
+						soundFX.playTap();
+						dismissBubble(b.id);
+					},
 					className: `ios27-notif-bubble ${b.closing ? "is-closing" : ""} pointer-events-auto w-full px-3.5 py-2.5 flex items-center gap-2.5 cursor-pointer active:scale-[0.98] transition-transform`,
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						className: "w-7 h-7 rounded-full bg-indigo-500/12 dark:bg-indigo-400/15 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0",
@@ -58541,9 +58765,13 @@ function App() {
 						email: session.user.email || "",
 						profile,
 						darkMode,
-						onToggleDark: () => setDarkMode((d) => !d),
+						onToggleDark: () => {
+							soundFX.playSoftRipple();
+							setDarkMode((d) => !d);
+						},
 						taskbarColor,
 						onTaskbarColorChange: (hex) => {
+							soundFX.playSoftRipple();
 							setTaskbarColor(hex);
 							localStorage.setItem("htchat_taskbar_color", hex);
 						},
@@ -58558,10 +58786,10 @@ function App() {
 				"aria-label": "Thanh điều hướng chính",
 				onPointerDown: (e) => {
 					scrubbingRef.current = true;
-					handleTaskbarPointerScrub(e.clientX);
+					handleTaskbarPointerScrub(e.clientX, true);
 				},
 				onPointerMove: (e) => {
-					if (scrubbingRef.current) handleTaskbarPointerScrub(e.clientX);
+					if (scrubbingRef.current) handleTaskbarPointerScrub(e.clientX, false);
 				},
 				onPointerUp: () => {
 					scrubbingRef.current = false;
@@ -58583,7 +58811,15 @@ function App() {
 					const showRipple = rippleTab?.id === item.id;
 					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
-						onClick: () => navigateTab(item.id, "light"),
+						onClick: () => {
+							const recent = lastTaskbarPressRef.current;
+							if (recent && recent.tab === item.id && Date.now() - recent.at < 450) {
+								lastTaskbarPressRef.current = null;
+								return;
+							}
+							lastTaskbarPressRef.current = null;
+							navigateTab(item.id, "droplet", false);
+						},
 						className: `relative z-10 h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition-transform duration-150 active:scale-90 cursor-pointer select-none min-w-0 px-1 overflow-hidden ${isActive ? "scale-[1.04]" : "hover:scale-[1.02]"}`,
 						children: [
 							showRipple && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "droplet-ripple" }, rippleTab.key),
