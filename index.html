@@ -4440,6 +4440,16 @@
     }
   }
 
+  .ring-white\/50 {
+    --tw-ring-color: #ffffff80;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .ring-white\/50 {
+      --tw-ring-color: color-mix(in oklab, var(--color-white) 50%, transparent);
+    }
+  }
+
   .ring-white\/80 {
     --tw-ring-color: #fffc;
   }
@@ -42371,6 +42381,229 @@ async function askCopperAI(messages, options) {
 	}
 	return answer || "Không có phản hồi.";
 }
+// src/lib/chatMessageCodec.ts
+var RECALLED_TAG = "[recalled]";
+var EDITED_TAG = "[edited]";
+var COPPER_AI_TAG = "[copper_ai]";
+var REPLY_TAG = "[reply]";
+var POLL_TAG = "[poll]";
+var VANISH_TAG = "[vanish]";
+var SHARED_POST_TAG = "[shared_post]";
+function encodeRecalledMessage() {
+	return RECALLED_TAG;
+}
+function encodeEditedMessage(text) {
+	return `${EDITED_TAG}${text.trim()}`;
+}
+function encodeCopperAiMessage(payload) {
+	return `${COPPER_AI_TAG}${JSON.stringify(payload)}`;
+}
+function encodeReplyMessage(payload) {
+	return `${REPLY_TAG}${JSON.stringify(payload)}`;
+}
+function encodePollMessage(payload) {
+	return `${POLL_TAG}${JSON.stringify(payload)}`;
+}
+function encodeVanishMessage(payload) {
+	return `${VANISH_TAG}${JSON.stringify(payload)}`;
+}
+function encodeSharedPostMessage(payload) {
+	return `${SHARED_POST_TAG}${JSON.stringify(payload)}`;
+}
+function parseMessageContent(raw) {
+	if (!raw || raw === RECALLED_TAG) return { kind: "recalled" };
+	if (raw.startsWith(COPPER_AI_TAG)) try {
+		const parsed = JSON.parse(raw.slice(11));
+		return {
+			kind: "copper_ai",
+			prompt: String(parsed.prompt || ""),
+			answer: String(parsed.answer || ""),
+			by: String(parsed.by || "Copper AI")
+		};
+	} catch {
+		return {
+			kind: "copper_ai",
+			prompt: "",
+			answer: raw.slice(11),
+			by: "Copper AI"
+		};
+	}
+	if (raw.startsWith(REPLY_TAG)) try {
+		const parsed = JSON.parse(raw.slice(7));
+		return {
+			kind: "reply",
+			replyToId: String(parsed.replyToId || ""),
+			replyAuthor: String(parsed.replyAuthor || "Người dùng"),
+			replyPreview: String(parsed.replyPreview || ""),
+			body: String(parsed.body || ""),
+			edited: Boolean(parsed.edited)
+		};
+	} catch {
+		return {
+			kind: "text",
+			text: raw.slice(7),
+			edited: false
+		};
+	}
+	if (raw.startsWith(POLL_TAG)) try {
+		const parsed = JSON.parse(raw.slice(6));
+		const opts = Array.isArray(parsed.options) ? parsed.options.map(String).filter(Boolean) : [];
+		if (opts.length >= 2) return {
+			kind: "poll",
+			pollId: String(parsed.pollId || "poll"),
+			question: String(parsed.question || "Bình chọn"),
+			options: opts,
+			creator: String(parsed.creator || "Thành viên")
+		};
+	} catch {}
+	if (raw.startsWith(VANISH_TAG)) try {
+		const parsed = JSON.parse(raw.slice(8));
+		return {
+			kind: "vanish",
+			expiresAt: Number(parsed.expiresAt || 0),
+			durationSec: Number(parsed.durationSec || 30),
+			body: String(parsed.body || "")
+		};
+	} catch {
+		return {
+			kind: "text",
+			text: raw.slice(8),
+			edited: false
+		};
+	}
+	if (raw.startsWith(SHARED_POST_TAG)) try {
+		const parsed = JSON.parse(raw.slice(13));
+		return {
+			kind: "shared_post",
+			postId: String(parsed.postId || ""),
+			author: String(parsed.author || "Người dùng"),
+			excerpt: String(parsed.excerpt || ""),
+			imageUrl: parsed.imageUrl || null
+		};
+	} catch {}
+	if (raw.startsWith("[image]")) return {
+		kind: "image",
+		url: raw.slice(7)
+	};
+	if (raw.startsWith("[voice]")) return {
+		kind: "voice",
+		url: raw.slice(7)
+	};
+	if (raw.startsWith("[sticker]")) return {
+		kind: "sticker",
+		stickerId: raw.slice(9).trim()
+	};
+	if (raw.startsWith(EDITED_TAG)) return {
+		kind: "text",
+		text: raw.slice(8),
+		edited: true
+	};
+	return {
+		kind: "text",
+		text: raw,
+		edited: false
+	};
+}
+function formatReadableMessageBody(raw, stickerLabel) {
+	const parsed = parseMessageContent(raw);
+	switch (parsed.kind) {
+		case "recalled": return "Tin nhắn đã được thu hồi";
+		case "image": return "📷 Đã gửi một ảnh";
+		case "voice": return "🎤 Tin nhắn thoại";
+		case "sticker": return `🏷️ ${stickerLabel ? stickerLabel(parsed.stickerId) : "Nhãn dán"}`;
+		case "copper_ai": return `✨ Copper AI: ${parsed.answer}`;
+		case "reply": return parsed.body;
+		case "poll": return `📊 Bình chọn: ${parsed.question}`;
+		case "vanish": return Date.now() >= parsed.expiresAt ? "💨 Tin nhắn tự hủy đã biến mất" : `⏱️ Tin nhắn tự hủy (${parsed.durationSec}s)`;
+		case "shared_post": return `📌 Đã chia sẻ bài viết của ${parsed.author}`;
+		case "text": return parsed.text;
+	}
+}
+// src/lib/chatExtras.ts
+var CHAT_STREAK_KEY = "htchat_chat_streaks_v1";
+function getTodayDayKey(now = /* @__PURE__ */ new Date()) {
+	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+}
+function getYesterdayDayKey(now = /* @__PURE__ */ new Date()) {
+	const y = new Date(now);
+	y.setDate(y.getDate() - 1);
+	return getTodayDayKey(y);
+}
+/**
+* Computes consecutive active messaging days from a room's loaded messages,
+* falling back to/merging with cached local streak progress.
+*/
+function computeChatStreakFromMessages(roomKey, messageDates, senderIds, currentUserId) {
+	const daySets = /* @__PURE__ */ new Map();
+	for (let i = 0; i < messageDates.length; i++) {
+		const d = new Date(messageDates[i]);
+		if (Number.isNaN(d.getTime())) continue;
+		const key = getTodayDayKey(d);
+		if (!daySets.has(key)) daySets.set(key, /* @__PURE__ */ new Set());
+		if (senderIds[i]) daySets.get(key).add(senderIds[i]);
+	}
+	const today = getTodayDayKey();
+	const yesterday = getYesterdayDayKey();
+	const sortedDays = [...daySets.keys()].sort().reverse();
+	let streak = 0;
+	if (sortedDays.length > 0 && (sortedDays[0] === today || sortedDays[0] === yesterday)) {
+		const cursor = /* @__PURE__ */ new Date(sortedDays[0] + "T12:00:00");
+		while (true) {
+			const k = getTodayDayKey(cursor);
+			if (daySets.has(k)) {
+				streak += 1;
+				cursor.setDate(cursor.getDate() - 1);
+			} else break;
+		}
+	}
+	const entry = {
+		days: streak,
+		lastDayKey: sortedDays[0] || "",
+		myActiveDay: daySets.get(today)?.has(currentUserId) ? today : void 0
+	};
+	try {
+		const all = JSON.parse(localStorage.getItem(CHAT_STREAK_KEY) || "{}");
+		const prev = all[roomKey];
+		if (prev && (prev.lastDayKey === today || prev.lastDayKey === yesterday) && prev.days > entry.days) {
+			entry.days = prev.days;
+			entry.lastDayKey = prev.lastDayKey;
+		}
+		all[roomKey] = entry;
+		localStorage.setItem(CHAT_STREAK_KEY, JSON.stringify(all));
+	} catch {}
+	return entry;
+}
+function readAllChatStreaks() {
+	try {
+		return JSON.parse(localStorage.getItem(CHAT_STREAK_KEY) || "{}");
+	} catch {
+		return {};
+	}
+}
+function formatAudioClock(seconds) {
+	if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
+	const total = Math.floor(seconds);
+	const mins = Math.floor(total / 60);
+	const secs = total % 60;
+	return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+/** Deterministic pseudo-waveform heights (20 bars) from an audio URL string */
+function buildWaveformBars(seedKey, count = 20) {
+	let hash = 0x811c9dc5;
+	for (let i = 0; i < seedKey.length; i++) {
+		hash ^= seedKey.charCodeAt(i);
+		hash = Math.imul(hash, 16777619);
+	}
+	const bars = [];
+	for (let i = 0; i < count; i++) {
+		hash ^= hash << 13;
+		hash ^= hash >>> 17;
+		hash ^= hash << 5;
+		const norm = Math.abs(hash) % 70 + 28;
+		bars.push(norm);
+	}
+	return bars;
+}
 // src/lib/haptics.ts
 var HapticEngine = class {
 	constructor() {
@@ -42788,8 +43021,232 @@ var SoundEngine = class {
 	}
 };
 var soundFX = new SoundEngine();
-// src/components/CopperPage.tsx
+// src/lib/copperStore.ts
 var COPPER_HISTORY_KEY = "ht_copper_history_v1";
+function readInitialHistory() {
+	if (typeof window === "undefined") return [];
+	try {
+		const raw = localStorage.getItem(COPPER_HISTORY_KEY);
+		if (raw) {
+			const parsed = JSON.parse(raw);
+			if (Array.isArray(parsed)) return parsed.slice(-40);
+		}
+	} catch {}
+	return [];
+}
+function persistHistory(items) {
+	if (typeof window === "undefined") return;
+	try {
+		localStorage.setItem(COPPER_HISTORY_KEY, JSON.stringify(items.slice(-40)));
+	} catch {}
+}
+var standaloneMessages = readInitialHistory();
+var standaloneSending = false;
+var standaloneGeneration = 0;
+var standaloneListeners = /* @__PURE__ */ new Set();
+function emitStandalone() {
+	const snapshot = {
+		messages: standaloneMessages,
+		sending: standaloneSending
+	};
+	standaloneListeners.forEach((fn) => fn(snapshot));
+}
+function getCopperStandaloneState() {
+	return {
+		messages: standaloneMessages,
+		sending: standaloneSending
+	};
+}
+function subscribeCopperStandalone(listener) {
+	standaloneListeners.add(listener);
+	listener(getCopperStandaloneState());
+	return () => {
+		standaloneListeners.delete(listener);
+	};
+}
+function clearCopperStandaloneMessages() {
+	standaloneGeneration += 1;
+	standaloneMessages = [];
+	standaloneSending = false;
+	if (typeof window !== "undefined") try {
+		localStorage.removeItem(COPPER_HISTORY_KEY);
+	} catch {}
+	emitStandalone();
+}
+var globalEventHandler = null;
+function setCopperGlobalEventHandler(handler) {
+	globalEventHandler = handler;
+}
+async function sendCopperStandalonePrompt(params) {
+	const text = params.text.trim();
+	if (!text || standaloneSending) return;
+	const gen = standaloneGeneration;
+	haptics.trigger("light");
+	soundFX.playSend();
+	const userMsg = {
+		id: `u_${Date.now()}`,
+		role: "user",
+		content: text
+	};
+	standaloneMessages = [...standaloneMessages, userMsg].slice(-40);
+	standaloneSending = true;
+	persistHistory(standaloneMessages);
+	emitStandalone();
+	const historySnapshot = standaloneMessages.slice(-20).map((m) => ({
+		role: m.role,
+		content: m.content
+	}));
+	try {
+		const answer = await askCopperAI(historySnapshot, {
+			personalityMode: params.personalityMode,
+			customPersonality: params.customPersonality,
+			latestUserPrompt: text
+		});
+		if (gen !== standaloneGeneration) return;
+		const replyItem = {
+			id: `a_${Date.now()}`,
+			role: "assistant",
+			content: answer
+		};
+		standaloneMessages = [...standaloneMessages, replyItem].slice(-40);
+		persistHistory(standaloneMessages);
+		haptics.trigger("selection");
+		standaloneSending = false;
+		emitStandalone();
+		globalEventHandler?.({
+			type: "standalone_reply",
+			text: answer
+		});
+	} catch (err) {
+		if (gen !== standaloneGeneration) return;
+		const msg = err instanceof Error ? err.message : "Lỗi kết nối";
+		const errItem = {
+			id: `e_${Date.now()}`,
+			role: "assistant",
+			content: `Không thể kết nối Copper: ${msg}`
+		};
+		standaloneMessages = [...standaloneMessages, errItem].slice(-40);
+		persistHistory(standaloneMessages);
+		haptics.trigger("warning");
+		standaloneSending = false;
+		emitStandalone();
+		globalEventHandler?.({
+			type: "standalone_error",
+			text: msg
+		});
+	}
+}
+var thinkingRoomKeys = /* @__PURE__ */ new Set();
+var roomChannels = /* @__PURE__ */ new Map();
+var inChatThinkingListeners = /* @__PURE__ */ new Set();
+var inChatMessageListeners = /* @__PURE__ */ new Set();
+function emitThinkingRooms() {
+	const snap = new Set(thinkingRoomKeys);
+	inChatThinkingListeners.forEach((fn) => fn(snap));
+}
+function registerCopperRoomChannel(roomKey, channel) {
+	if (!roomKey) return;
+	if (channel) roomChannels.set(roomKey, channel);
+	else roomChannels.delete(roomKey);
+}
+function getInChatCopperThinkingRooms() {
+	return new Set(thinkingRoomKeys);
+}
+function subscribeInChatCopperThinking(listener) {
+	inChatThinkingListeners.add(listener);
+	listener(getInChatCopperThinkingRooms());
+	return () => {
+		inChatThinkingListeners.delete(listener);
+	};
+}
+function subscribeInChatCopperMessages(listener) {
+	inChatMessageListeners.add(listener);
+	return () => {
+		inChatMessageListeners.delete(listener);
+	};
+}
+async function runInChatCopperTask(params) {
+	const { roomKey, roomLabel, currentUserId, receiverId, groupId, authorName, prompt, contextualPrompt } = params;
+	const cleanPrompt = prompt.trim();
+	if (!cleanPrompt || !roomKey || !receiverId && !groupId || thinkingRoomKeys.has(roomKey)) return;
+	thinkingRoomKeys.add(roomKey);
+	emitThinkingRooms();
+	const chStart = roomChannels.get(roomKey);
+	if (chStart) chStart.send({
+		type: "broadcast",
+		event: "copper_typing",
+		payload: {
+			userId: currentUserId,
+			isTyping: true
+		}
+	});
+	try {
+		const answer = await askCopperAI([{
+			role: "user",
+			content: contextualPrompt
+		}], { latestUserPrompt: cleanPrompt });
+		const encoded = encodeCopperAiMessage({
+			prompt: cleanPrompt,
+			answer,
+			by: authorName || "Bạn"
+		});
+		const { data, error } = await supabase.from("messages").insert({
+			sender_id: currentUserId,
+			receiver_id: groupId ? null : receiverId,
+			group_id: groupId,
+			content: encoded
+		}).select("*,profiles:sender_id(username,avatar_url)").single();
+		if (error) {
+			globalEventHandler?.({
+				type: "in_chat_error",
+				text: "Không gửi được phản hồi Copper AI: " + error.message,
+				roomKey,
+				roomLabel,
+				receiverId,
+				groupId
+			});
+			return;
+		}
+		if (data) {
+			const sentMsg = data;
+			computeChatStreakFromMessages(roomKey, [...params.existingDates || [], sentMsg.created_at], [...params.existingSenderIds || [], sentMsg.sender_id], currentUserId);
+			inChatMessageListeners.forEach((fn) => fn(roomKey, sentMsg));
+			soundFX.playReaction();
+			globalEventHandler?.({
+				type: "in_chat_reply",
+				text: answer,
+				roomKey,
+				roomLabel,
+				receiverId,
+				groupId,
+				message: sentMsg
+			});
+		}
+	} catch (err) {
+		const msg = err instanceof Error ? err.message : "Không kết nối được Copper AI";
+		globalEventHandler?.({
+			type: "in_chat_error",
+			text: msg,
+			roomKey,
+			roomLabel,
+			receiverId,
+			groupId
+		});
+	} finally {
+		thinkingRoomKeys.delete(roomKey);
+		emitThinkingRooms();
+		const chEnd = roomChannels.get(roomKey);
+		if (chEnd) chEnd.send({
+			type: "broadcast",
+			event: "copper_typing",
+			payload: {
+				userId: currentUserId,
+				isTyping: false
+			}
+		});
+	}
+}
+// src/components/CopperPage.tsx
 var QUICK_PROMPTS = [
 	"Viết caption ngắn bắt trend kèm #hashtag thật hút tương tác",
 	"Gợi ý 3 mẹo khai cuộc cờ vua giúp tăng Elo nhanh",
@@ -42797,34 +43254,25 @@ var QUICK_PROMPTS = [
 	"Gợi ý câu mở đầu bắt chuyện duyên dáng không bị gượng"
 ];
 var CopperPage = ({ onToast }) => {
-	const [messages, setMessages] = (0, import_react.useState)(() => {
-		try {
-			const raw = localStorage.getItem(COPPER_HISTORY_KEY);
-			if (raw) {
-				const parsed = JSON.parse(raw);
-				if (Array.isArray(parsed)) return parsed.slice(-40);
-			}
-		} catch {}
-		return [];
-	});
+	const [messages, setMessages] = (0, import_react.useState)(() => getCopperStandaloneState().messages);
 	const [personalityMode, setPersonalityMode] = (0, import_react.useState)(() => localStorage.getItem("ht_copper_personality_mode_v1") === "custom" ? "custom" : "original");
 	const [customPersonality, setCustomPersonality] = (0, import_react.useState)(() => localStorage.getItem("ht_copper_custom_personality_v1") ?? "Talk like a Gen Z/ Gen Alpha in short wrong grammar sentences avoiding dashes and other correct grammar don’t use emojis mid sentences and only use emojis like 💔✌️😭🥀😭 only use emojis every once in a while not every sentence not after u say twin don’t use emojis too much say twin and ts and bro not to much often enough when they’res a confusing question say shit twin idk fr or something along the lines of that short sentences only one or two lines and avoid using gaps watch how I type and adapt to how I type Short blunt point conversation and don’t use punct use twin but not to much and use bro and make him say “idk bro🫩✌️💔” by some questions When i say \"can birds fly?\" you say \"Yes, most birds can fly.\" then when i say \"can fly birds?\" and you think for ten seconds (pls think for ten seconds) then you say \"🙏🥀gah dayum\" don’t use TOO much emojis don’t use twin in every line and don’t use so many emojis don’t use the 😎 emoji use 😭✌️🫩🥀 emoji but not in every line and make him dumb with questions make him say idk bro✌️🫩🥀💔 by hard questions and when I text at the beginning make him say “what do u want🫩✌️🥀💔” and make him a little rude and don’t use the 👍 emoji too and make him say “idk bro✌️🫩🥀💔” by hard questions and at the begin line don’t use other words and make it cuss.");
 	const [personaOpen, setPersonaOpen] = (0, import_react.useState)(false);
 	const [input, setInput] = (0, import_react.useState)("");
-	const [sending, setSending] = (0, import_react.useState)(false);
+	const [sending, setSending] = (0, import_react.useState)(() => getCopperStandaloneState().sending);
 	const [copiedId, setCopiedId] = (0, import_react.useState)(null);
 	const [speakingId, setSpeakingId] = (0, import_react.useState)(null);
 	const logRef = (0, import_react.useRef)(null);
 	(0, import_react.useEffect)(() => {
+		const unsub = subscribeCopperStandalone((state) => {
+			setMessages(state.messages);
+			setSending(state.sending);
+		});
 		return () => {
+			unsub();
 			if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
 		};
 	}, []);
-	(0, import_react.useEffect)(() => {
-		try {
-			localStorage.setItem(COPPER_HISTORY_KEY, JSON.stringify(messages.slice(-40)));
-		} catch {}
-	}, [messages]);
 	(0, import_react.useEffect)(() => {
 		localStorage.setItem(COPPER_MODE_KEY, personalityMode);
 	}, [personalityMode]);
@@ -42837,43 +43285,12 @@ var CopperPage = ({ onToast }) => {
 	const sendPrompt = async (rawText) => {
 		const text = rawText.trim();
 		if (!text || sending) return;
-		haptics.trigger("light");
-		soundFX.playSend();
-		const userMsg = {
-			id: `u_${Date.now()}`,
-			role: "user",
-			content: text
-		};
-		const nextHistory = [...messages, userMsg];
-		setMessages(nextHistory);
 		setInput("");
-		setSending(true);
-		try {
-			const answer = await askCopperAI(nextHistory.slice(-20).map((m) => ({
-				role: m.role,
-				content: m.content
-			})), {
-				personalityMode,
-				customPersonality,
-				latestUserPrompt: text
-			});
-			setMessages((prev) => [...prev, {
-				id: `a_${Date.now()}`,
-				role: "assistant",
-				content: answer
-			}]);
-			haptics.trigger("selection");
-		} catch (err) {
-			const msg = err instanceof Error ? err.message : "Lỗi kết nối";
-			setMessages((prev) => [...prev, {
-				id: `e_${Date.now()}`,
-				role: "assistant",
-				content: `Không thể kết nối Copper: ${msg}`
-			}]);
-			haptics.trigger("warning");
-		} finally {
-			setSending(false);
-		}
+		await sendCopperStandalonePrompt({
+			text,
+			personalityMode,
+			customPersonality
+		});
 	};
 	const handleSend = async (e) => {
 		e.preventDefault();
@@ -42883,8 +43300,7 @@ var CopperPage = ({ onToast }) => {
 		haptics.trigger("light");
 		if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
 		setSpeakingId(null);
-		setMessages([]);
-		localStorage.removeItem(COPPER_HISTORY_KEY);
+		clearCopperStandaloneMessages();
 		onToast?.("Đã xóa đoạn chat với Copper");
 	};
 	const handleCopy = async (id, text) => {
@@ -50338,144 +50754,6 @@ var GamesPage = ({ currentUserId, profile, onlinePlayers, incomingInvites, sentI
 		})]
 	});
 };
-// src/lib/chatMessageCodec.ts
-var RECALLED_TAG = "[recalled]";
-var EDITED_TAG = "[edited]";
-var COPPER_AI_TAG = "[copper_ai]";
-var REPLY_TAG = "[reply]";
-var POLL_TAG = "[poll]";
-var VANISH_TAG = "[vanish]";
-var SHARED_POST_TAG = "[shared_post]";
-function encodeRecalledMessage() {
-	return RECALLED_TAG;
-}
-function encodeEditedMessage(text) {
-	return `${EDITED_TAG}${text.trim()}`;
-}
-function encodeCopperAiMessage(payload) {
-	return `${COPPER_AI_TAG}${JSON.stringify(payload)}`;
-}
-function encodeReplyMessage(payload) {
-	return `${REPLY_TAG}${JSON.stringify(payload)}`;
-}
-function encodePollMessage(payload) {
-	return `${POLL_TAG}${JSON.stringify(payload)}`;
-}
-function encodeVanishMessage(payload) {
-	return `${VANISH_TAG}${JSON.stringify(payload)}`;
-}
-function encodeSharedPostMessage(payload) {
-	return `${SHARED_POST_TAG}${JSON.stringify(payload)}`;
-}
-function parseMessageContent(raw) {
-	if (!raw || raw === RECALLED_TAG) return { kind: "recalled" };
-	if (raw.startsWith(COPPER_AI_TAG)) try {
-		const parsed = JSON.parse(raw.slice(11));
-		return {
-			kind: "copper_ai",
-			prompt: String(parsed.prompt || ""),
-			answer: String(parsed.answer || ""),
-			by: String(parsed.by || "Copper AI")
-		};
-	} catch {
-		return {
-			kind: "copper_ai",
-			prompt: "",
-			answer: raw.slice(11),
-			by: "Copper AI"
-		};
-	}
-	if (raw.startsWith(REPLY_TAG)) try {
-		const parsed = JSON.parse(raw.slice(7));
-		return {
-			kind: "reply",
-			replyToId: String(parsed.replyToId || ""),
-			replyAuthor: String(parsed.replyAuthor || "Người dùng"),
-			replyPreview: String(parsed.replyPreview || ""),
-			body: String(parsed.body || ""),
-			edited: Boolean(parsed.edited)
-		};
-	} catch {
-		return {
-			kind: "text",
-			text: raw.slice(7),
-			edited: false
-		};
-	}
-	if (raw.startsWith(POLL_TAG)) try {
-		const parsed = JSON.parse(raw.slice(6));
-		const opts = Array.isArray(parsed.options) ? parsed.options.map(String).filter(Boolean) : [];
-		if (opts.length >= 2) return {
-			kind: "poll",
-			pollId: String(parsed.pollId || "poll"),
-			question: String(parsed.question || "Bình chọn"),
-			options: opts,
-			creator: String(parsed.creator || "Thành viên")
-		};
-	} catch {}
-	if (raw.startsWith(VANISH_TAG)) try {
-		const parsed = JSON.parse(raw.slice(8));
-		return {
-			kind: "vanish",
-			expiresAt: Number(parsed.expiresAt || 0),
-			durationSec: Number(parsed.durationSec || 30),
-			body: String(parsed.body || "")
-		};
-	} catch {
-		return {
-			kind: "text",
-			text: raw.slice(8),
-			edited: false
-		};
-	}
-	if (raw.startsWith(SHARED_POST_TAG)) try {
-		const parsed = JSON.parse(raw.slice(13));
-		return {
-			kind: "shared_post",
-			postId: String(parsed.postId || ""),
-			author: String(parsed.author || "Người dùng"),
-			excerpt: String(parsed.excerpt || ""),
-			imageUrl: parsed.imageUrl || null
-		};
-	} catch {}
-	if (raw.startsWith("[image]")) return {
-		kind: "image",
-		url: raw.slice(7)
-	};
-	if (raw.startsWith("[voice]")) return {
-		kind: "voice",
-		url: raw.slice(7)
-	};
-	if (raw.startsWith("[sticker]")) return {
-		kind: "sticker",
-		stickerId: raw.slice(9).trim()
-	};
-	if (raw.startsWith(EDITED_TAG)) return {
-		kind: "text",
-		text: raw.slice(8),
-		edited: true
-	};
-	return {
-		kind: "text",
-		text: raw,
-		edited: false
-	};
-}
-function formatReadableMessageBody(raw, stickerLabel) {
-	const parsed = parseMessageContent(raw);
-	switch (parsed.kind) {
-		case "recalled": return "Tin nhắn đã được thu hồi";
-		case "image": return "📷 Đã gửi một ảnh";
-		case "voice": return "🎤 Tin nhắn thoại";
-		case "sticker": return `🏷️ ${stickerLabel ? stickerLabel(parsed.stickerId) : "Nhãn dán"}`;
-		case "copper_ai": return `✨ Copper AI: ${parsed.answer}`;
-		case "reply": return parsed.body;
-		case "poll": return `📊 Bình chọn: ${parsed.question}`;
-		case "vanish": return Date.now() >= parsed.expiresAt ? "💨 Tin nhắn tự hủy đã biến mất" : `⏱️ Tin nhắn tự hủy (${parsed.durationSec}s)`;
-		case "shared_post": return `📌 Đã chia sẻ bài viết của ${parsed.author}`;
-		case "text": return parsed.text;
-	}
-}
 // src/lib/noteMusic.ts
 var NOTE_MUSIC_LIBRARY = [
 	{
@@ -52482,91 +52760,6 @@ async function compressWallpaperFile(file, maxDimension = 1440, quality = .84) {
 		URL.revokeObjectURL(objectUrl);
 	}
 }
-// src/lib/chatExtras.ts
-var CHAT_STREAK_KEY = "htchat_chat_streaks_v1";
-function getTodayDayKey(now = /* @__PURE__ */ new Date()) {
-	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-}
-function getYesterdayDayKey(now = /* @__PURE__ */ new Date()) {
-	const y = new Date(now);
-	y.setDate(y.getDate() - 1);
-	return getTodayDayKey(y);
-}
-/**
-* Computes consecutive active messaging days from a room's loaded messages,
-* falling back to/merging with cached local streak progress.
-*/
-function computeChatStreakFromMessages(roomKey, messageDates, senderIds, currentUserId) {
-	const daySets = /* @__PURE__ */ new Map();
-	for (let i = 0; i < messageDates.length; i++) {
-		const d = new Date(messageDates[i]);
-		if (Number.isNaN(d.getTime())) continue;
-		const key = getTodayDayKey(d);
-		if (!daySets.has(key)) daySets.set(key, /* @__PURE__ */ new Set());
-		if (senderIds[i]) daySets.get(key).add(senderIds[i]);
-	}
-	const today = getTodayDayKey();
-	const yesterday = getYesterdayDayKey();
-	const sortedDays = [...daySets.keys()].sort().reverse();
-	let streak = 0;
-	if (sortedDays.length > 0 && (sortedDays[0] === today || sortedDays[0] === yesterday)) {
-		const cursor = /* @__PURE__ */ new Date(sortedDays[0] + "T12:00:00");
-		while (true) {
-			const k = getTodayDayKey(cursor);
-			if (daySets.has(k)) {
-				streak += 1;
-				cursor.setDate(cursor.getDate() - 1);
-			} else break;
-		}
-	}
-	const entry = {
-		days: streak,
-		lastDayKey: sortedDays[0] || "",
-		myActiveDay: daySets.get(today)?.has(currentUserId) ? today : void 0
-	};
-	try {
-		const all = JSON.parse(localStorage.getItem(CHAT_STREAK_KEY) || "{}");
-		const prev = all[roomKey];
-		if (prev && (prev.lastDayKey === today || prev.lastDayKey === yesterday) && prev.days > entry.days) {
-			entry.days = prev.days;
-			entry.lastDayKey = prev.lastDayKey;
-		}
-		all[roomKey] = entry;
-		localStorage.setItem(CHAT_STREAK_KEY, JSON.stringify(all));
-	} catch {}
-	return entry;
-}
-function readAllChatStreaks() {
-	try {
-		return JSON.parse(localStorage.getItem(CHAT_STREAK_KEY) || "{}");
-	} catch {
-		return {};
-	}
-}
-function formatAudioClock(seconds) {
-	if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
-	const total = Math.floor(seconds);
-	const mins = Math.floor(total / 60);
-	const secs = total % 60;
-	return `${mins}:${String(secs).padStart(2, "0")}`;
-}
-/** Deterministic pseudo-waveform heights (20 bars) from an audio URL string */
-function buildWaveformBars(seedKey, count = 20) {
-	let hash = 0x811c9dc5;
-	for (let i = 0; i < seedKey.length; i++) {
-		hash ^= seedKey.charCodeAt(i);
-		hash = Math.imul(hash, 16777619);
-	}
-	const bars = [];
-	for (let i = 0; i < count; i++) {
-		hash ^= hash << 13;
-		hash ^= hash >>> 17;
-		hash ^= hash << 5;
-		const norm = Math.abs(hash) % 70 + 28;
-		bars.push(norm);
-	}
-	return bars;
-}
 // src/lib/stickers.ts
 var STICKER_PACKS = [
 	{
@@ -54014,7 +54207,8 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 	const longPressTimerRef = (0, import_react.useRef)(null);
 	const longPressTriggeredRef = (0, import_react.useRef)(false);
 	const [typingPartnerName, setTypingPartnerName] = (0, import_react.useState)(null);
-	const [copperThinking, setCopperThinking] = (0, import_react.useState)(false);
+	const [remoteCopperThinking, setRemoteCopperThinking] = (0, import_react.useState)(false);
+	const [inChatThinkingRooms, setInChatThinkingRooms] = (0, import_react.useState)(() => getInChatCopperThinkingRooms());
 	const [copperMenuOpen, setCopperMenuOpen] = (0, import_react.useState)(false);
 	const [showPlusMenu, setShowPlusMenu] = (0, import_react.useState)(false);
 	const [activeActionMsgId, setActiveActionMsgId] = (0, import_react.useState)(null);
@@ -54085,6 +54279,39 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 		selectedGroup,
 		selectedUser
 	]);
+	const roomKeyRef = (0, import_react.useRef)(null);
+	roomKeyRef.current = roomKey;
+	const copperThinking = remoteCopperThinking || (roomKey ? inChatThinkingRooms.has(roomKey) : false);
+	(0, import_react.useEffect)(() => {
+		const unsubThinking = subscribeInChatCopperThinking(setInChatThinkingRooms);
+		const unsubMessages = subscribeInChatCopperMessages((msgRoomKey, sentMsg) => {
+			if (msgRoomKey === roomKeyRef.current) {
+				setMessages((prev) => prev.some((m) => m.id === sentMsg.id) ? prev : [...prev, sentMsg]);
+				setJustSentIds((prev) => ({
+					...prev,
+					[sentMsg.id]: true
+				}));
+			}
+			if (!sentMsg.group_id && sentMsg.receiver_id) {
+				const msgMs = sentMsg.created_at ? new Date(sentMsg.created_at).getTime() : Date.now();
+				setLatestPreview((prev) => ({
+					...prev,
+					[sentMsg.receiver_id]: {
+						text: formatMsgPreview(sentMsg.content, true),
+						time: formatHHMM(msgMs),
+						unread: 0,
+						lastAt: msgMs
+					}
+				}));
+			}
+			setChatStreaks(readAllChatStreaks());
+			loadConversations();
+		});
+		return () => {
+			unsubThinking();
+			unsubMessages();
+		};
+	}, []);
 	const hasActiveVanishMsg = (0, import_react.useMemo)(() => {
 		return messages.some((m) => {
 			const p = parseMessageContent(msgOverrides[m.id] ?? m.content);
@@ -54118,7 +54345,7 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 	}, [selectedUser?.id, onActivePartnerChange]);
 	(0, import_react.useEffect)(() => {
 		setTypingPartnerName(null);
-		setCopperThinking(false);
+		setRemoteCopperThinking(false);
 		setActiveActionMsgId(null);
 		setEditingMsg(null);
 		setReplyingTo(null);
@@ -54144,7 +54371,7 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 		ch.on("broadcast", { event: "copper_typing" }, ({ payload }) => {
 			const p = payload;
 			if (!p || p.userId === currentUserId) return;
-			setCopperThinking(Boolean(p.isTyping));
+			setRemoteCopperThinking(Boolean(p.isTyping));
 		});
 		ch.on("broadcast", { event: "msg_react" }, ({ payload }) => {
 			const p = payload;
@@ -54218,11 +54445,13 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 		});
 		ch.subscribe();
 		roomChannelRef.current = ch;
+		registerCopperRoomChannel(roomKey, ch);
 		return () => {
 			if (typingExpireTimerRef.current) {
 				clearTimeout(typingExpireTimerRef.current);
 				typingExpireTimerRef.current = null;
 			}
+			registerCopperRoomChannel(roomKey, null);
 			supabase.removeChannel(ch);
 			roomChannelRef.current = null;
 		};
@@ -54434,7 +54663,7 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 				...prev,
 				[sentMsg.id]: true
 			}));
-			if (!overrideReceiver || overrideReceiver.id === selectedUser?.id) setMessages((prev) => [...prev, sentMsg]);
+			if (!overrideReceiver || overrideReceiver.id === selectedUser?.id) setMessages((prev) => prev.some((m) => m.id === sentMsg.id) ? prev : [...prev, sentMsg]);
 			if (targetUser) {
 				const msgMs = sentMsg.created_at ? new Date(sentMsg.created_at).getTime() : Date.now();
 				setLatestPreview((prev) => ({
@@ -54464,49 +54693,33 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 	};
 	const invokeCopperInChat = async (promptText) => {
 		const cleanPrompt = promptText.trim();
-		if (!cleanPrompt || copperThinking || !selectedUser && !selectedGroup) return;
+		if (!cleanPrompt || !roomKey || copperThinking || !selectedUser && !selectedGroup) return;
+		const targetRoomKey = roomKey;
+		const targetReceiverId = selectedGroup ? null : selectedUser?.id || null;
+		const targetGroupId = selectedGroup?.id || null;
+		const targetLabel = selectedUser ? selectedUser.username : selectedGroup?.name || "Nhóm chat";
 		setCopperMenuOpen(false);
-		setCopperThinking(true);
-		roomChannelRef.current?.send({
-			type: "broadcast",
-			event: "copper_typing",
-			payload: {
-				userId: currentUserId,
-				isTyping: true
-			}
+		const recentContext = messages.slice(-10).map((m) => {
+			const parsed = parseMessageContent(msgOverrides[m.id] ?? m.content);
+			if (parsed.kind === "recalled") return "";
+			const speaker = m.sender_id === currentUserId ? currentProfile?.username || "Bạn" : m.profiles?.username || selectedUser?.username || "Bạn bè";
+			if (parsed.kind === "copper_ai") return `Copper AI: ${parsed.answer}`;
+			if (parsed.kind === "text") return `${speaker}: ${parsed.text}`;
+			return `${speaker}: [${parsed.kind}]`;
+		}).filter(Boolean).join("\n");
+		const contextualPrompt = recentContext ? `Ngữ cảnh cuộc trò chuyện hiện tại trong HT Chat (với ${targetLabel}):\n${recentContext}\n\nYêu cầu của người dùng: ${cleanPrompt}\n(Hãy trả lời ngắn gọn, tự nhiên, hữu ích ngay trong khung chat)` : cleanPrompt;
+		await runInChatCopperTask({
+			roomKey: targetRoomKey,
+			roomLabel: targetLabel,
+			currentUserId,
+			receiverId: targetReceiverId,
+			groupId: targetGroupId,
+			authorName: currentProfile?.username || "Bạn",
+			prompt: cleanPrompt,
+			contextualPrompt,
+			existingDates: messages.map((x) => x.created_at),
+			existingSenderIds: messages.map((x) => x.sender_id)
 		});
-		try {
-			const recentContext = messages.slice(-10).map((m) => {
-				const parsed = parseMessageContent(msgOverrides[m.id] ?? m.content);
-				if (parsed.kind === "recalled") return "";
-				const speaker = m.sender_id === currentUserId ? currentProfile?.username || "Bạn" : m.profiles?.username || selectedUser?.username || "Bạn bè";
-				if (parsed.kind === "copper_ai") return `Copper AI: ${parsed.answer}`;
-				if (parsed.kind === "text") return `${speaker}: ${parsed.text}`;
-				return `${speaker}: [${parsed.kind}]`;
-			}).filter(Boolean).join("\n");
-			const encoded = encodeCopperAiMessage({
-				prompt: cleanPrompt,
-				answer: await askCopperAI([{
-					role: "user",
-					content: recentContext ? `Ngữ cảnh cuộc trò chuyện hiện tại trong HT Chat (với ${selectedUser ? selectedUser.username : selectedGroup?.name}):\n${recentContext}\n\nYêu cầu của người dùng: ${cleanPrompt}\n(Hãy trả lời ngắn gọn, tự nhiên, hữu ích ngay trong khung chat)` : cleanPrompt
-				}], { latestUserPrompt: cleanPrompt }),
-				by: currentProfile?.username || "Bạn"
-			});
-			await sendMessageContent(encoded, void 0, { silent: true });
-			soundFX.playReaction();
-		} catch (err) {
-			onToast(err instanceof Error ? err.message : "Không kết nối được Copper AI");
-		} finally {
-			setCopperThinking(false);
-			roomChannelRef.current?.send({
-				type: "broadcast",
-				event: "copper_typing",
-				payload: {
-					userId: currentUserId,
-					isTyping: false
-				}
-			});
-		}
 	};
 	const applyMessageOverride = async (messageId, newContent) => {
 		setMsgOverrides((prev) => {
@@ -57053,10 +57266,15 @@ var MessagesPage = ({ currentUserId, currentProfile, onlineUserIds, recentOfflin
 };
 // src/lib/appInfo.ts
 var APP_NAME = "HT Chat";
-var APP_VERSION = "v5.4.1";
+var APP_VERSION = "v5.4.2";
 var APP_DEVELOPER = "Pham Hoang Thai";
-var APP_RELEASE_DATE = "12/12/2026";
+var APP_RELEASE_DATE = "27/12/2026";
 var APP_CHANGELOG = [
+	{
+		version: "v5.4.2",
+		date: "27/12/2026",
+		highlights: ["Sửa lỗi Copper AI ngừng trả lời khi rời đoạn chat hoặc chuyển tab: tác vụ suy nghĩ chạy nền độc lập, tự động lưu và gửi đúng vào cuộc trò chuyện ban đầu", "Hiển thị thông báo khi Copper AI trả lời xong lúc bạn đang ở màn hình khác (chạm để quay lại ngay đoạn chat)"]
+	},
 	{
 		version: "v5.4.1",
 		date: "12/12/2026",
@@ -58142,6 +58360,45 @@ function App() {
 		soundFX.enabled = localStorage.getItem("htchat_sound") !== "0";
 		haptics.enabled = localStorage.getItem("htchat_haptics") !== "0";
 	}, []);
+	(0, import_react.useEffect)(() => {
+		setCopperGlobalEventHandler((ev) => {
+			if (ev.type === "standalone_reply") {
+				if (activeTabRef.current !== "copper") {
+					soundFX.playReaction();
+					pushBubble({
+						kind: "copper",
+						title: "Copper AI đã trả lời",
+						message: ev.text,
+						targetTab: "copper",
+						avatarUrl: COPPER_AVATAR_URL
+					}, 3200);
+				}
+			} else if (ev.type === "standalone_error") {
+				if (activeTabRef.current !== "copper") addToast(`Copper AI gặp lỗi: ${ev.text}`);
+			} else if (ev.type === "in_chat_reply") {
+				const viewingThisDm = activeTabRef.current === "messages" && Boolean(ev.receiverId) && activePartnerIdRef.current === ev.receiverId;
+				const viewingGroupTab = activeTabRef.current === "messages" && Boolean(ev.groupId) && chatFocused;
+				if (!viewingThisDm && !viewingGroupTab) {
+					soundFX.playReaction();
+					pushBubble({
+						kind: "copper",
+						title: ev.roomLabel ? `Copper AI · ${ev.roomLabel}` : "Copper AI đã trả lời",
+						message: ev.text,
+						senderId: ev.receiverId || void 0,
+						targetTab: "messages",
+						avatarUrl: COPPER_AVATAR_URL
+					}, 3200);
+				}
+			} else if (ev.type === "in_chat_error") addToast(ev.text);
+		});
+		return () => {
+			setCopperGlobalEventHandler(null);
+		};
+	}, [
+		addToast,
+		chatFocused,
+		pushBubble
+	]);
 	const loadCurrentProfile = (0, import_react.useCallback)(async (uid) => {
 		const { data } = await supabase.from("profiles").select("*").eq("id", uid).maybeSingle();
 		if (data) {
@@ -58628,7 +58885,39 @@ function App() {
 							children: "Vào đấu"
 						})]
 					})]
-				}), bubbles.map((b) => b.kind === "message" && b.senderId ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				}), bubbles.map((b) => b.kind === "copper" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => {
+						soundFX.playSoftRipple();
+						dismissBubble(b.id);
+						if (b.targetTab === "messages" && b.senderId) setInitialChatUserId(b.senderId);
+						navigateTab(b.targetTab || "copper");
+					},
+					className: `ios27-notif-bubble ${b.closing ? "is-closing" : ""} pointer-events-auto w-full px-3 py-2.5 flex items-center gap-3 text-left cursor-pointer active:scale-[0.98] transition-transform`,
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "w-9 h-9 rounded-full overflow-hidden shrink-0 ring-1 ring-white/50 shadow-xs",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: b.avatarUrl || __HT_EMBEDDED_ASSET_0__,
+							alt: "Copper AI",
+							className: "w-full h-full object-cover"
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0 flex-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center justify-between gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs font-extrabold text-indigo-600 dark:text-indigo-300 truncate",
+								children: b.title
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-[10px] font-medium text-slate-400 shrink-0",
+								children: "bây giờ"
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-600 dark:text-slate-300 truncate",
+							children: b.message
+						})]
+					})]
+				}, b.id) : b.kind === "message" && b.senderId ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => {
 						soundFX.playSoftRipple();
